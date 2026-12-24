@@ -26,12 +26,14 @@ import { getServerLogs } from "../models/packetSniffing";
 import { getTimeoutChance } from "../effects/offlineServerHandling";
 import { DocumentationLink } from "../../ui/React/DocumentationLink";
 import { Settings } from "../../Settings/Settings";
+import { useDarknetMenuTextTranslation } from "../../Localization/DarknetTranslations";
 
 const DW_NET_WIDTH = 6000;
 const DW_NET_HEIGHT = 12000;
 const initialSearchLabel = `Search:`;
 
 export function NetworkDisplayWrapper(): React.ReactElement {
+  const t = useDarknetMenuTextTranslation();
   const rerender = useRerender();
   const draggableBackground = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -306,10 +308,10 @@ export function NetworkDisplayWrapper(): React.ReactElement {
       <Box className={`${classes.inlineFlexBox}`} style={{ justifyContent: "flex-start", gap: "10px" }}>
         <Typography component="div" display="flex">
           <Typography display="flex" alignItems="center" paddingRight="1em">
-            {searchLabel}
+            {t(searchLabel)}
           </Typography>
           <AutoCompleteSearchBox
-            placeholder="Search for server"
+            placeholder={t("Search for server")}
             maxSuggestions={6}
             suggestionList={getAutocompleteSuggestionList}
             ignoredTextRegex={/ /g}
@@ -328,7 +330,7 @@ export function NetworkDisplayWrapper(): React.ReactElement {
             backgroundColor: Settings.theme.well,
           }}
         >
-          Darknet Docs
+          {t("Darknet Docs")}
         </DocumentationLink>
       </Box>
     </Container>

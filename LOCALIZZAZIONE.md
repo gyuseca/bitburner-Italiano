@@ -7,7 +7,7 @@ Preparare una versione giocabile in italiano mantenendo selezionabili sia l'ingl
 ## Regole di traduzione
 
 - Tradurre la prosa visibile al giocatore: tutorial, spiegazioni, messaggi, help e contenuti testuali dei file presenti nei server.
-- Lasciare invariati i comandi digitati nel Terminale, la sintassi, i nomi delle API e degli identificatori, i nomi dei file e degli host, le voci dei menu e i nomi di Augmentation.
+- Lasciare invariati i comandi digitati nel Terminale, la sintassi, i nomi delle API e degli identificatori, i nomi dei file e degli host, le voci della navigazione principale e i nomi di Augmentation.
 - Conservare esattamente segnaposto, interpolazioni, markup, link e frammenti di codice.
 - Tenere un glossario coerente per termini ricorrenti come `root access`, `Hacknet Node`, `hack`, `grow` e `weaken`; non tradurre i nomi dei comandi.
 - Procedere per sezioni verificabili, non con sostituzioni globali di stringhe.
@@ -34,6 +34,7 @@ Preparare una versione giocabile in italiano mantenendo selezionabili sia l'ingl
 - **Completato:** narrazione finale del BitNode e dialogo mostrato dopo l'installazione delle Augmentation. Nomi, livelli, comandi e messaggi tecnici restano invariati.
 - **Completato:** schermata Bladeburner, incluse schede, statistiche e tooltip, descrizioni di azioni/abilità/Black Ops, modali, help e messaggi della console. Nomi delle azioni e abilità, identificatori dei comandi, nomi propri e testi cifrati restano invariati.
 - **Completato:** interfaccia dell'editor degli script e di Active Scripts, incluse opzioni e personalizzazione del tema, avvisi di salvataggio, paginazione, statistiche di produzione, script terminati ed etichette della pagina degli errori. Codice, nomi dei file, argomenti, API e log prodotti dagli script restano invariati.
+- **Completato:** menu del Darknet, inclusi ricerca e selezione della prospettiva del labirinto. La rete, i server, i nomi host, i PID, i file, gli script slave e i log restano invariati.
 - **Da fare:** i 34 testi letterari `.lit`, gli altri contenuti leggibili distribuiti sui server, le stringhe rimanenti dell'interfaccia e la documentazione.
 - La localizzazione del tutorial non implica che l'intera interfaccia o la documentazione siano già tradotte.
 
@@ -177,3 +178,9 @@ La versione locale su `localhost` usa un archivio salvataggi del browser separat
 - Localizzate le schede Active, Recently Killed e Recent Errors, le statistiche di produzione, la paginazione, i dettagli degli script e i controlli degli errori.
 - Conservati codice, nomi file e server, argomenti, API NS, output dei log e identificatori usati dal programma.
 - Aggiunti test per traduzioni statiche e valori dinamici, verificando che comandi e nomi file restino invariati.
+
+### 2026-12-24 — Menu del Darknet
+
+- Tradotte le etichette di ricerca, il collegamento alla documentazione e le opzioni del menu di prospettiva del labirinto.
+- Lasciati invariati rete, server, nomi host, PID, file, script slave e log.
+- Aggiunto un test per i menu in italiano e inglese e per la conservazione dei nomi dei server.

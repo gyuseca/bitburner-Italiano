@@ -14,12 +14,14 @@ import { findRunningScriptByPid } from "../../Script/ScriptHelpers";
 import { GetServerOrThrow } from "../../Server/AllServers";
 import { assertPasswordResponse, isPasswordResponse } from "../models/DarknetServerOptions";
 import { Settings } from "../../Settings/Settings";
+import { useDarknetMenuTextTranslation } from "../../Localization/DarknetTranslations";
 
 export type LabyrinthSummaryProps = {
   isAuthenticating: boolean;
 };
 
 export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): React.ReactElement => {
+  const t = useDarknetMenuTextTranslation();
   const [currentPerspective, setCurrentPerspective] = useState<number>(-1);
   const { classes } = dnetStyles({});
   useCycleRerender();
@@ -53,7 +55,9 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
       const connectedToLab = scriptServer.serversOnNetwork.includes(lab.name);
       scriptOptions.push(
         <MenuItem key={script.pid} value={Number(script.pid)} disabled={!connectedToLab}>
-          {`PID ${script.pid}: ${script.server} - ${!connectedToLab ? "(Not connected to lab)" : script.filename}`}
+          {`PID ${script.pid}: ${script.server} - ${
+            !connectedToLab ? `(${t("Not connected to lab")})` : script.filename
+          }`}
         </MenuItem>,
       );
     }
@@ -61,7 +65,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
     if (lab.manual) {
       return [
         <MenuItem key={-1} value={-1}>
-          Manual UI
+          {t("Manual UI")}
         </MenuItem>,
         ...scriptOptions,
       ];
@@ -72,7 +76,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
   const getMenu = () => {
     // With non-manual labyrinth, return immediately if there are no pids navigating the labyrinth.
     if (Object.keys(DarknetState.labLocations).length === 1 && !lab.manual) {
-      return <Typography>(No scripts found)</Typography>;
+      return <Typography>({t("No scripts found")})</Typography>;
     }
     let perspective = currentPerspective;
     // This happens when a script navigating the labyrinth dies.
@@ -93,7 +97,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
     return (
       <Select
         value={perspective}
-        label="Perspective to view"
+        label={t("Perspective to view")}
         onChange={(val) => {
           setCurrentPerspective(Number(val.target.value));
         }}
@@ -188,7 +192,7 @@ export const LabyrinthSummary = ({ isAuthenticating }: LabyrinthSummaryProps): R
       <br />
       <br />
       <div style={{ display: "inline-flex", alignItems: "left", gap: "8px" }}>
-        <Typography>Script/perspective to follow: </Typography>
+        <Typography>{t("Script/perspective to follow: ")}</Typography>
         {getMenu()}
       </div>
     </>

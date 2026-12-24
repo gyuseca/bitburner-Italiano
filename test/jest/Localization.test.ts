@@ -33,6 +33,7 @@ import { createBlackOperations } from "../../src/Bladeburner/data/BlackOperation
 import { Skills } from "../../src/Bladeburner/data/Skills";
 import { translateActiveScriptsText } from "../../src/Localization/ActiveScriptsTranslations";
 import { translateScriptEditorText } from "../../src/Localization/ScriptEditorTranslations";
+import { translateDarknetMenuText } from "../../src/Localization/DarknetTranslations";
 
 describe("text localization", () => {
   afterEach(() => {
@@ -534,5 +535,13 @@ describe("text localization", () => {
       "Nessuno script recente trovato con PID 123",
     );
     expect(translateActiveScriptsText("Kill All Scripts", "en")).toBe("Kill All Scripts");
+  });
+
+  test("localizes Darknet menus without changing network and server names", () => {
+    expect(translateDarknetMenuText("Search for server", "it")).toBe("Cerca un server");
+    expect(translateDarknetMenuText("Manual UI", "it")).toBe("Modalità manuale");
+    expect(translateDarknetMenuText("Not connected to lab", "it")).toBe("Non connesso al lab");
+    expect(translateDarknetMenuText("n00dles", "it")).toBe("n00dles");
+    expect(translateDarknetMenuText("Search for server", "en")).toBe("Search for server");
   });
 });
