@@ -19,6 +19,7 @@ import {
 import { getEnumHelper } from "../../utils/EnumHelper";
 import { isFactionWork } from "../../Work/FactionWork";
 import { calculateReward, decreaseMarketDemandMultiplier } from "../formulas/game";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 interface IProps {
   state: Infiltration;
@@ -29,6 +30,7 @@ interface IProps {
 let defaultFactionChoice: FactionName | "none" = "none";
 
 export function Victory({ state }: IProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   /**
    * Use the working faction as the default choice in 2 cases:
    * - The player has not chosen a faction.
@@ -112,7 +114,7 @@ export function Victory({ state }: IProps): React.ReactElement {
           <Select value={factionName} onChange={changeDropdown} sx={{ mr: 1 }}>
             {defaultFactionChoice === "none" && (
               <MenuItem key={"none"} value={"none"}>
-                {"none"}
+                {t("none")}
               </MenuItem>
             )}
             {Player.factions
@@ -124,18 +126,18 @@ export function Victory({ state }: IProps): React.ReactElement {
               ))}
           </Select>
           <Button disabled={factionName === "none"} onClick={trade}>
-            Trade for&nbsp;
+            {t("Trade for")}&nbsp;
             <Reputation reputation={repGain} />
             &nbsp;reputation
           </Button>
         </Box>
         <Button onClick={sell} sx={{ width: "100%" }}>
-          Sell for&nbsp;
+          {t("Sell for")}&nbsp;
           <Money money={moneyGain} />
         </Button>
       </Box>
       <Button onClick={quitInfiltration} sx={{ width: "100%", mt: 1 }}>
-        Quit
+        {t("Quit")}
       </Button>
     </Paper>
   );

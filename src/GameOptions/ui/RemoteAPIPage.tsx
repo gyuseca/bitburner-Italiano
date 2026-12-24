@@ -14,8 +14,10 @@ import { OptionSwitch } from "../../ui/React/OptionSwitch";
 import { DocumentationLink } from "../../ui/React/DocumentationLink";
 import { RemoteFileApiConnectionEvents, RemoteFileApiConnectionSettingEvents } from "../../RemoteFileAPI/Remote";
 import { useRerender } from "../../ui/React/hooks";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 export const RemoteAPIPage = (): React.ReactElement => {
+  const t = useMenuTextTranslation();
   const [remoteFileApiHostname, setRemoteFileApiHostname] = useState(Settings.RemoteFileApiAddress);
   const [hostnameError, setHostnameError] = useState(
     isValidConnectionHostname(Settings.RemoteFileApiAddress).message ?? "",
@@ -73,7 +75,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
     setRemoteFileApiReconnectionDelay(newValue);
     const reconnectionDelay = Number(newValue);
     if (!Number.isFinite(reconnectionDelay) || reconnectionDelay < 0) {
-      setReconnectionDelayError("Invalid reconnection delay");
+      setReconnectionDelayError(t("Invalid reconnection delay"));
       return;
     }
     Settings.RemoteFileApiReconnectionDelay = reconnectionDelay;
@@ -89,22 +91,24 @@ export const RemoteAPIPage = (): React.ReactElement => {
   return (
     <GameOptionsPage title="Remote API">
       <Typography>
-        These settings control the Remote API for Bitburner. This is typically used to write scripts using an external
-        text editor and then upload files to the home server.
+        {t(
+          "These settings control the Remote API for Bitburner. This is typically used to write scripts using an external text editor and then upload files to the home server.",
+        )}
       </Typography>
       <Typography>
-        <DocumentationLink page="programming/remote_api.md">Documentation</DocumentationLink>
+        <DocumentationLink page="programming/remote_api.md">{t("Documentation")}</DocumentationLink>
       </Typography>
       <RemoteFileApiConnectionStatus showIcon={false} />
       <Tooltip
         title={
           <Typography>
-            This hostname is used to connect to a Remote API, please ensure that it matches with your Remote API
-            hostname.
+            {t(
+              "This hostname is used to connect to a Remote API, please ensure that it matches with your Remote API hostname.",
+            )}
             <br />
-            If you use IPv6, you need to wrap it in square brackets. For example: [::1]
+            {t("If you use IPv6, you need to wrap it in square brackets. For example: [::1]")}
             <br />
-            Default: localhost.
+            {t("Default: localhost.")}
           </Typography>
         }
       >
@@ -112,7 +116,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
           <TextField
             error={!isValidHostname}
             InputProps={{
-              startAdornment: <Typography style={{ minWidth: "200px" }}>Hostname:&nbsp;</Typography>,
+              startAdornment: <Typography style={{ minWidth: "200px" }}>{t("Hostname:")}&nbsp;</Typography>,
             }}
             value={remoteFileApiHostname}
             onChange={handleRemoteFileApiHostnameChange}
@@ -126,10 +130,11 @@ export const RemoteAPIPage = (): React.ReactElement => {
       <Tooltip
         title={
           <Typography>
-            This port number is used to connect to the Remote API. Please ensure that it matches with your Remote API
-            server port.
+            {t(
+              "This port number is used to connect to the Remote API. Please ensure that it matches with your Remote API server port.",
+            )}
             <br />
-            The value must be in the range of [0, 65535]. Set it to 0 to disable the feature.
+            {t("The value must be in the range of [0, 65535]. Set it to 0 to disable the feature.")}
           </Typography>
         }
       >
@@ -139,7 +144,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
             InputProps={{
               startAdornment: (
                 <Typography color={isValidPort ? "success" : "error"} style={{ minWidth: "200px" }}>
-                  Port:&nbsp;
+                  {t("Port")}:&nbsp;
                 </Typography>
               ),
             }}
@@ -155,12 +160,13 @@ export const RemoteAPIPage = (): React.ReactElement => {
       <Tooltip
         title={
           <Typography>
-            If a connection attempt fails or the current connection is closed unexpectedly, Bitburner will automatically
-            reconnect after this delay.
+            {t(
+              "If a connection attempt fails or the current connection is closed unexpectedly, Bitburner will automatically reconnect after this delay.",
+            )}
             <br />
-            Note that Bitburner will NOT automatically reconnect if you intentionally disconnect.
+            {t("Note that Bitburner will NOT automatically reconnect if you intentionally disconnect.")}
             <br />
-            The value must be in seconds. Set it to 0 to disable the feature.
+            {t("The value must be in seconds. Set it to 0 to disable the feature.")}
           </Typography>
         }
       >
@@ -170,7 +176,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
             InputProps={{
               startAdornment: (
                 <Typography color={isValidReconnectionDelay ? "success" : "error"} style={{ minWidth: "200px" }}>
-                  Reconnection delay:&nbsp;
+                  {t("Reconnection delay:")}&nbsp;
                 </Typography>
               ),
             }}
@@ -179,7 +185,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
             placeholder="0"
             size={"medium"}
           />
-          {reconnectionDelayError && <Typography color={Settings.theme.error}>{reconnectionDelayError}</Typography>}
+          {reconnectionDelayError && <Typography color={Settings.theme.error}>{t(reconnectionDelayError)}</Typography>}
         </div>
       </Tooltip>
       <OptionSwitch
@@ -188,8 +194,8 @@ export const RemoteAPIPage = (): React.ReactElement => {
           Settings.UseWssForRemoteFileApi = newValue;
           RemoteFileApiConnectionSettingEvents.emit();
         }}
-        text="Use wss"
-        tooltip={<>Use wss instead of ws when connecting to RFA clients.</>}
+        text={t("Use wss")}
+        tooltip={<>{t("Use wss instead of ws when connecting to RFA clients.")}</>}
       />
       <Button
         disabled={!isRemoteFileApiConnectionLive() && !canCreateNewRemoteFileApiConnection()}
@@ -201,7 +207,7 @@ export const RemoteAPIPage = (): React.ReactElement => {
           }
         }}
       >
-        {!isRemoteFileApiConnectionLive() ? "Connect" : "Disconnect"}
+        {!isRemoteFileApiConnectionLive() ? t("Connect") : t("Disconnect")}
       </Button>
     </GameOptionsPage>
   );

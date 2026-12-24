@@ -15,11 +15,13 @@ import { createDivision } from "../Actions";
 import { ButtonWithTooltip } from "../../ui/Components/ButtonWithTooltip";
 import { KEY } from "../../utils/KeyboardEventKey";
 import { IndustryDescription } from "./IndustryDescription";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 interface IProps {
   setDivisionName: (name: string) => void;
 }
 
 export function NewDivisionTab(props: IProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   const corp = useCorporation();
   const allIndustries = Object.values(IndustryType).sort();
   const [industry, setIndustry] = useState(allIndustries[0]);
@@ -70,7 +72,7 @@ export function NewDivisionTab(props: IProps): React.ReactElement {
       <Select value={industry} onChange={onIndustryChange}>
         {allIndustries.map((industry) => (
           <MenuItem key={industry} value={industry}>
-            {industry}
+            {t(industry)}
           </MenuItem>
         ))}
       </Select>

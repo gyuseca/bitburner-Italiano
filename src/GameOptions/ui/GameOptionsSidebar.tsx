@@ -27,6 +27,7 @@ import { OptionsTabName } from "./GameOptionsRoot";
 import { Player } from "@player";
 import { OptionSwitch } from "../../ui/React/OptionSwitch";
 import { CONSTANTS } from "../../Constants";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 interface IProps {
   tab: OptionsTabName;
@@ -41,6 +42,7 @@ interface IProps {
 interface ITabProps {
   sideBarProps: IProps;
   tabName: OptionsTabName;
+  translate: (text: string) => string;
 }
 
 const SideBarTab = (props: ITabProps): React.ReactElement => {
@@ -49,12 +51,13 @@ const SideBarTab = (props: ITabProps): React.ReactElement => {
       selected={props.sideBarProps.tab === props.tabName}
       onClick={() => props.sideBarProps.setTab(props.tabName)}
     >
-      <Typography>{props.tabName}</Typography>
+      <Typography>{props.translate(props.tabName)}</Typography>
     </ListItemButton>
   );
 };
 
 export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
+  const t = useMenuTextTranslation();
   const importInput = useRef<HTMLInputElement>(null);
 
   const [diagnosticOpen, setDiagnosticOpen] = useState(false);
@@ -119,13 +122,13 @@ export const GameOptionsSidebar = (props: IProps): React.ReactElement => {
     <Box>
       <Paper sx={{ height: "fit-content", mb: 1 }}>
         <List>
-          <SideBarTab sideBarProps={props} tabName="System" />
-          <SideBarTab sideBarProps={props} tabName="Gameplay" />
-          <SideBarTab sideBarProps={props} tabName="Interface" />
-          <SideBarTab sideBarProps={props} tabName="Numeric Display" />
-          <SideBarTab sideBarProps={props} tabName="Misc" />
-          <SideBarTab sideBarProps={props} tabName="Remote API" />
-          <SideBarTab sideBarProps={props} tabName="Key Binding" />
+          <SideBarTab sideBarProps={props} tabName="System" translate={t} />
+          <SideBarTab sideBarProps={props} tabName="Gameplay" translate={t} />
+          <SideBarTab sideBarProps={props} tabName="Interface" translate={t} />
+          <SideBarTab sideBarProps={props} tabName="Numeric Display" translate={t} />
+          <SideBarTab sideBarProps={props} tabName="Misc" translate={t} />
+          <SideBarTab sideBarProps={props} tabName="Remote API" translate={t} />
+          <SideBarTab sideBarProps={props} tabName="Key Binding" translate={t} />
         </List>
       </Paper>
       <Box

@@ -8,6 +8,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import WarningIcon from "@mui/icons-material/Warning";
 import ErrorIcon from "@mui/icons-material/Error";
 import { Player } from "@player";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 interface IProps {
   tooltip: React.ReactElement;
@@ -15,6 +16,7 @@ interface IProps {
 }
 
 export const AutoexecInput = (props: IProps): React.ReactElement => {
+  const t = useMenuTextTranslation();
   const [autoexec, setAutoexec] = useState(Settings.AutoexecScript);
 
   function handleAutoexecChange(event: React.ChangeEvent<HTMLInputElement>): void {
@@ -28,7 +30,7 @@ export const AutoexecInput = (props: IProps): React.ReactElement => {
     const args = parseCommand(autoexec);
     if (args.length === 0) {
       return (
-        <Tooltip title={<Typography>No script will be auto-launched</Typography>}>
+        <Tooltip title={<Typography>{t("No script will be auto-launched")}</Typography>}>
           <CheckCircleIcon color="primary" />
         </Tooltip>
       );
@@ -37,7 +39,7 @@ export const AutoexecInput = (props: IProps): React.ReactElement => {
     const scriptPath = resolveScriptFilePath(cmd);
     if (!scriptPath) {
       return (
-        <Tooltip title={<Typography>"{cmd}" is invalid for a script name (maybe missing suffix?)</Typography>}>
+        <Tooltip title={<Typography>{t(`"${cmd}" is invalid for a script name (maybe missing suffix?)`)}</Typography>}>
           <ErrorIcon color="error" />
         </Tooltip>
       );
@@ -46,7 +48,7 @@ export const AutoexecInput = (props: IProps): React.ReactElement => {
     const script = home.scripts.get(scriptPath);
     if (!script) {
       return (
-        <Tooltip title={<Typography>{cmd} does not exist!</Typography>}>
+        <Tooltip title={<Typography>{t(`${cmd} does not exist!`)}</Typography>}>
           <ErrorIcon color="error" />
         </Tooltip>
       );
@@ -54,7 +56,7 @@ export const AutoexecInput = (props: IProps): React.ReactElement => {
     const ramUsage = script.getRamUsage(home.scripts);
     if (ramUsage === null) {
       return (
-        <Tooltip title={<Typography>{cmd} has errors!</Typography>}>
+        <Tooltip title={<Typography>{t(`${cmd} has errors!`)}</Typography>}>
           <ErrorIcon color="error" />
         </Tooltip>
       );
@@ -63,13 +65,7 @@ export const AutoexecInput = (props: IProps): React.ReactElement => {
     const minRam = Player.activeSourceFileLvl(9) >= 2 ? 128 : Player.activeSourceFileLvl(1) > 0 ? 32 : 8;
     if (ramUsage <= minRam) {
       return (
-        <Tooltip
-          title={
-            <Typography>
-              {cmd} costs {formatRam(ramUsage)}
-            </Typography>
-          }
-        >
+        <Tooltip title={<Typography>{t(`${cmd} costs ${formatRam(ramUsage)}`)}</Typography>}>
           <CheckCircleIcon color="primary" />
         </Tooltip>
       );
@@ -78,7 +74,7 @@ export const AutoexecInput = (props: IProps): React.ReactElement => {
         <Tooltip
           title={
             <Typography>
-              {cmd} costs {formatRam(ramUsage)}, you might only have {formatRam(minRam)} on home!
+              {t(`${cmd} costs ${formatRam(ramUsage)}, you might only have ${formatRam(minRam)} on home!`)}
             </Typography>
           }
         >

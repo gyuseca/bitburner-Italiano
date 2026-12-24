@@ -9,6 +9,7 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import Button from "@mui/material/Button";
 import { checkServerOwnership, ServerOwnershipType } from "../../Server/ServerHelpers";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 interface IProps {
   purchase: () => void;
@@ -19,6 +20,7 @@ interface IProps {
 }
 
 export function ServerDropdown(props: IProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   const servers = [];
   for (const server of GetAllServers().sort((a, b) => a.hostname.localeCompare(b.hostname))) {
     if (checkServerOwnership(server, props.serverType)) {
@@ -34,7 +36,7 @@ export function ServerDropdown(props: IProps): React.ReactElement {
     <Select
       startAdornment={
         <Button onClick={props.purchase} disabled={!props.canPurchase}>
-          Buy
+          {t("Buy")}
         </Button>
       }
       sx={{ mx: 1 }}

@@ -7,6 +7,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Button from "@mui/material/Button";
 import { Companies } from "../../Company/Companies";
 import { getRecordKeys } from "../../Types/Record";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 interface IProps {
   purchase: () => void;
@@ -18,6 +19,7 @@ interface IProps {
 const sortedCompanies = getRecordKeys(Companies).sort((a, b) => a.localeCompare(b));
 
 export function CompanyDropdown(props: IProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   const companies = [];
   for (const company of sortedCompanies) {
     companies.push(
@@ -31,7 +33,7 @@ export function CompanyDropdown(props: IProps): React.ReactElement {
     <Select
       startAdornment={
         <Button onClick={props.purchase} disabled={!props.canPurchase}>
-          Buy
+          {t("Buy")}
         </Button>
       }
       sx={{ mx: 1 }}

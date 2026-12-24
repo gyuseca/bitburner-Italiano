@@ -13,6 +13,7 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { GangMember } from "../GangMember";
 import { GangTaskNameEnum } from "../Enums";
 import type { GangTaskName } from "@nsdefs";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 interface IProps {
   member: GangMember;
@@ -20,6 +21,7 @@ interface IProps {
 }
 
 export function TaskSelector(props: IProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   const gang = useGang();
   const [currentTask, setCurrentTask] = useState(props.member.task);
 
@@ -42,11 +44,11 @@ export function TaskSelector(props: IProps): React.ReactElement {
     <Box>
       <Select onChange={onChange} value={currentTask} sx={{ width: "100%" }}>
         <MenuItem key={0} value={GangTaskNameEnum.Unassigned}>
-          {GangTaskNameEnum.Unassigned}
+          {t(GangTaskNameEnum.Unassigned)}
         </MenuItem>
         {tasks.map((task, i) => (
           <MenuItem key={i + 1} value={task}>
-            {task}
+            {t(task)}
           </MenuItem>
         ))}
       </Select>

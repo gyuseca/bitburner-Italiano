@@ -34,6 +34,7 @@ import { Skills } from "../../src/Bladeburner/data/Skills";
 import { translateActiveScriptsText } from "../../src/Localization/ActiveScriptsTranslations";
 import { translateScriptEditorText } from "../../src/Localization/ScriptEditorTranslations";
 import { translateDarknetMenuText } from "../../src/Localization/DarknetTranslations";
+import { translateMenuText } from "../../src/Localization/MenuTranslations";
 
 describe("text localization", () => {
   afterEach(() => {
@@ -543,5 +544,18 @@ describe("text localization", () => {
     expect(translateDarknetMenuText("Not connected to lab", "it")).toBe("Non connesso al lab");
     expect(translateDarknetMenuText("n00dles", "it")).toBe("n00dles");
     expect(translateDarknetMenuText("Search for server", "en")).toBe("Search for server");
+  });
+
+  test("localizes remaining submenu options while preserving identifiers and proper names", () => {
+    expect(translateMenuText("Numeric Display", "it")).toBe("Visualizzazione numerica");
+    expect(translateMenuText("Work for Faction", "it")).toBe("Lavora per una fazione");
+    expect(translateMenuText("Market Order", "it")).toBe("Ordine a mercato");
+    expect(translateMenuText('"n00dles.js" is invalid for a script name (maybe missing suffix?)', "it")).toBe(
+      '"n00dles.js" non è un nome valido per uno script (forse manca l\'estensione?)',
+    );
+    expect(translateMenuText("n00dles", "it")).toBe("n00dles");
+    expect(translateMenuText("ECorp", "it")).toBe("ECorp");
+    expect(translateMenuText("hack()", "it")).toBe("hack()");
+    expect(translateMenuText("Market Order", "en")).toBe("Market Order");
   });
 });

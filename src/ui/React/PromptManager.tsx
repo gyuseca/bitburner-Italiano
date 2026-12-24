@@ -8,8 +8,10 @@ import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
 import { KEY } from "../../utils/KeyboardEventKey";
 import { Terminal } from "../../Terminal";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 export function PromptManager({ hidden }: { hidden: boolean }): React.ReactElement {
+  const t = useMenuTextTranslation();
   const [prompt, setPrompt] = useState<Prompt | null>(null);
 
   const resolveCurrentPromptWithDefaultValue = (currentPrompt: Prompt) => {
@@ -62,7 +64,7 @@ export function PromptManager({ hidden }: { hidden: boolean }): React.ReactEleme
           <pre>
             <Typography>{prompt.txt}</Typography>
           </pre>
-          <PromptContent prompt={prompt} resolve={resolve} />
+          <PromptContent prompt={prompt} resolve={resolve} translate={t} />
         </>
       )}
     </Modal>
@@ -72,9 +74,10 @@ export function PromptManager({ hidden }: { hidden: boolean }): React.ReactEleme
 interface IContentProps {
   prompt: Prompt;
   resolve: (value: boolean | string) => void;
+  translate: (text: string) => string;
 }
 
-function PromptMenuBoolean({ resolve }: IContentProps): React.ReactElement {
+function PromptMenuBoolean({ resolve, translate }: IContentProps): React.ReactElement {
   const yes = (): void => resolve(true);
   const no = (): void => resolve(false);
 
@@ -82,15 +85,15 @@ function PromptMenuBoolean({ resolve }: IContentProps): React.ReactElement {
     <>
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", paddingTop: "10px" }}>
         <Button style={{ marginRight: "auto" }} onClick={yes}>
-          Yes
+          {translate("Yes")}
         </Button>
-        <Button onClick={no}>No</Button>
+        <Button onClick={no}>{translate("No")}</Button>
       </div>
     </>
   );
 }
 
-function PromptMenuText({ prompt, resolve }: IContentProps): React.ReactElement {
+function PromptMenuText({ prompt, resolve, translate }: IContentProps): React.ReactElement {
   const [value, setValue] = useState("");
 
   const submit = (): void => {
@@ -125,7 +128,7 @@ function PromptMenuText({ prompt, resolve }: IContentProps): React.ReactElement 
           onKeyDown={onKeyDown}
           style={{ flex: "1 0 auto" }}
           InputProps={{
-            endAdornment: <Button onClick={submit}>Confirm</Button>,
+            endAdornment: <Button onClick={submit}>{translate("Confirm")}</Button>,
           }}
         />
       </div>
@@ -133,7 +136,7 @@ function PromptMenuText({ prompt, resolve }: IContentProps): React.ReactElement 
   );
 }
 
-function PromptMenuSelect({ prompt, resolve }: IContentProps): React.ReactElement {
+function PromptMenuSelect({ prompt, resolve, translate }: IContentProps): React.ReactElement {
   const [value, setValue] = useState("");
 
   const submit = (): void => {
@@ -162,7 +165,7 @@ function PromptMenuSelect({ prompt, resolve }: IContentProps): React.ReactElemen
   };
 
   if (!Array.isArray(prompt.options?.choices)) {
-    return <Typography>Error: Please provide an array of string choices</Typography>;
+    return <Typography> Error: Please provide an array of string choices</Typography>;
   }
 
   return (
@@ -176,7 +179,7 @@ function PromptMenuSelect({ prompt, resolve }: IContentProps): React.ReactElemen
           {getItems(prompt.options?.choices || [])}
         </Select>
         <Button onClick={submit} disabled={value === ""}>
-          Confirm
+          {translate("Confirm")}
         </Button>
       </div>
     </>

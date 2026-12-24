@@ -7,10 +7,12 @@ import { OptionSwitch } from "../../ui/React/OptionSwitch";
 import { GameOptionsPage } from "./GameOptionsPage";
 import { formatTime } from "../../utils/helpers/formatTime";
 import { isLanguage, setLanguage, useTranslation } from "../../Localization/Localization";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 export const InterfacePage = (): React.ReactElement => {
   const [timestampFormat, setTimestampFormat] = useState(Settings.TimestampsFormat);
   const t = useTranslation();
+  const menuText = useMenuTextTranslation();
 
   function handleTimestampFormatChange(event: React.ChangeEvent<HTMLInputElement>): void {
     setTimestampFormat(event.target.value);
@@ -39,41 +41,37 @@ export const InterfacePage = (): React.ReactElement => {
       <OptionSwitch
         checked={Settings.DisableASCIIArt}
         onChange={(newValue) => (Settings.DisableASCIIArt = newValue)}
-        text="Disable ASCII art"
-        tooltip={
-          <>
-            If this is set, ASCII art for UI elements will be disabled. This setting does not affect ASCII art in the
-            description of factions.
-          </>
-        }
+        text={menuText("Disable ASCII art")}
+        tooltip={menuText(
+          "If this is set, ASCII art for UI elements will be disabled. This setting does not affect ASCII art in the description of factions.",
+        )}
       />
       <OptionSwitch
         checked={Settings.DisableTextEffects}
         onChange={(newValue) => (Settings.DisableTextEffects = newValue)}
-        text="Disable text effects"
-        tooltip={
-          <>
-            If this is set, text effects will not be displayed. This can help if text is difficult to read in certain
-            areas.
-          </>
-        }
+        text={menuText("Disable text effects")}
+        tooltip={menuText(
+          "If this is set, text effects will not be displayed. This can help if text is difficult to read in certain areas.",
+        )}
       />
       <OptionSwitch
         checked={Settings.DisableOverviewProgressBars}
         onChange={(newValue) => (Settings.DisableOverviewProgressBars = newValue)}
-        text="Disable Overview Progress Bars"
-        tooltip={<>If this is set, progress bars in the character overview will be hidden.</>}
+        text={menuText("Disable Overview Progress Bars")}
+        tooltip={menuText("If this is set, progress bars in the character overview will be hidden.")}
       />
       <OptionSwitch
         checked={Settings.ShowMiddleNullTimeUnit}
         onChange={(newValue) => (Settings.ShowMiddleNullTimeUnit = newValue)}
-        text="Show all intermediary time units, even when null."
-        tooltip={<>Example: 1 hour 13 seconds becomes 1 hour 0 minutes 13 seconds.</>}
+        text={menuText("Show all intermediary time units, even when null.")}
+        tooltip={menuText("Example: 1 hour 13 seconds becomes 1 hour 0 minutes 13 seconds.")}
       />
       <Tooltip
         title={
           <Typography>
-            Terminal commands and log entries will be timestamped. See https://date-fns.org/docs/Getting-Started/
+            {menuText(
+              "Terminal commands and log entries will be timestamped. See https://date-fns.org/docs/Getting-Started/",
+            )}
           </Typography>
         }
       >
@@ -84,7 +82,7 @@ export const InterfacePage = (): React.ReactElement => {
               <Typography
                 color={formatTime(timestampFormat) === "format error" && timestampFormat !== "" ? "error" : "success"}
               >
-                Timestamp&nbsp;format:&nbsp;
+                {menuText("Timestamp format:")}&nbsp;
               </Typography>
             ),
           }}
@@ -94,7 +92,8 @@ export const InterfacePage = (): React.ReactElement => {
         />
       </Tooltip>
       <Typography>
-        Example timestamp: {timestampFormat !== "" ? formatTime(timestampFormat) : "no timestamp"}
+        {menuText("Example timestamp: ")}
+        {timestampFormat !== "" ? formatTime(timestampFormat) : menuText("no timestamp")}
       </Typography>
       <br />
     </GameOptionsPage>

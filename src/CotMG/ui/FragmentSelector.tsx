@@ -9,16 +9,25 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 interface IOptionProps {
   gift: StaneksGift;
   fragment: Fragment;
   selectFragment: (fragment: Fragment) => void;
+  translate: (text: string) => string;
 }
 
 function FragmentOption(props: IOptionProps): React.ReactElement {
   const left = props.fragment.limit - props.gift.count(props.fragment);
-  const remaining = props.fragment.limit !== Infinity ? <>{left} remaining</> : <></>;
+  const remaining =
+    props.fragment.limit !== Infinity ? (
+      <>
+        {left} {props.translate("remaining")}
+      </>
+    ) : (
+      <></>
+    );
   return (
     <Box display="flex">
       <Box sx={{ mx: 2 }}>
@@ -34,10 +43,11 @@ function FragmentOption(props: IOptionProps): React.ReactElement {
       </Box>
       <Typography>
         {props.fragment.type === FragmentTypeEnum.Booster
-          ? `${props.fragment.power}x adjacent fragment power`
-          : Effect(props.fragment.type)}
+          ? `${props.fragment.power}x ${props.translate("adjacent fragment power")}`
+          : props.translate(Effect(props.fragment.type))}
         <br />
-        power: {formatStaneksGiftPower(props.fragment.power)}
+        {props.translate("power: ")}
+        {formatStaneksGiftPower(props.fragment.power)}
         <br />
         {remaining}
       </Typography>
@@ -62,6 +72,7 @@ export const NoneFragment: UIFragment = { type: "None" };
 const DeleteFragment: UIFragment = { type: "Delete" };
 
 export function FragmentSelector(props: IProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   const [value, setValue] = useState<string | number>("None");
   function onChange(event: SelectChangeEvent<string | number>): void {
     const v = event.target.value;
@@ -80,10 +91,10 @@ export function FragmentSelector(props: IProps): React.ReactElement {
   return (
     <Select sx={{ width: "100%" }} onChange={onChange} value={value}>
       <MenuItem value="None">
-        <Typography>None</Typography>
+        <Typography>{t("None")}</Typography>
       </MenuItem>
       <MenuItem value="Delete">
-        <Typography>Delete</Typography>
+        <Typography>{t("Delete")}</Typography>
       </MenuItem>
       {Fragments.map((fragment) => (
         <MenuItem key={fragment.id} value={fragment.id}>
@@ -92,6 +103,7 @@ export function FragmentSelector(props: IProps): React.ReactElement {
             gift={props.gift}
             selectFragment={props.selectFragment}
             fragment={fragment}
+            translate={t}
           />
         </MenuItem>
       ))}

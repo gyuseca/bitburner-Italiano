@@ -11,8 +11,10 @@ import { Settings } from "../../Settings/Settings";
 import { Page, Router } from "../../ui/Router";
 import { RemoteFileApiConnectionEvents, RemoteFileApiConnectionSettingEvents } from "../../RemoteFileAPI/Remote";
 import { useRerender } from "../../ui/React/hooks";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 export const RemoteFileApiConnectionStatus = ({ showIcon }: { showIcon: boolean }): React.ReactElement => {
+  const t = useMenuTextTranslation();
   const [rfaConnectionStatus, setRfaConnectionStatus] = useState(getRemoteFileApiConnectionStatus());
   const rerender = useRerender();
 
@@ -53,7 +55,7 @@ export const RemoteFileApiConnectionStatus = ({ showIcon }: { showIcon: boolean 
     <Box style={{ display: "flex", flex: 1, justifyContent: "flex-start", alignItems: "center" }}>
       {showIcon ? (
         <IconButton
-          aria-label="Remote API status"
+          aria-label={t("Remote API status")}
           onClick={() => {
             switch (rfaConnectionStatus) {
               case "Online":
@@ -76,9 +78,9 @@ export const RemoteFileApiConnectionStatus = ({ showIcon }: { showIcon: boolean 
           <Tooltip
             title={
               <>
-                Remote API: {rfaConnectionStatus}
+                Remote API: {t(rfaConnectionStatus)}
                 <br />
-                {connectionConfig[rfaConnectionStatus].instruction}
+                {t(connectionConfig[rfaConnectionStatus].instruction)}
               </>
             }
           >
@@ -87,7 +89,7 @@ export const RemoteFileApiConnectionStatus = ({ showIcon }: { showIcon: boolean 
         </IconButton>
       ) : (
         <Typography>
-          Status: <span style={{ color }}>{rfaConnectionStatus}</span>
+          Status: <span style={{ color }}>{t(rfaConnectionStatus)}</span>
         </Typography>
       )}
     </Box>

@@ -22,6 +22,7 @@ import { StatsRow } from "../../ui/React/StatsRow";
 import { useRerender } from "../../ui/React/hooks";
 import type { GangMemberUpgradeName } from "@nsdefs";
 import { getRecordKeys } from "../../Types/Record";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 function PurchasedUpgrade({ upgName }: { upgName: GangMemberUpgradeName }): React.ReactElement {
   const upg = GangMemberUpgrades[upgName];
@@ -69,6 +70,7 @@ interface IPanelProps {
 }
 
 function GangMemberUpgradePanel(props: IPanelProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   const rerender = useRerender();
   const [currentCategory, setCurrentCategory] = useState("Weapons");
 
@@ -181,14 +183,14 @@ function GangMemberUpgradePanel(props: IPanelProps): React.ReactElement {
           <Select onChange={onChange} value={currentCategory} sx={{ width: "100%", mb: 1 }}>
             {Object.keys(categories).map((k, i) => (
               <MenuItem key={i + 1} value={k}>
-                <Typography variant="h6">{k}</Typography>
+                <Typography variant="h6">{t(k)}</Typography>
               </MenuItem>
             ))}
           </Select>
 
           <Box sx={{ width: "100%" }}>
             {(categories[currentCategory][0] as GangMemberUpgrade[]).length === 0 && (
-              <Typography>All upgrades owned!</Typography>
+              <Typography>{t("All upgrades owned!")}</Typography>
             )}
             <Box display="grid" sx={{ gridTemplateColumns: "1fr 1fr" }}>
               {(categories[currentCategory][0] as GangMemberUpgrade[]).map((upg) => (
@@ -199,7 +201,7 @@ function GangMemberUpgradePanel(props: IPanelProps): React.ReactElement {
         </span>
       </Box>
 
-      <Typography sx={{ mx: 1 }}>Purchased Upgrades: </Typography>
+      <Typography sx={{ mx: 1 }}>{t("Purchased Upgrades: ")}</Typography>
       <Box display="grid" sx={{ gridTemplateColumns: "repeat(4, 1fr)", m: 1 }}>
         {props.member.upgrades.map((upg) => (
           <PurchasedUpgrade key={upg} upgName={upg} />
@@ -214,6 +216,7 @@ function GangMemberUpgradePanel(props: IPanelProps): React.ReactElement {
 
 /** React Component for the popup that manages gang members upgrades */
 export function EquipmentsSubpage(): React.ReactElement {
+  const t = useMenuTextTranslation();
   const gang = useGang();
   const [filter, setFilter] = useState("");
 
@@ -233,7 +236,10 @@ export function EquipmentsSubpage(): React.ReactElement {
           </Typography>
         }
       >
-        <Typography sx={{ m: 1 }}>Discount: {formatPercent(1 - 1 / gang.getDiscount())}</Typography>
+        <Typography sx={{ m: 1 }}>
+          {t("Discount: ")}
+          {formatPercent(1 - 1 / gang.getDiscount())}
+        </Typography>
       </Tooltip>
 
       <TextField
@@ -244,7 +250,7 @@ export function EquipmentsSubpage(): React.ReactElement {
           startAdornment: <SearchIcon />,
           spellCheck: false,
         }}
-        placeholder="Filter by member name"
+        placeholder={t("Filter by member name")}
         sx={{ m: 1, width: "15%" }}
       />
 

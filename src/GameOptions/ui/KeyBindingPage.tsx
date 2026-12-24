@@ -25,6 +25,7 @@ import {
 import { GameOptionsPage } from "./GameOptionsPage";
 import { dialogBoxCreate } from "../../ui/React/DialogBox";
 import { knowAboutBitverse } from "../../BitNode/BitNodeUtils";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 function determineConflictKeys(
   keyBindingType: KeyBindingType,
@@ -137,6 +138,7 @@ function SettingUpKeyBindingModal({
   keyBindingType: KeyBindingType;
   isPrimary: boolean;
 }): React.ReactElement {
+  const t = useMenuTextTranslation();
   const [combination, setCombination] = useState(getKeyCombination(CurrentKeyBindings, keyBindingType, isPrimary));
   const [conflicts, setConflicts] = useState(
     combination ? determineConflictKeys(keyBindingType, isPrimary, combination) : new Set<string>(),
@@ -211,7 +213,7 @@ function SettingUpKeyBindingModal({
   return (
     <Modal open={open} onClose={onClose}>
       <div style={{ textAlign: "center" }}>
-        <Typography style={{ padding: "10px 20px" }}>Press the key you would like to use</Typography>
+        <Typography style={{ padding: "10px 20px" }}>{t("Press the key you would like to use")}</Typography>
         <Typography
           minHeight="100px"
           display="flex"
@@ -223,22 +225,24 @@ function SettingUpKeyBindingModal({
           {parseKeyCombinationToString(combination)}
         </Typography>
         <Typography style={{ margin: "15px 0" }}>
-          {conflicts.size === 0 ? "No conflicts detected" : `Conflicts: ${[...conflicts]}`}
+          {conflicts.size === 0
+            ? t("No conflicts detected")
+            : `${t("Conflicts: ")}${[...conflicts].map((conflict) => t(conflict)).join(", ")}`}
         </Typography>
         <div style={{ margin: "10px 0" }}>
           <Button style={{ minWidth: "100px" }} onClick={onClickClear}>
-            Clear
+            {t("Clear")}
           </Button>
           <Button style={{ marginLeft: "10px", minWidth: "100px" }} onClick={onClickDefault}>
-            Default
+            {t("Default")}
           </Button>
         </div>
         <div>
           <Button style={{ minWidth: "100px" }} onClick={onClickOK}>
-            OK
+            {t("OK")}
           </Button>
           <Button style={{ marginLeft: "10px", minWidth: "100px" }} onClick={onClickCancel}>
-            Cancel
+            {t("Cancel")}
           </Button>
         </div>
       </div>
@@ -247,6 +251,7 @@ function SettingUpKeyBindingModal({
 }
 
 export function KeyBindingPage(): React.ReactElement {
+  const t = useMenuTextTranslation();
   const [popupOpen, setPopupOpen] = useState(false);
   const [keyBindingType, setKeyBindingType] = useState<KeyBindingType>(ComplexPage.Options);
   const [isPrimary, setIsPrimary] = useState(true);
@@ -261,23 +266,27 @@ export function KeyBindingPage(): React.ReactElement {
     dialogBoxCreate(
       <>
         <Typography>
-          You can assign up to 2 key combinations per "action". If a key combination is assigned to many actions,
-          pressing that key combination will perform all those actions.
+          {t(
+            'You can assign up to 2 key combinations per "action". If a key combination is assigned to many actions, pressing that key combination will perform all those actions.',
+          )}
         </Typography>
         <br />
         <Typography>
-          Some key combinations cannot be used. Your OS and browsers usually have some built-in key bindings that cannot
-          be overridden. For example, on Windows, Windows+R always opens the "Run" dialog.
+          {t(
+            'Some key combinations cannot be used. Your OS and browsers usually have some built-in key bindings that cannot be overridden. For example, on Windows, Windows+R always opens the "Run" dialog.',
+          )}
         </Typography>
         <br />
         <Typography>
-          When you set up key bindings, the list of conflicts may contain "Endgame content". It means that the key
-          combination is currently used for features that you have not unlocked.
+          {t(
+            'When you set up key bindings, the list of conflicts may contain "Endgame content". It means that the key combination is currently used for features that you have not unlocked.',
+          )}
         </Typography>
         <br />
         <Typography>
-          On non-Apple keyboards, the "Windows" key (other names: win, start, super, meta, etc.) is shown as ⊞. On Apple
-          keyboards, the command key is shown as ⌘.
+          {t(
+            'On non-Apple keyboards, the "Windows" key (other names: win, start, super, meta, etc.) is shown as ⊞. On Apple keyboards, the command key is shown as ⌘.',
+          )}
         </Typography>
       </>,
     );
@@ -325,7 +334,7 @@ export function KeyBindingPage(): React.ReactElement {
 
   return (
     <GameOptionsPage title="Key Binding">
-      <Button onClick={onClickHowToUse}>How to use</Button>
+      <Button onClick={onClickHowToUse}>{t("How to use")}</Button>
       <br />
       <table>
         <tbody>{keyBindingRows}</tbody>

@@ -4,6 +4,7 @@ import { Modal } from "../../ui/React/Modal";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 interface IProps {
   open: boolean;
@@ -14,6 +15,7 @@ interface IProps {
 }
 
 export function PlaceOrderModal(props: IProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   const [price, setPrice] = useState<number | null>(null);
   function onClick(): void {
     if (price === null) return;
@@ -33,7 +35,7 @@ export function PlaceOrderModal(props: IProps): React.ReactElement {
         autoFocus
         type="number"
         onChange={onChange}
-        placeholder="price"
+        placeholder={t("price")}
         InputProps={{
           endAdornment: <Button onClick={onClick}>{props.placeText}</Button>,
         }}

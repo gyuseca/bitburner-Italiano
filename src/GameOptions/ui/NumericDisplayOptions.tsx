@@ -5,10 +5,12 @@ import { OptionSwitch } from "../../ui/React/OptionSwitch";
 import { GameOptionsPage } from "./GameOptionsPage";
 import { FormatsNeedToChange } from "../../ui/formatNumber";
 import { OptionsSlider } from "./OptionsSlider";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 const DEFAULT_CURRENCY_SYMBOL = "$";
 
 export const NumericDisplayPage = (): React.ReactElement => {
+  const t = useMenuTextTranslation();
   const [locale, setLocale] = useState(Settings.Locale);
   const [currencySymbol, setCurrencySymbol] = useState(Settings.CurrencySymbol);
 
@@ -39,13 +41,10 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.useEngineeringNotation = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Use engineering notation instead of scientific notation for exponential form"
-        tooltip={
-          <>
-            If this is set, numbers displayed in exponential form will use engineering notation instead of scientific
-            notation.
-          </>
-        }
+        text={t("Use engineering notation instead of scientific notation for exponential form")}
+        tooltip={t(
+          "If this is set, numbers displayed in exponential form will use engineering notation instead of scientific notation.",
+        )}
       />
       <OptionSwitch
         checked={Settings.disableSuffixes}
@@ -53,13 +52,10 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.disableSuffixes = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Use exponential form instead of suffixed form"
-        tooltip={
-          <>
-            If this is set, suffixed form will not be used, and numbers that would have been suffixed will be displayed
-            with exponential form instead.
-          </>
-        }
+        text={t("Use exponential form instead of suffixed form")}
+        tooltip={t(
+          "If this is set, suffixed form will not be used, and numbers that would have been suffixed will be displayed with exponential form instead.",
+        )}
       />
       <OptionSwitch
         checked={Settings.hideThousandsSeparator}
@@ -67,17 +63,17 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.hideThousandsSeparator = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Hide thousands separator"
-        tooltip={<>If this is set, thousands separators will not be displayed.</>}
+        text={t("Hide thousands separator")}
+        tooltip={t("If this is set, thousands separators will not be displayed.")}
       />
       <OptionsSlider
-        label="Fractional Digits"
+        label={t("Fractional Digits")}
         initialValue={Settings.fractionalDigits}
         callback={handleFractionalDigitChange}
         step={1}
         min={0}
         max={5}
-        tooltip={<>The default number of decimal places to display on small numbers. Default value: 3</>}
+        tooltip={<>{t("The default number of decimal places to display on small numbers. Default value: 3")}</>}
       />
       <OptionSwitch
         checked={Settings.hideTrailingDecimalZeros}
@@ -85,8 +81,8 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.hideTrailingDecimalZeros = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Hide trailing fractional zeroes for decimals"
-        tooltip={<>If this is set, zeroes at the end of a fractional part of a decimal will not be displayed.</>}
+        text={t("Hide trailing fractional zeroes for decimals")}
+        tooltip={t("If this is set, zeroes at the end of a fractional part of a decimal will not be displayed.")}
       />
       <OptionSwitch
         checked={Settings.UseIEC60027_2}
@@ -94,12 +90,16 @@ export const NumericDisplayPage = (): React.ReactElement => {
           Settings.UseIEC60027_2 = newValue;
           FormatsNeedToChange.emit();
         }}
-        text="Use GiB instead of GB"
-        tooltip={
-          <>If this is set all references to memory will use GiB instead of GB, in accordance with IEC 60027-2.</>
-        }
+        text={t("Use GiB instead of GB")}
+        tooltip={t(
+          "If this is set all references to memory will use GiB instead of GB, in accordance with IEC 60027-2.",
+        )}
       />
-      <Select startAdornment={<Typography>Locale:&nbsp;</Typography>} value={locale} onChange={handleLocaleChange}>
+      <Select
+        startAdornment={<Typography>{t("Locale:")}&nbsp;</Typography>}
+        value={locale}
+        onChange={handleLocaleChange}
+      >
         <MenuItem value="en">en</MenuItem>
         <MenuItem value="bg">bg</MenuItem>
         <MenuItem value="cs">cs</MenuItem>
@@ -119,7 +119,7 @@ export const NumericDisplayPage = (): React.ReactElement => {
       <div style={{ marginTop: "16px" }}>
         <TextField
           InputProps={{
-            startAdornment: <Typography sx={{ whiteSpace: "nowrap" }}>Currency Symbol:&nbsp;</Typography>,
+            startAdornment: <Typography sx={{ whiteSpace: "nowrap" }}>{t("Currency Symbol:")}&nbsp;</Typography>,
           }}
           value={currencySymbol}
           onChange={handleCurrencySymbolChange}
@@ -132,8 +132,8 @@ export const NumericDisplayPage = (): React.ReactElement => {
             Settings.CurrencySymbolAfterValue = newValue;
             FormatsNeedToChange.emit();
           }}
-          text="Move the currency symbol to be after the value"
-          tooltip={<>If enabled, the currency symbol appears after the number (e.g., 100€ instead of €100)</>}
+          text={t("Move the currency symbol to be after the value")}
+          tooltip={t("If enabled, the currency symbol appears after the number (e.g., 100€ instead of €100)")}
         />
       </div>
     </GameOptionsPage>

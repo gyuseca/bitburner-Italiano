@@ -4,8 +4,10 @@ import { GameOptionsPage } from "./GameOptionsPage";
 import { OptionsSlider } from "./OptionsSlider";
 import { AutoexecInput } from "./AutoexecInput";
 import { OptionSwitch } from "../../ui/React/OptionSwitch";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 export const SystemPage = (): React.ReactElement => {
+  const t = useMenuTextTranslation();
   const [recentScriptsSize, setRecentScriptsSize] = useState(Settings.MaxRecentScriptsCapacity);
   const [logSize, setLogSize] = useState(Settings.MaxLogCapacity);
   const [portSize, setPortSize] = useState(Settings.MaxPortCapacity);
@@ -47,26 +49,27 @@ export const SystemPage = (): React.ReactElement => {
       {/* Wrap in a React fragment to prevent the sliders from breaking as list items */}
       <>
         <AutoexecInput
-          label="Autoexec Script + Args"
+          label={t("Autoexec Script + Args")}
           tooltip={
             <>
-              Path to a script (with optional args) to run on game load. The script will be run on home, launched before
-              any saved running scripts. It will have the "temporary" setting, so if it stays running it won't be saved.
+              {t(
+                'Path to a script (with optional args) to run on game load. The script will be run on home, launched before any saved running scripts. It will have the "temporary" setting, so if it stays running it won\'t be saved.',
+              )}
             </>
           }
         />
         <br />
         <OptionsSlider
-          label="Recently killed scripts size"
+          label={t("Recently killed scripts size")}
           initialValue={recentScriptsSize}
           callback={handleRecentScriptsSizeChange}
           step={25}
           min={0}
           max={500}
-          tooltip={<>The maximum number of recently killed scripts the game will keep.</>}
+          tooltip={<>{t("The maximum number of recently killed scripts the game will keep.")}</>}
         />
         <OptionsSlider
-          label="Netscript log size"
+          label={t("Netscript log size")}
           initialValue={logSize}
           callback={handleLogSizeChange}
           step={20}
@@ -74,13 +77,14 @@ export const SystemPage = (): React.ReactElement => {
           max={500}
           tooltip={
             <>
-              The maximum number of lines a script's logs can hold. Setting this too high can cause the game to use a
-              lot of memory if you have many scripts running.
+              {t(
+                "The maximum number of lines a script's logs can hold. Setting this too high can cause the game to use a lot of memory if you have many scripts running.",
+              )}
             </>
           }
         />
         <OptionsSlider
-          label="Netscript port size"
+          label={t("Netscript port size")}
           initialValue={portSize}
           callback={handlePortSizeChange}
           step={1}
@@ -88,13 +92,14 @@ export const SystemPage = (): React.ReactElement => {
           max={100}
           tooltip={
             <>
-              The maximum number of entries that can be written to a port using Netscript's write() function. Setting
-              this too high can cause the game to use a lot of memory.
+              {t(
+                "The maximum number of entries that can be written to a port using Netscript's write() function. Setting this too high can cause the game to use a lot of memory.",
+              )}
             </>
           }
         />
         <OptionsSlider
-          label="Terminal capacity"
+          label={t("Terminal capacity")}
           initialValue={terminalSize}
           callback={handleTerminalSizeChange}
           step={50}
@@ -102,24 +107,25 @@ export const SystemPage = (): React.ReactElement => {
           max={500}
           tooltip={
             <>
-              The maximum number of entries that can be written to the terminal. Setting this too high can cause the
-              game to use a lot of memory.
+              {t(
+                "The maximum number of entries that can be written to the terminal. Setting this too high can cause the game to use a lot of memory.",
+              )}
             </>
           }
           marks
         />
         <OptionsSlider
-          label="Autosave interval (s)"
+          label={t("Autosave interval (s)")}
           initialValue={autosaveInterval}
           callback={handleAutosaveIntervalChange}
           step={30}
           min={0}
           max={600}
-          tooltip={<>The time (in seconds) between each autosave. Set to 0 to disable autosave.</>}
+          tooltip={<>{t("The time (in seconds) between each autosave. Set to 0 to disable autosave.")}</>}
           marks
         />
         <OptionsSlider
-          label="Tail render interval (ms)"
+          label={t("Tail render interval (ms)")}
           initialValue={tailRenderInterval}
           callback={handleTailIntervalChange}
           step={100}
@@ -127,8 +133,9 @@ export const SystemPage = (): React.ReactElement => {
           max={5000}
           tooltip={
             <>
-              The minimum number of milliseconds between tail rerenders. Setting this too low can result in poor
-              performance if you have many tail windows open.
+              {t(
+                "The minimum number of milliseconds between tail rerenders. Setting this too low can result in poor performance if you have many tail windows open.",
+              )}
             </>
           }
         />
@@ -137,14 +144,14 @@ export const SystemPage = (): React.ReactElement => {
       <OptionSwitch
         checked={Settings.SuppressSavedGameToast}
         onChange={(newValue) => (Settings.SuppressSavedGameToast = newValue)}
-        text="Suppress Auto-Save Game Toast"
-        tooltip={<>If this is set, there will be no "Game Saved!" toast appearing after an auto-save.</>}
+        text={t("Suppress Auto-Save Game Toast")}
+        tooltip={<>{t('If this is set, there will be no "Game Saved!" toast appearing after an auto-save.')}</>}
       />
       <OptionSwitch
         checked={Settings.SuppressAutosaveDisabledWarnings}
         onChange={(newValue) => (Settings.SuppressAutosaveDisabledWarnings = newValue)}
-        text="Suppress Auto-Save Disabled Warning"
-        tooltip={<>If this is set, there will be no warning triggered when auto-save is disabled (at 0).</>}
+        text={t("Suppress Auto-Save Disabled Warning")}
+        tooltip={<>{t("If this is set, there will be no warning triggered when auto-save is disabled (at 0).")}</>}
       />
       <OptionSwitch
         checked={Settings.EnableSaveDataBackupReminder}
@@ -156,24 +163,24 @@ export const SystemPage = (): React.ReactElement => {
           shouldShowPrompt: (switchNewValue) => !switchNewValue,
           text: "Are you sure you want to disable the reminder?",
         }}
-        text="Enable save data backup reminder"
-        tooltip={<>If disabled, we will not remind you to back up your save data.</>}
+        text={t("Enable save data backup reminder")}
+        tooltip={<>{t("If disabled, we will not remind you to back up your save data.")}</>}
       />
       <OptionSwitch
         checked={Settings.SaveGameOnFileSave}
         onChange={(newValue) => (Settings.SaveGameOnFileSave = newValue)}
-        text="Save game on file save"
-        tooltip={<>Save your game any time a file is saved in the script editor.</>}
+        text={t("Save game on file save")}
+        tooltip={<>{t("Save your game any time a file is saved in the script editor.")}</>}
       />
       <OptionSwitch
         checked={Settings.ExcludeRunningScriptsFromSave}
         onChange={(newValue) => (Settings.ExcludeRunningScriptsFromSave = newValue)}
-        text="Exclude Running Scripts from Save"
+        text={t("Exclude Running Scripts from Save")}
         tooltip={
           <>
-            If this is set, the save file will exclude all running scripts. This is only useful if your save is lagging
-            a lot. You'll have to restart your script every time you launch the game, possibly by using the "autoexec"
-            option.
+            {t(
+              'If this is set, the save file will exclude all running scripts. This is only useful if your save is lagging a lot. You\'ll have to restart your script every time you launch the game, possibly by using the "autoexec" option.',
+            )}
           </>
         }
       />

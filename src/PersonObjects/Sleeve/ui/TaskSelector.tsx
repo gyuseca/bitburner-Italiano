@@ -19,6 +19,7 @@ import { Factions } from "../../../Faction/Factions";
 import { getEnumHelper } from "../../../utils/EnumHelper";
 import { SleeveWorkType } from "../Work/Work";
 import { getRecordKeys } from "../../../Types/Record";
+import { useMenuTextTranslation } from "../../../Localization/MenuTranslations";
 
 const universitySelectorOptions = Object.values(UniversityClassType);
 
@@ -239,6 +240,7 @@ const canDo = {
 } as const;
 
 export function TaskSelector(props: IProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   const s0 = props.abc[0];
   const s1 = props.abc[1];
   const s2 = props.abc[2];
@@ -283,7 +285,7 @@ export function TaskSelector(props: IProps): React.ReactElement {
       <Select onChange={onS0Change} value={s0} sx={{ width: "100%" }}>
         {validActions.map((task) => (
           <MenuItem key={task} value={task}>
-            {task}
+            {t(task)}
           </MenuItem>
         ))}
       </Select>
@@ -292,7 +294,7 @@ export function TaskSelector(props: IProps): React.ReactElement {
           <Select onChange={onS1Change} value={s1} sx={{ width: "100%" }}>
             {details.first.map((detail) => (
               <MenuItem key={detail} value={detail}>
-                {detail}
+                {t(detail)}
               </MenuItem>
             ))}
           </Select>
@@ -303,7 +305,7 @@ export function TaskSelector(props: IProps): React.ReactElement {
           <Select onChange={onS2Change} value={s2} sx={{ width: "100%" }}>
             {details2.map((detail) => (
               <MenuItem key={detail} value={detail}>
-                {detail}
+                {t(detail)}
               </MenuItem>
             ))}
           </Select>

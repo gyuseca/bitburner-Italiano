@@ -30,6 +30,7 @@ import Collapse from "@mui/material/Collapse";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import { PriceHistoryChart } from "./PriceHistoryChart";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 enum SelectorOrderType {
   Market = "Market Order",
@@ -45,6 +46,7 @@ interface IProps {
 
 /** React Component for a single stock ticker in the Stock Market UI */
 export function StockTicker(props: IProps): React.ReactElement {
+  const t = useMenuTextTranslation();
   const [orderType, setOrderType] = useState(SelectorOrderType.Market);
   const [position, setPosition] = useState(PositionType.Long);
   const [qty, setQty] = useState("");
@@ -288,25 +290,29 @@ export function StockTicker(props: IProps): React.ReactElement {
       <Collapse in={tickerOpen} unmountOnExit>
         <Box sx={{ mx: 4 }}>
           <Box display="flex" alignItems="center">
-            <TextField onChange={handleQuantityChange} placeholder="Quantity (Shares)" value={qty} />
+            <TextField onChange={handleQuantityChange} placeholder={t("Quantity (Shares)")} value={qty} />
             <Select onChange={handlePositionTypeChange} value={position}>
               <MenuItem value={PositionType.Long}>Long</MenuItem>
               {hasShortAccess() && <MenuItem value={PositionType.Short}>Short</MenuItem>}
             </Select>
             <Select onChange={handleOrderTypeChange} value={orderType}>
-              <MenuItem value={SelectorOrderType.Market}>{SelectorOrderType.Market}</MenuItem>
-              {hasOrderAccess() && <MenuItem value={SelectorOrderType.Limit}>{SelectorOrderType.Limit}</MenuItem>}
-              {hasOrderAccess() && <MenuItem value={SelectorOrderType.Stop}>{SelectorOrderType.Stop}</MenuItem>}
+              <MenuItem value={SelectorOrderType.Market}>{t(SelectorOrderType.Market)}</MenuItem>
+              {hasOrderAccess() && <MenuItem value={SelectorOrderType.Limit}>{t(SelectorOrderType.Limit)}</MenuItem>}
+              {hasOrderAccess() && <MenuItem value={SelectorOrderType.Stop}>{t(SelectorOrderType.Stop)}</MenuItem>}
             </Select>
 
-            <StockTickerTxButton onClick={handleBuyButtonClick} text={"Buy"} tooltip={getBuyTransactionCostContent()} />
+            <StockTickerTxButton
+              onClick={handleBuyButtonClick}
+              text={t("Buy")}
+              tooltip={getBuyTransactionCostContent()}
+            />
             <StockTickerTxButton
               onClick={handleSellButtonClick}
-              text={"Sell"}
+              text={t("Sell")}
               tooltip={getSellTransactionCostContent()}
             />
-            <StockTickerTxButton onClick={handleBuyMaxButtonClick} text={"Buy MAX"} />
-            <StockTickerTxButton onClick={handleSellAllButtonClick} text={"Sell ALL"} />
+            <StockTickerTxButton onClick={handleBuyMaxButtonClick} text={t("Buy MAX")} />
+            <StockTickerTxButton onClick={handleSellAllButtonClick} text={t("Sell ALL")} />
           </Box>
 
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
@@ -320,8 +326,8 @@ export function StockTicker(props: IProps): React.ReactElement {
           </Box>
 
           <PlaceOrderModal
-            text={modalProps.text}
-            placeText={modalProps.placeText}
+            text={t(modalProps.text)}
+            placeText={t(modalProps.placeText)}
             place={modalProps.place}
             open={open}
             onClose={() => setOpen(false)}

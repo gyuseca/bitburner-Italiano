@@ -11,6 +11,7 @@ import { CorruptibleText } from "../../ui/React/CorruptibleText";
 import { Settings } from "../../Settings/Settings";
 import { getOpponentStats } from "../boardAnalysis/scoring";
 import { showWorldDemon } from "../boardAnalysis/goAI";
+import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
 
 interface IProps {
   open: boolean;
@@ -21,6 +22,7 @@ interface IProps {
 const boardSizeOptions = boardSizes.filter((size) => size !== 19);
 
 export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProps): React.ReactElement => {
+  const t = useMenuTextTranslation();
   const { classes } = boardStyles({});
   const [opponent, setOpponent] = useState<GoOpponent>(Go.currentGame?.ai ?? GoOpponent.SlumSnakes);
   const preselectedBoardSize =
@@ -62,14 +64,14 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
       <div className={classes.searchBox}>
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
           <br />
-          <Typography variant="h4">IPvGO Subnet Search</Typography>
+          <Typography variant="h4">{t("IPvGO Subnet Search")}</Typography>
           <br />
         </Box>
         <br />
         <br />
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
           <Typography className={classes.opponentLabel}>
-            {opponent !== GoOpponent.none ? "Opponent Faction: " : ""}
+            {opponent !== GoOpponent.none ? t("Opponent Faction: ") : ""}
           </Typography>
           <Select value={opponent} onChange={changeOpponent} sx={{ mr: 1 }}>
             {opponentFactions.map((faction) => (
@@ -77,14 +79,14 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
                 {faction === GoOpponent.w0r1d_d43m0n ? (
                   <CorruptibleText content="???????????????" spoiler={false} />
                 ) : (
-                  `${faction} (${opponentDetails[faction].description})`
+                  `${faction} (${t(opponentDetails[faction].description)})`
                 )}
               </MenuItem>
             ))}
           </Select>
         </Box>
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
-          <Typography className={classes.opponentLabel}>Subnet size: </Typography>
+          <Typography className={classes.opponentLabel}>{t("Subnet size: ")}</Typography>
           {opponent === GoOpponent.w0r1d_d43m0n ? (
             <Typography>????</Typography>
           ) : (
@@ -134,18 +136,19 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
         <br />
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
           <Typography>
-            {opponent !== GoOpponent.none ? "Faction subnet bonus:" : ""} {opponentDetails[opponent].bonusDescription}
+            {opponent !== GoOpponent.none ? t("Faction subnet bonus:") : ""}{" "}
+            {t(opponentDetails[opponent].bonusDescription)}
           </Typography>
         </Box>
         <br />
         <br />
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
-          <Button onClick={onSearch}>Search for Subnet</Button>
-          <Button onClick={cancel}>Cancel</Button>
+          <Button onClick={onSearch}>{t("Search for Subnet")}</Button>
+          <Button onClick={cancel}>{t("Cancel")}</Button>
         </Box>
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
           <Typography onClick={showInstructions} className={classes.link}>
-            How to Play
+            {t("How to Play")}
           </Typography>
         </Box>
       </div>
