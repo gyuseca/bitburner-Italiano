@@ -14,6 +14,7 @@ import { FavorInfo } from "../../ui/React/FavorInfo";
 import Tooltip from "@mui/material/Tooltip";
 import InfoIcon from "@mui/icons-material/Info";
 import Grade from "@mui/icons-material/Grade";
+import { translateFactionInfoText, translateFactionText } from "../../Localization/FactionTranslations";
 
 interface IProps {
   faction: Faction;
@@ -25,11 +26,13 @@ export function Info(props: IProps): React.ReactElement {
 
   return (
     <>
-      <Typography sx={{ whiteSpace: "pre-wrap" }}>{props.factionInfo.infoText}</Typography>
+      <Typography sx={{ whiteSpace: "pre-wrap" }}>
+        {translateFactionInfoText(props.faction.name, "description", props.factionInfo.infoText)}
+      </Typography>
       {props.factionInfo.enemies.length > 0 && (
         <Typography component="div">
           <br />
-          This faction is enemies with: {props.factionInfo.enemies.join(", ")}.
+          {translateFactionText("is enemies with:")} {props.factionInfo.enemies.join(", ")}.
         </Typography>
       )}
       <Typography>-------------------------</Typography>
@@ -39,20 +42,18 @@ export function Info(props: IProps): React.ReactElement {
       <Typography>-------------------------</Typography>
       <Typography variant="h5" style={{ display: "flex", alignItems: "center" }}>
         <Grade style={{ fontSize: "1.1em", marginRight: "10px" }} />
-        Special Campaign
+        {translateFactionText("Special Campaign")}
         <Tooltip
           title={
-            <>
-              Some factions are developing special campaigns for researching breakthrough technology or executing
-              initiatives. Some campaigns may be complete, while others remain unfinished. Explore them now, and return
-              later if a campaign is not yet complete to see what unfolds.
-            </>
+            translateFactionText(
+              "Some factions are developing special campaigns for researching breakthrough technology or executing initiatives. Some campaigns may be complete, while others remain unfinished. Explore them now, and return later if a campaign is not yet complete to see what unfolds.",
+            )
           }
         >
           <InfoIcon sx={{ fontSize: "0.8em", marginLeft: "10px" }} />
         </Tooltip>
       </Typography>
-      {props.factionInfo.campaign ? props.factionInfo.campaign() : <Typography>None</Typography>}
+      {props.factionInfo.campaign ? props.factionInfo.campaign() : <Typography>{translateFactionText("None")}</Typography>}
       <Typography>-------------------------</Typography>
     </>
   );

@@ -24,6 +24,12 @@ import { calculateGraftingTimeWithBonus, getGraftingAvailableAugs } from "../Gra
 import { useCycleRerender } from "../../../ui/React/hooks";
 import type { Result } from "@nsdefs";
 import { dialogBoxCreate } from "../../../ui/React/DialogBox";
+import {
+  translateAugmentationInfo,
+  translateAugmentationStats,
+  translateAugmentationUI,
+  useAugmentationUITranslation,
+} from "../../../Localization/AugmentationTranslations";
 
 export const GraftableAugmentations = (): Record<string, GraftableAugmentation> => {
   const gAugs: Record<string, GraftableAugmentation> = {};
@@ -37,13 +43,19 @@ export const GraftableAugmentations = (): Record<string, GraftableAugmentation> 
 
 const canGraft = (aug: GraftableAugmentation): Result => {
   if (Player.city !== CityName.NewTokyo) {
-    return { success: false, message: "You must be in New Tokyo to begin grafting an augmentation." };
+    return {
+      success: false,
+      message: translateAugmentationUI("You must be in New Tokyo to begin grafting an augmentation."),
+    };
   }
   if (Player.money < aug.cost) {
-    return { success: false, message: "You do not have enough money." };
+    return { success: false, message: translateAugmentationUI("You do not have enough money.") };
   }
   if (!hasAugmentationPrereqs(aug.augmentation)) {
-    return { success: false, message: "You do not have the pre-requisites augmentations." };
+    return {
+      success: false,
+      message: translateAugmentationUI("You do not have the pre-requisites augmentations."),
+    };
   }
   return { success: true };
 };
@@ -53,11 +65,12 @@ interface IProps {
 }
 
 const AugPreReqsChecklist = (props: IProps): React.ReactElement => {
+  const t = useAugmentationUITranslation();
   const aug = props.aug;
 
   return (
     <Typography color={Settings.theme.money}>
-      <b>Prerequisites:</b>
+      <b>{t("Prerequisites:")}</b>
       <br />
       {aug.prereqs.map((preAug) => (
         <span key={preAug} style={{ display: "flex", alignItems: "center" }}>
@@ -70,6 +83,7 @@ const AugPreReqsChecklist = (props: IProps): React.ReactElement => {
 };
 
 export const GraftingRoot = (): React.ReactElement => {
+  const t = useAugmentationUITranslation();
   const graftableAugmentations = useState(GraftableAugmentations())[0];
 
   const [selectedAug, setSelectedAug] = useState<AugmentationName | undefined>(getGraftingAvailableAugs()[0]);
@@ -110,34 +124,36 @@ export const GraftingRoot = (): React.ReactElement => {
 
   return (
     <Container disableGutters maxWidth="lg" sx={{ mx: 0 }}>
-      <Button onClick={() => Router.back()}>Back</Button>
-      <Typography variant="h4">Grafting Laboratory</Typography>
+      <Button onClick={() => Router.back()}>{t("Back")}</Button>
+      <Typography variant="h4">{t("Grafting Laboratory")}</Typography>
       <Typography>
-        You find yourself in a secret laboratory, owned by a mysterious researcher.
+        {t("You find yourself in a secret laboratory, owned by a mysterious researcher.")}
         <br />
         <br />
-        The scientist explains that they've been studying augmentation grafting, the process of applying augmentations
-        without requiring a body reset.
+        {t(
+          "The scientist explains that they've been studying augmentation grafting, the process of applying augmentations without requiring a body reset.",
+        )}
         <br />
         <br />
-        Through legally questionable connections, the scientist has access to a vast array of augmentation blueprints,
-        even private designs. They offer to build and graft the augmentations to you, in exchange for both a hefty sum
-        of money, and being a lab rat.
+        {t(
+          "Through legally questionable connections, the scientist has access to a vast array of augmentation blueprints, even private designs. They offer to build and graft the augmentations to you, in exchange for both a hefty sum of money, and being a lab rat.",
+        )}
         <br />
         <br />
-        When grafting augmentations, prerequisites work the same way as usual. If an augmentation has prerequisites, you
-        must buy, install or graft those prerequisites before you can graft the augmentation.
+        {t(
+          "When grafting augmentations, prerequisites work the same way as usual. If an augmentation has prerequisites, you must buy, install or graft those prerequisites before you can graft the augmentation.",
+        )}
       </Typography>
 
       <Box sx={{ my: 3 }}>
         <Paper sx={{ p: 1 }}>
-          <Typography variant="h5">Graft Augmentations</Typography>
+          <Typography variant="h5">{t("Graft Augmentations")}</Typography>
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
             <Button sx={{ width: "100%" }} onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Cost)}>
-              Sort by Cost
+              {t("Sort by Cost")}
             </Button>
             <Button sx={{ width: "100%" }} onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Default)}>
-              Sort by Default Order
+              {t("Sort by Default Order")}
             </Button>
           </Box>
         </Paper>
@@ -179,7 +195,7 @@ export const GraftingRoot = (): React.ReactElement => {
                     sx={{ width: "100%" }}
                     disabled={!selected.checkResult.success}
                   >
-                    Graft Augmentation (
+                    {t("Graft Augmentation (")}
                     <Typography>
                       <Money money={graftableAugmentations[selected.name].cost} forPurchase={true} />
                     </Typography>
@@ -207,8 +223,10 @@ export const GraftingRoot = (): React.ReactElement => {
                 }}
                 confirmationText={
                   <Typography component="div" paddingBottom="1rem">
-                    Cancelling grafting will <b>not</b> save grafting progress, and the money you spent will <b>not</b>{" "}
-                    be returned.
+                    {t("Cancelling grafting will")} <b>{t("not")}</b> {t(
+                      "save grafting progress, and the money you spent will",
+                    )}{" "}
+                    <b>{t("not")}</b> {t("be returned.")}
                     {!Player.hasAugmentation(AugmentationName.CongruityImplant) &&
                       selectedAug !== AugmentationName.CongruityImplant && (
                         <>
@@ -222,7 +240,7 @@ export const GraftingRoot = (): React.ReactElement => {
               />
               <Box sx={{ maxHeight: 330, overflowY: "scroll" }}>
                 <Typography color={Settings.theme.info}>
-                  <b>Time to Graft:</b>{" "}
+                  <b>{t("Time to Graft:")}</b>{" "}
                   {convertTimeMsToTimeElapsedString(
                     calculateGraftingTimeWithBonus(graftableAugmentations[selected.name]),
                   )}
@@ -237,7 +255,7 @@ export const GraftingRoot = (): React.ReactElement => {
                   {(() => {
                     const info =
                       typeof selected.augmentation.info === "string" ? (
-                        <span>{selected.augmentation.info}</span>
+                        <span>{translateAugmentationInfo(selected.augmentation.name, selected.augmentation.info)}</span>
                       ) : (
                         selected.augmentation.info
                       );
@@ -246,7 +264,7 @@ export const GraftingRoot = (): React.ReactElement => {
                         {info}
                         <br />
                         <br />
-                        {selected.augmentation.stats}
+                        {translateAugmentationStats(selected.augmentation.name, selected.augmentation.stats)}
                       </>
                     );
                     return tooltip;
@@ -256,30 +274,31 @@ export const GraftingRoot = (): React.ReactElement => {
             </Box>
           </Paper>
         ) : (
-          <Typography>All augmentations owned</Typography>
+          <Typography>{t("All augmentations owned")}</Typography>
         )}
       </Box>
 
       <Box sx={{ my: 3 }}>
-        <Typography variant="h5">Entropy Virus</Typography>
+        <Typography variant="h5">{t("Entropy Virus")}</Typography>
 
         <Paper sx={{ my: 1, p: 1, width: "fit-content" }}>
           <Typography>
-            <b>Entropy strength:</b> {Player.entropy}
+            <b>{t("Entropy strength:")}</b> {Player.entropy}
             <br />
-            <b>All multipliers decreased by:</b>{" "}
-            {formatNumberNoSuffix((1 - CONSTANTS.EntropyEffect ** Player.entropy) * 100, 3)}% (multiplicative)
+            <b>{t("All multipliers decreased by:")}</b>{" "}
+            {formatNumberNoSuffix((1 - CONSTANTS.EntropyEffect ** Player.entropy) * 100, 3)}% {t("(multiplicative)")}
           </Typography>
         </Paper>
 
         <Typography>
-          When installed on an unconscious individual, augmentations are scanned by the body on awakening, eliminating
-          hidden malware. However, grafted augmentations do not provide this security measure.
+          {t(
+            "When installed on an unconscious individual, augmentations are scanned by the body on awakening, eliminating hidden malware. However, grafted augmentations do not provide this security measure.",
+          )}
           <br />
           <br />
-          Individuals who tested augmentation grafting have reported symptoms of an unknown virus, which persists even
-          after a body reset. They've dubbed it "Entropy". This virus seems to grow more potent with each grafted
-          augmentation...
+          {t(
+            'Individuals who tested augmentation grafting have reported symptoms of an unknown virus, which persists even after a body reset. They\'ve dubbed it "Entropy". This virus seems to grow more potent with each grafted augmentation...',
+          )}
         </Typography>
       </Box>
     </Container>

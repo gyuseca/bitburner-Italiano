@@ -16,12 +16,18 @@ import { PurchaseAugmentationModal } from "./PurchaseAugmentationModal";
 import { getAugCost, getAugLevel } from "../AugmentationHelpers";
 import { useRerender } from "../../ui/React/hooks";
 import { Requirement } from "../../ui/Components/Requirement";
+import {
+  translateAugmentationInfo,
+  translateAugmentationStats,
+  useAugmentationUITranslation,
+} from "../../Localization/AugmentationTranslations";
 
 interface IPreReqsProps {
   aug: Augmentation;
 }
 
 const PreReqs = (props: IPreReqsProps): React.ReactElement => {
+  const t = useAugmentationUITranslation();
   const ownedPreReqs = props.aug.prereqs.filter((aug) => Player.hasAugmentation(aug));
   const hasPreReqs = props.aug.prereqs.length > 0 && ownedPreReqs.length === props.aug.prereqs.length;
 
@@ -30,7 +36,7 @@ const PreReqs = (props: IPreReqsProps): React.ReactElement => {
       title={
         <>
           <Typography sx={{ color: Settings.theme.money }}>
-            This Augmentation has the following pre-requisite(s):
+            {t("This Augmentation has the following pre-requisite(s):")}
           </Typography>
           {props.aug.prereqs.map((preAug) => (
             <Requirement
@@ -57,12 +63,14 @@ const PreReqs = (props: IPreReqsProps): React.ReactElement => {
         {hasPreReqs ? (
           <>
             <CheckCircle fontSize="small" sx={{ mr: 1 }} />
-            Pre-requisites Owned
+            {t("Pre-requisites Owned")}
           </>
         ) : (
           <>
             <Report fontSize="small" sx={{ mr: 1 }} />
-            Missing {props.aug.prereqs.length - ownedPreReqs.length} pre-requisite(s)
+            {t("Missing ")}
+            {props.aug.prereqs.length - ownedPreReqs.length}
+            {t(" pre-requisite(s)")}
           </>
         )}
       </Typography>
@@ -75,28 +83,30 @@ interface IExclusiveProps {
 }
 
 const Exclusive = (props: IExclusiveProps): React.ReactElement => {
+  const t = useAugmentationUITranslation();
   return (
     <Tooltip
       title={
         <>
           <Typography sx={{ color: Settings.theme.money }}>
-            This Augmentation can only be acquired from the following source(s):
+            {t("This Augmentation can only be acquired from the following source(s):")}
           </Typography>
           <ul>
             <Typography sx={{ color: Settings.theme.money }}>
               <li>
-                <b>{props.aug.factions[0]}</b> faction
+                <b>{props.aug.factions[0]}</b>
+                {t(" faction")}
               </li>
               {Player.isAwareOfGang() && !props.aug.isSpecial && (
                 <li>
-                  Certain <b>gangs</b>
+                  {t("Certain ")}<b>{t("gangs")}</b>
                 </li>
               )}
               {Player.canAccessGrafting() &&
                 (!props.aug.isSpecial || props.aug.factions.includes(FactionName.Bladeburners)) &&
                 props.aug.name !== AugmentationName.TheRedPill && (
                   <li>
-                    <b>Grafting</b>
+                    <b>{t("Grafting")}</b>
                   </li>
                 )}
             </Typography>
@@ -149,6 +159,7 @@ interface IPurchasableAugProps {
 }
 
 export function PurchasableAugmentation(props: IPurchasableAugProps): React.ReactElement {
+  const t = useAugmentationUITranslation();
   const [open, setOpen] = useState(false);
   const rerender = useRerender();
   useEffect(() => {
@@ -164,7 +175,7 @@ export function PurchasableAugmentation(props: IPurchasableAugProps): React.Reac
   const augCosts = getAugCost(aug);
   const cost = props.parent.sleeveAugs ? aug.baseCost : augCosts.moneyCost;
   const repCost = augCosts.repCost;
-  const info = typeof aug.info === "string" ? <span>{aug.info}</span> : aug.info;
+  const info = typeof aug.info === "string" ? <span>{translateAugmentationInfo(aug.name, aug.info)}</span> : aug.info;
   const description = (
     <>
       {info}
@@ -172,7 +183,7 @@ export function PurchasableAugmentation(props: IPurchasableAugProps): React.Reac
         <>
           <br />
           <br />
-          {aug.stats}
+          {translateAugmentationStats(aug.name, aug.stats)}
         </>
       )}
     </>
@@ -200,7 +211,7 @@ export function PurchasableAugmentation(props: IPurchasableAugProps): React.Reac
             disabled={!props.parent.canPurchase(aug) || props.owned}
             sx={{ width: "48px", height: "36px", float: "left", clear: "none", mr: 1 }}
           >
-            {props.owned ? "Owned" : "Buy"}
+            {props.owned ? t("Owned") : t("Buy")}
           </Button>
 
           <Box sx={{ maxWidth: props.owned ? "100%" : "85%" }}>

@@ -8,6 +8,7 @@ import { Report } from "@mui/icons-material";
 import { Settings } from "../../Settings/Settings";
 import { FactionName } from "../Enums";
 import { Factions } from "../Factions";
+import { translateFactionInvitation } from "../../Localization/FactionTranslations";
 
 type NewInvitation = {
   type: "New";
@@ -61,16 +62,18 @@ export function FactionInvitationManager({ hidden }: { hidden: boolean }): React
 
   return (
     <Modal open={!hidden && faction !== null} onClose={close}>
-      <Typography variant="h4">You received a faction invitation.</Typography>
+      <Typography variant="h4">{translateFactionInvitation("You received a faction invitation.")}</Typography>
       <Typography>
-        Would you like to join <b>{faction?.name}</b>?
+        {translateFactionInvitation("Would you like to join")} <b>{faction?.name}</b>?
       </Typography>
       {enemies.length > 0 && (
         <Typography component="div">
           <br />
-          Joining this faction will prevent you from joining its enemies until you next install augmentations.
+          {translateFactionInvitation(
+            "Joining this faction will prevent you from joining its enemies until you next install augmentations.",
+          )}
           <br />
-          {faction?.name} is enemies with:
+          {faction?.name} {translateFactionInvitation("is enemies with:")}
           {enemies.map((enemy) => (
             <Typography key={enemy} sx={{ display: "flex", alignItems: "center" }}>
               <Report sx={{ marginLeft: 2, marginRight: 1, color: Settings.theme.error }} />
@@ -81,9 +84,9 @@ export function FactionInvitationManager({ hidden }: { hidden: boolean }): React
       )}
       <br />
       <Button onClick={join} sx={{ marginRight: 1 }}>
-        Join
+        {translateFactionInvitation("Join")}
       </Button>
-      <Button onClick={close}>Decide later</Button>
+      <Button onClick={close}>{translateFactionInvitation("Decide later")}</Button>
     </Modal>
   );
 }

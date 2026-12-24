@@ -10,6 +10,7 @@ import { mergePlayerDefinedKeyBindings } from "../utils/KeyBindingUtils";
 import { assertObject } from "../utils/TypeAssertion";
 import { Settings } from "./Settings";
 import { Reviver } from "../utils/GenericReviver";
+import { isLanguage, setLanguage } from "../Localization/Localization";
 
 /**
  * This function won't be able to catch **all** invalid hostnames. In order to validate a hostname properly, we need to
@@ -130,6 +131,10 @@ export function loadSettings(saveString: string) {
     styles: Settings.styles,
     KeyBindings: Settings.KeyBindings,
   });
+  setLanguage(isLanguage(Settings.Language) ? Settings.Language : "en");
+  if (typeof Settings.LanguageSelectionComplete !== "boolean") {
+    Settings.LanguageSelectionComplete = false;
+  }
   /**
    * The hostname and port of RFA have not been validated properly, so the save data may contain invalid data. In that
    * case, we set them to the default value.

@@ -16,6 +16,7 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { canPurchaseMemoryUpgrade, purchaseSleeveMemoryUpgrade } from "../SleeveCovenantPurchases";
 import { dialogBoxCreate } from "../../../ui/React/DialogBox";
+import { translateFactionText } from "../../../Localization/FactionTranslations";
 
 interface IProps {
   index: number;
@@ -46,7 +47,7 @@ export function CovenantSleeveMemoryUpgrade(props: IProps): React.ReactElement {
   function purchaseMemory(): void {
     const result = purchaseSleeveMemoryUpgrade(props.sleeve, amt);
     if (!result.success) {
-      dialogBoxCreate(result.message);
+      dialogBoxCreate(translateFactionText(result.message));
       return;
     }
     props.rerender();
@@ -55,20 +56,24 @@ export function CovenantSleeveMemoryUpgrade(props: IProps): React.ReactElement {
   return (
     <Paper sx={{ my: 1, p: 1 }}>
       <Typography variant="h6" color="primary">
-        Upgrade Memory of Sleeve {props.index}
+        {translateFactionText(`Upgrade Memory of Sleeve ${props.index}`)}
       </Typography>
       <Typography>
-        Purchase a memory upgrade for your sleeve. Note that a sleeve's max memory is 100 (current:{" "}
+        {translateFactionText(
+          "Purchase a memory upgrade for your sleeve. Note that a sleeve's max memory is 100 (current:",
+        )}{" "}
         {formatSleeveMemory(props.sleeve.memory)})
       </Typography>
 
       <Box display="flex" flexDirection="row" alignItems="center">
-        <Typography>Amount of memory to purchase (must be an integer):&nbsp;</Typography>
+        <Typography>
+          {translateFactionText("Amount of memory to purchase (must be an integer):")}&nbsp;
+        </Typography>
         <TextField onChange={changePurchaseAmount} type={"number"} value={amt} />
       </Box>
       <br />
       <Button disabled={!canPurchaseMemoryUpgrade(props.sleeve, amt).success} onClick={purchaseMemory}>
-        Purchase {amt} memory&nbsp;-&nbsp;
+        {translateFactionText(`Purchase ${amt} memory`)}&nbsp;-&nbsp;
         <Money money={props.sleeve.getMemoryUpgradeCost(amt)} forPurchase={true} />
       </Button>
     </Paper>

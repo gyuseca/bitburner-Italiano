@@ -8,6 +8,7 @@ import { KEY } from "../../utils/KeyboardEventKey";
 import { FactionName } from "@enums";
 import { canCreateGang } from "../../Gang/helpers";
 import { dialogBoxCreate } from "../../ui/React/DialogBox";
+import { translateFactionText } from "../../Localization/FactionTranslations";
 
 interface IProps {
   open: boolean;
@@ -18,14 +19,12 @@ interface IProps {
 /** React Component for the popup used to create a new gang. */
 export function CreateGangModal(props: IProps): React.ReactElement {
   const combatGangText =
-    props.facName +
-    " is a COMBAT gang and its members will have different tasks than in HACKING gangs. " +
+    "is a COMBAT gang and its members will have different tasks than in HACKING gangs. " +
     "Compared to hacking gangs, progression with a combat gang can be more difficult as territory management " +
     "is more important. However, well-managed combat gangs can progress faster than hacking ones.";
 
   const hackingGangText =
-    props.facName +
-    " is a HACKING gang and its members will have different tasks than in COMBAT gangs. " +
+    "is a HACKING gang and its members will have different tasks than in COMBAT gangs. " +
     "Compared to combat gangs, progression with a hacking gang is slower but more straightforward as territory warfare " +
     "is not as important.";
 
@@ -36,7 +35,7 @@ export function CreateGangModal(props: IProps): React.ReactElement {
   function createGang(): void {
     const checkResult = canCreateGang(props.facName);
     if (!checkResult.success) {
-      dialogBoxCreate(checkResult.message);
+      dialogBoxCreate(translateFactionText(checkResult.message));
       return;
     }
     Player.startGang(props.facName, isHacking());
@@ -51,22 +50,24 @@ export function CreateGangModal(props: IProps): React.ReactElement {
   return (
     <Modal open={props.open} onClose={props.onClose}>
       <Typography>
-        Would you like to create a new Gang with {props.facName}?
+        {translateFactionText("Would you like to create a new Gang with")} {props.facName}?
         <br />
         <br />
-        This will prevent you from creating a Gang with any other Faction until the BitNode is destroyed or abandoned.
-        It will also reset your reputation with {props.facName}.
+        {translateFactionText(
+          "This will prevent you from creating a Gang with any other Faction until the BitNode is destroyed or abandoned. It will also reset your reputation with",
+        )}{" "}
+        {props.facName}.
         <br />
         <br />
-        {isHacking() ? hackingGangText : combatGangText}
+        {props.facName} {translateFactionText(isHacking() ? hackingGangText : combatGangText)}
         <br />
         <br />
-        Other than hacking vs combat and name, there are no differences between gangs.
+        {translateFactionText("Other than hacking vs combat and name, there are no differences between gangs.")}
       </Typography>
       <Button onClick={createGang} onKeyUp={onKeyUp} autoFocus>
-        Create Gang
+        {translateFactionText("Create Gang")}
       </Button>
-      <Button onClick={props.onClose}>Cancel</Button>
+      <Button onClick={props.onClose}>{translateFactionText("Cancel")}</Button>
     </Modal>
   );
 }

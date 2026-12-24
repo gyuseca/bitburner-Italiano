@@ -16,6 +16,11 @@ import { Faction } from "../Faction";
 import { getFactionAugmentationsFiltered, joinFaction } from "../FactionHelpers";
 import { Factions } from "../Factions";
 import { ShareOption } from "./ShareOption";
+import {
+  translateFactionInfoText,
+  translateFactionRequirement,
+  translateFactionText,
+} from "../../Localization/FactionTranslations";
 
 export const InvitationsSeen = new Set<FactionName>();
 
@@ -28,17 +33,17 @@ const WorkTypesOffered = (props: { faction: Faction }): React.ReactElement => {
   return (
     <>
       {info.offerFieldWork && (
-        <Tooltip title="This Faction offers field work">
+        <Tooltip title={translateFactionText("This Faction offers field work")}>
           <Explore sx={{ color: Settings.theme.info, mr: marginRight }} fontSize={fontSize} />
         </Tooltip>
       )}
       {info.offerHackingWork && (
-        <Tooltip title="This Faction offers hacking work">
+        <Tooltip title={translateFactionText("This Faction offers hacking work")}>
           <LastPage sx={{ color: Settings.theme.hack, mr: marginRight }} fontSize={fontSize} />
         </Tooltip>
       )}
       {info.offerSecurityWork && (
-        <Tooltip title="This Faction offers security work">
+        <Tooltip title={translateFactionText("This Faction offers security work")}>
           <LocalPolice sx={{ color: Settings.theme.combat, mr: marginRight }} fontSize={fontSize} />
         </Tooltip>
       )}
@@ -51,7 +56,11 @@ const JoinChecklist = (props: { faction: Faction }): React.ReactElement => {
   return (
     <>
       {[...info.inviteReqs].map((condition, i) => (
-        <Requirement key={i} fulfilled={condition.isSatisfied(Player)} value={condition.toString()} />
+        <Requirement
+          key={i}
+          fulfilled={condition.isSatisfied(Player)}
+          value={translateFactionRequirement(condition.toString())}
+        />
       ))}
     </>
   );
@@ -113,12 +122,12 @@ const FactionElement = (props: FactionElementProps): React.ReactElement => {
               "& .MuiButton-root": { height: "48px" },
             }}
           >
-            <Button onClick={() => openFaction(props.faction)}>Details</Button>
-            <Button onClick={() => openFactionAugPage(props.faction)}>Augments</Button>
+            <Button onClick={() => openFaction(props.faction)}>{translateFactionText("Details")}</Button>
+            <Button onClick={() => openFactionAugPage(props.faction)}>{translateFactionText("Augments")}</Button>
           </Box>
         ) : props.faction.alreadyInvited ? (
           <Button sx={{ height: "48px", mr: 1 }} onClick={(e) => acceptInvitation(e, props.faction.name)}>
-            Join!
+          {translateFactionText("Join!")}
           </Button>
         ) : null}
 
@@ -144,7 +153,7 @@ const FactionElement = (props: FactionElementProps): React.ReactElement => {
                 <span style={getStylesForFactionName(props.faction)}>{props.faction.name}</span>
               </Tooltip>
             ) : (
-              <Tooltip title={"Rumored Faction"}>
+              <Tooltip title={translateFactionText("Rumored Faction")}>
                 <span style={getStylesForFactionName(props.faction)}>
                   <CorruptibleText content={props.faction.name} spoiler={false} />
                 </span>
@@ -153,13 +162,13 @@ const FactionElement = (props: FactionElementProps): React.ReactElement => {
 
             <span style={{ display: "flex", alignItems: "center" }}>
               {Player.hasGangWith(props.faction.name) && (
-                <Tooltip title="You have a gang with this Faction">
+                <Tooltip title={translateFactionText("You have a gang with this Faction")}>
                   <SportsMma sx={{ color: Settings.theme.hp, ml: 1 }} />
                 </Tooltip>
               )}
 
               {facInfo.special && (
-                <Tooltip title="This is a special Faction">
+                <Tooltip title={translateFactionText("This is a special Faction")}>
                   <NewReleases sx={{ ml: 1, color: Settings.theme.money, transform: "rotate(180deg)" }} />
                 </Tooltip>
               )}
@@ -168,7 +177,7 @@ const FactionElement = (props: FactionElementProps): React.ReactElement => {
                 <Tooltip
                   title={
                     <Typography component="div">
-                      This Faction is enemies with:
+                      {translateFactionText("This Faction is enemies with:")}
                       <ul>
                         {facInfo.enemies.map((enemy) => (
                           <li key={enemy}>{enemy}</li>
@@ -176,9 +185,9 @@ const FactionElement = (props: FactionElementProps): React.ReactElement => {
                       </ul>
                       {!props.faction.isMember && (
                         <>
-                          Joining this Faction will prevent you from joining its
+                          {translateFactionText("Joining this Faction will prevent you from joining its")}
                           <br />
-                          enemies until you next install augmentations.
+                          {translateFactionText("enemies until you next install augmentations.")}
                         </>
                       )}
                     </Typography>
@@ -194,13 +203,17 @@ const FactionElement = (props: FactionElementProps): React.ReactElement => {
             {props.faction.isMember || props.faction.alreadyInvited ? (
               <>
                 {!Player.hasGangWith(props.faction.name) && <WorkTypesOffered faction={props.faction} />}
-                <Typography variant="body2" sx={{ display: "flex", whiteSpace: "nowrap" }}>{`${
-                  augsLeft || "No"
-                } Augmentations left`}</Typography>
+                <Typography variant="body2" sx={{ display: "flex", whiteSpace: "nowrap" }}>
+                  {augsLeft
+                    ? `${augsLeft} ${translateFactionText("Augmentations left")}`
+                    : translateFactionText("No Augmentations left")}
+                </Typography>
               </>
             ) : (
               <Typography variant="body2" component="div">
-                <i>{props.faction.getInfo().rumorText}</i>
+                <i>
+                  {translateFactionInfoText(props.faction.name, "rumor", props.faction.getInfo().rumorText)}
+                </i>
               </Typography>
             )}
           </span>
@@ -209,9 +222,11 @@ const FactionElement = (props: FactionElementProps): React.ReactElement => {
 
       {props.faction.isMember && (
         <Box display="grid" sx={{ alignItems: "center", justifyItems: "left", gridAutoFlow: "row" }}>
-          <Typography sx={{ color: Settings.theme.rep }}>{formatFavor(props.faction.favor)} favor</Typography>
           <Typography sx={{ color: Settings.theme.rep }}>
-            {formatReputation(props.faction.playerReputation)} rep
+            {formatFavor(props.faction.favor)} {translateFactionText("favor")}
+          </Typography>
+          <Typography sx={{ color: Settings.theme.rep }}>
+            {formatReputation(props.faction.playerReputation)} {translateFactionText("rep")}
           </Typography>
         </Box>
       )}
@@ -239,13 +254,13 @@ export function FactionsRoot(): React.ReactElement {
   return (
     <Container disableGutters maxWidth="lg" sx={{ mx: 0, mb: 10 }}>
       <Typography variant="h4">
-        Factions
+        {translateFactionText("Factions")}
         <Tooltip
           title={
             <Typography>
-              Throughout the game you may receive invitations from factions. There are many different factions, and each
-              faction has different criteria for determining its potential members. Joining a faction and furthering its
-              cause is crucial to progressing in the game and unlocking endgame content.
+              {translateFactionText(
+                "Throughout the game you may receive invitations from factions. There are many different factions, and each faction has different criteria for determining its potential members. Joining a faction and furthering its cause is crucial to progressing in the game and unlocking endgame content.",
+              )}
             </Typography>
           }
         >
@@ -271,7 +286,7 @@ export function FactionsRoot(): React.ReactElement {
           {invitedFactions.length > 0 && (
             <>
               <Typography variant="h5" color="primary">
-                Faction Invitations
+                {translateFactionText("Faction Invitations")}
               </Typography>
               <Box>
                 {invitedFactions.map((faction) => (
@@ -286,7 +301,7 @@ export function FactionsRoot(): React.ReactElement {
           {Player.inGang() && (
             <>
               <Typography variant="h5" color="primary">
-                Your Gang
+                {translateFactionText("Your Gang")}
               </Typography>
               <Box>
                 <FactionElement key={Player.getGangName()} faction={Player.getGangFaction()} rerender={rerender} />
@@ -294,7 +309,7 @@ export function FactionsRoot(): React.ReactElement {
             </>
           )}
           <Typography variant="h5" color="primary">
-            Your Factions
+            {translateFactionText("Your Factions")}
           </Typography>
           <Box>
             {joinedFactions.length > 0 ? (
@@ -303,14 +318,14 @@ export function FactionsRoot(): React.ReactElement {
                 return <FactionElement key={faction.name} faction={faction} rerender={rerender} />;
               })
             ) : (
-              <Typography>You have not yet joined any Factions.</Typography>
+              <Typography>{translateFactionText("You have not yet joined any Factions.")}</Typography>
             )}
           </Box>
         </span>
       </Box>
       <div style={{ margin: "15px 0" }}>
         <Typography variant="h5" color="primary">
-          Share RAM
+          {translateFactionText("Share RAM")}
         </Typography>
         <ShareOption rerender={rerender} />
       </div>
@@ -318,7 +333,7 @@ export function FactionsRoot(): React.ReactElement {
         {rumoredFactions.length > 0 && (
           <>
             <Typography variant="h5" color="primary">
-              Rumors
+              {translateFactionText("Rumors")}
             </Typography>
             <Box style={{ display: "grid", gap: 1, gridAutoRows: "minmax(70px, auto)" }}>
               {rumoredFactions.map((faction) => (

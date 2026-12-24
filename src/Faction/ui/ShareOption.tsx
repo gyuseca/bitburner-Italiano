@@ -19,6 +19,7 @@ import { formatRam, formatNumber } from "../../ui/formatNumber";
 import { dialogBoxCreate } from "../../ui/React/DialogBox";
 import { useCycleRerender } from "../../ui/React/hooks";
 import { roundToTwo } from "../../utils/helpers/roundToTwo";
+import { translateFactionText } from "../../Localization/FactionTranslations";
 
 export function ShareOption({ rerender }: { rerender: () => void }): React.ReactElement {
   const [ram, setRam] = useState<number>(0);
@@ -33,12 +34,12 @@ export function ShareOption({ rerender }: { rerender: () => void }): React.React
       return;
     }
     if (!Number.isFinite(threads) || threads < 0) {
-      dialogBoxCreate("Invalid RAM amount.");
+      dialogBoxCreate(translateFactionText("Invalid RAM amount."));
       return;
     }
     const freeRAM = home.maxRam - home.ramUsed;
     if (ramUsage > freeRAM + 0.001) {
-      dialogBoxCreate("Not enough RAM.");
+      dialogBoxCreate(translateFactionText("Not enough RAM."));
       return;
     }
 
@@ -58,14 +59,18 @@ export function ShareOption({ rerender }: { rerender: () => void }): React.React
   return (
     <Paper sx={{ my: 1, p: 1 }}>
       <Typography>
-        You can share free RAM of your home computer with your factions to get a bonus multiplier for reputation gain.
-        Each time you share your free RAM, you get a boost for {ShareBonusTime / 1000} seconds. After that, you lose the
-        boost and get back your shared RAM. You can share free RAM of other servers that you have admin rights to by
-        using the ns.share() API.
+        {translateFactionText(
+          "You can share free RAM of your home computer with your factions to get a bonus multiplier for reputation gain. Each time you share your free RAM, you get a boost for",
+        )}{" "}
+        {ShareBonusTime / 1000}{" "}
+        {translateFactionText(
+          "seconds. After that, you lose the boost and get back your shared RAM. You can share free RAM of other servers that you have admin rights to by using the ns.share() API.",
+        )}
         <br />
-        Free RAM on home computer: {formatRam(home.maxRam - home.ramUsed)}.
+        {translateFactionText("Free RAM on home computer:")} {formatRam(home.maxRam - home.ramUsed)}.
         <br />
-        Current bonus: {formatNumber(calculateCurrentShareBonus(), 6)}. Bonus with {formatRam(ramUsage)}:{" "}
+        {translateFactionText("Current bonus:")} {formatNumber(calculateCurrentShareBonus(), 6)}.{" "}
+        {translateFactionText("Bonus with")} {formatRam(ramUsage)}:{" "}
         {formatNumber(calculateShareBonusWithAdditionalThreads(threads, home.cpuCores), 6)}
       </Typography>
 
@@ -87,14 +92,14 @@ export function ShareOption({ rerender }: { rerender: () => void }): React.React
         <Tooltip
           title={
             <Typography>
-              RAM shared via this tool is rounded down to the nearest multiple of 4.
+              {translateFactionText("RAM shared via this tool is rounded down to the nearest multiple of 4.")}
               <br />
-              For example, a value of 18 GB results in 16 GB.
+              {translateFactionText("For example, a value of 18 GB results in 16 GB.")}
             </Typography>
           }
         >
           <Typography component="div" style={{ display: "flex", alignItems: "center" }}>
-            <Button onClick={onShare}>Share</Button>
+            <Button onClick={onShare}>{translateFactionText("Share")}</Button>
             <InfoIcon sx={{ fontSize: "1.5em", marginLeft: "10px" }} />
           </Typography>
         </Tooltip>

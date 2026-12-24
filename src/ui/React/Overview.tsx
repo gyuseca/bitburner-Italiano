@@ -11,6 +11,7 @@ import { Page, Router } from "../Router";
 import { Settings } from "../../Settings/Settings";
 import { Box, Button, Typography } from "@mui/material";
 import { debounce } from "lodash";
+import { useTranslation } from "../../Localization/Localization";
 
 const useStyles = makeStyles()({
   overviewContainer: {
@@ -70,10 +71,11 @@ export function Overview({ children, mode }: IProps): React.ReactElement {
   const [x, setX] = useState(Settings.overview.x);
   const [y, setY] = useState(Settings.overview.y);
   const { classes } = useStyles();
+  const t = useTranslation();
 
   const CurrentIcon = open ? KeyboardArrowUpIcon : KeyboardArrowDownIcon;
   const LeftIcon = mode === "tutorial" ? SchoolIcon : EqualizerIcon;
-  const header = mode === "tutorial" ? "Tutorial" : "Overview";
+  const header = mode === "tutorial" ? t("tutorial.header") : "Overview";
   const handleStop: DraggableEventHandler = (e, data) => {
     setX(data.x);
     setY(data.y);

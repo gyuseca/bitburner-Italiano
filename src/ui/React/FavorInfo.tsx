@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import { Favor } from "../../ui/React/Favor";
 import MathNotation from "../../Documentation/data/MathNotation.json";
 import { MathNotationOutput } from "../../Documentation/ui/MathNotationOutput";
+import { translateFactionText } from "../../Localization/FactionTranslations";
 
 export function FavorInfo({ favor, boldLabel }: { favor: number; boldLabel?: boolean }): React.ReactElement {
   return (
@@ -13,17 +14,17 @@ export function FavorInfo({ favor, boldLabel }: { favor: number; boldLabel?: boo
       title={
         <>
           <Typography>
-            Faction favor increases the rate at which you earn reputation for this faction by 1% per favor. Faction
-            favor is gained whenever you install an Augmentation. The amount of favor you gain depends on the total
-            amount of reputation you earned with this faction across all resets.
+            {translateFactionText(
+              "Faction favor increases the rate at which you earn reputation for this faction by 1% per favor. Faction favor is gained whenever you install an Augmentation. The amount of favor you gain depends on the total amount of reputation you earned with this faction across all resets.",
+            )}
           </Typography>
-          <Typography style={{ fontSize: "2rem" }}>r = Reputation gain</Typography>
+          <Typography style={{ fontSize: "2rem" }}>{translateFactionText("r = Reputation gain")}</Typography>
           <MathNotationOutput notation={MathNotation.FavorBonus} />
         </>
       }
     >
       <Typography component="div" sx={{ display: "flex", alignItems: "center", whiteSpace: "pre-wrap" }}>
-        <Typography sx={{ fontWeight: `${boldLabel ? "bold" : "normal"}` }}>Favor: </Typography>
+        <Typography sx={{ fontWeight: `${boldLabel ? "bold" : "normal"}` }}>{translateFactionText("Favor:")} </Typography>
         <Favor favor={favor} />
         <InfoIcon sx={{ fontSize: "1.1em", marginLeft: "10px" }} />
       </Typography>

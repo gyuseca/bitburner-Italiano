@@ -41,6 +41,7 @@ import type { PlayerObject } from "../PersonObjects/Player/PlayerObject";
 import { CovenantCampaign } from "./ui/CovenantCampaign";
 import { GangCampaign } from "./ui/GangCampaign";
 import { GangConstants } from "../Gang/data/Constants";
+import { translateFactionText } from "../Localization/FactionTranslations";
 
 interface FactionInfoParams {
   infoText?: React.JSX.Element;
@@ -109,6 +110,45 @@ export class FactionInfo {
   offersWork(): boolean {
     return this.offerFieldWork || this.offerHackingWork || this.offerSecurityWork;
   }
+}
+
+function ChurchOfTheMachineGodInfo(): React.ReactElement {
+  return (
+    <>
+      {"                 ``          "}<br />
+      {"             -odmmNmds:      "}<br />
+      {"           `hNmo:..-omNh.    "}<br />
+      {"           yMd`      `hNh    "}<br />
+      {"           mMd        oNm    "}<br />
+      {"           oMNo      .mM/    "}<br />
+      {"           `dMN+    -mM+     "}<br />
+      {"            -mMNo  -mN+      "}<br />
+      {"  .+-        :mMNo/mN/       "}<br />
+      {":yNMd.        :NMNNN/        "}<br />
+      {"-mMMMh.        /NMMh`        "}<br />
+      {" .dMMMd.       /NMMMy`       "}<br />
+      {"  `yMMMd.     /NNyNMMh`      "}<br />
+      {"   `sMMMd.   +Nm: +NMMh.     "}<br />
+      {"     oMMMm- oNm:   /NMMd.    "}<br />
+      {"      +NMMmsMm-     :mMMd.   "}<br />
+      {"       /NMMMm-       -mMMd.  "}<br />
+      {"        /MMMm-        -mMMd. "}<br />
+      {"       `sMNMMm-        .mMmo "}<br />
+      {"      `sMd:hMMm.        ./.  "}<br />
+      {"     `yMy` `yNMd`            "}<br />
+      {"    `hMs`    oMMy            "}<br />
+      {"   `hMh       sMN-           "}<br />
+      {"   /MM-       .NMo           "}<br />
+      {"   +MM:       :MM+           "}<br />
+      {"    sNNo-.`.-omNy`           "}<br />
+      {"     -smNNNNmdo-             "}<br />
+      {"        `..`                 "}<br />
+      <br />
+      {translateFactionText(
+        "Many cultures predict an end to humanity in the near future, a final Armageddon that will end the world; but we disagree.",
+      )}
+    </>
+  );
 }
 
 /** A map of all factions and associated info to them. */
@@ -713,8 +753,8 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     campaign: (): React.ReactElement => {
       return (
         <Option
-          buttonText={"Open Bladeburner headquarters"}
-          infoText={"Gain reputation by completing contracts and operations."}
+          buttonText={translateFactionText("Open Bladeburner headquarters")}
+          infoText={translateFactionText("Gain reputation by completing contracts and operations.")}
           onClick={() => Router.toPage(Page.Bladeburner)}
         />
       );
@@ -722,38 +762,7 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
   }),
 
   [FactionName.ChurchOfTheMachineGod]: new FactionInfo({
-    // prettier-ignore
-    infoText:(<>
-    {"                 ``          "}<br />
-    {"             -odmmNmds:      "}<br />
-    {"           `hNmo:..-omNh.    "}<br />
-    {"           yMd`      `hNh    "}<br />
-    {"           mMd        oNm    "}<br />
-    {"           oMNo      .mM/    "}<br />
-    {"           `dMN+    -mM+     "}<br />
-    {"            -mMNo  -mN+      "}<br />
-    {"  .+-        :mMNo/mN/       "}<br />
-    {":yNMd.        :NMNNN/        "}<br />
-    {"-mMMMh.        /NMMh`        "}<br />
-    {" .dMMMd.       /NMMMy`       "}<br />
-    {"  `yMMMd.     /NNyNMMh`      "}<br />
-    {"   `sMMMd.   +Nm: +NMMh.     "}<br />
-    {"     oMMMm- oNm:   /NMMd.    "}<br />
-    {"      +NMMmsMm-     :mMMd.   "}<br />
-    {"       /NMMMm-       -mMMd.  "}<br />
-    {"        /MMMm-        -mMMd. "}<br />
-    {"       `sMNMMm-        .mMmo "}<br />
-    {"      `sMd:hMMm.        ./.  "}<br />
-    {"     `yMy` `yNMd`            "}<br />
-    {"    `hMs`    oMMy            "}<br />
-    {"   `hMh       sMN-           "}<br />
-    {"   /MM-       .NMo           "}<br />
-    {"   +MM:       :MM+           "}<br />
-    {"    sNNo-.`.-omNy`           "}<br />
-    {"     -smNNNNmdo-             "}<br />
-    {"        `..`                 "}<br /><br />
-    Many cultures predict an end to humanity in the near future, a final
-    Armageddon that will end the world; but we disagree.</>),
+    infoText: <ChurchOfTheMachineGodInfo />,
     rumorText: <>Trouble is brewing in {CityName.Chongqing}.</>,
     inviteReqs: [
       haveSourceFile(13),
@@ -775,11 +784,10 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     campaign: (): React.ReactElement => {
       return (
         <Option
-          buttonText={"Open Stanek's Gift"}
-          infoText={
-            "Stanek's Gift is a powerful augmentation that powers up the stat you chose to boost. " +
-            "Gaining reputation with the Church of the Machine God can only be done by charging the gift."
-          }
+          buttonText={translateFactionText("Open Stanek's Gift")}
+          infoText={translateFactionText(
+            "Stanek's Gift is a powerful augmentation that powers up the stat you chose to boost. Gaining reputation with the Church of the Machine God can only be done by charging the gift.",
+          )}
           onClick={() => Router.toPage(Page.StaneksGift)}
         />
       );
@@ -808,7 +816,11 @@ export const FactionInfos: Record<FactionName, FactionInfo> = {
     special: true,
     keepOnInstall: true,
     campaign: (): React.ReactElement => {
-      return <Typography>{FactionName.ShadowsOfAnarchy} can only gain reputation by infiltrating.</Typography>;
+      return (
+        <Typography>
+          {FactionName.ShadowsOfAnarchy} {translateFactionText("can only gain reputation by infiltrating.")}
+        </Typography>
+      );
     },
   }),
 };

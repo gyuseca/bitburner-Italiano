@@ -5,27 +5,29 @@ import { CovenantPurchasesRoot } from "../../PersonObjects/Sleeve/ui/CovenantPur
 import { Modal } from "../../ui/React/Modal";
 import { Option } from "./Option";
 import { knowAboutBitverse } from "../../BitNode/BitNodeUtils";
+import { translateFactionText } from "../../Localization/FactionTranslations";
 
 function CovenantIncompleteCampaign() {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Option
-        buttonText={"Research"}
-        infoText={"The Beginning of True Immortality"}
+        buttonText={translateFactionText("Research")}
+        infoText={translateFactionText("The Beginning of True Immortality")}
         onClick={() => setOpen(true)}
       ></Option>
       <Modal open={open} onClose={() => setOpen(false)}>
         <Typography component="div">
-          You tried your best to help the research team, but this research isn't making any progress.
+          {translateFactionText("You tried your best to help the research team, but this research isn't making any progress.")}
           <br />
           <br />
           {knowAboutBitverse() ? (
-            "Maybe this research can only be completed in BitNode 10?"
+            translateFactionText("Maybe this research can only be completed in BitNode 10?")
           ) : (
             <>
-              Research data is always randomly corrupted for unknown reasons, and a weird message is sent to you every
-              time it happens:
+              {translateFactionText(
+                "Research data is always randomly corrupted for unknown reasons, and a weird message is sent to you every time it happens:",
+              )}
               <br />
               <br />
               #@)($*&@__Y0U__^%$#@&*()__HAV3__(&@#*$%(@
@@ -53,8 +55,8 @@ export function CovenantCampaign() {
   return (
     <>
       <Option
-        buttonText={"Purchase & Upgrade Duplicate Sleeves"}
-        infoText={"Purchase Duplicate Sleeves and upgrades. These are permanent!"}
+        buttonText={translateFactionText("Purchase & Upgrade Duplicate Sleeves")}
+        infoText={translateFactionText("Purchase Duplicate Sleeves and upgrades. These are permanent!")}
         onClick={() => setOpen(true)}
       ></Option>
       <CovenantPurchasesRoot open={open} onClose={() => setOpen(false)} />

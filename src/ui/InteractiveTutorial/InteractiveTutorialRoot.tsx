@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
-import { Paper, Typography, Button } from "@mui/material";
+import { Paper, Typography, Button, Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 import { ITutorialEvents } from "./ITutorialEvents";
 import { CopyableText } from "../React/CopyableText";
 
@@ -22,6 +22,8 @@ import {
 import { useRerender } from "../React/hooks";
 import { DocumentationLink } from "../React/DocumentationLink";
 import { defaultNsApiPage } from "../React/Documentation";
+import { Settings, type Language } from "../../Settings/Settings";
+import { setLanguage, useTranslation } from "../../Localization/Localization";
 
 interface IContent {
   content: React.ReactElement;
@@ -36,39 +38,46 @@ function TerminalText({ children }: { children: React.ReactNode }): React.ReactE
 
 export function InteractiveTutorialRoot(): React.ReactElement {
   const rerender = useRerender();
+  const t = useTranslation();
+  const [selectingLanguage, setSelectingLanguage] = useState(!Settings.LanguageSelectionComplete);
 
   const tutorialScriptName = `n00dles.js`;
+
+  function chooseLanguage(language: Language): void {
+    setLanguage(language);
+    Settings.LanguageSelectionComplete = true;
+    setSelectingLanguage(false);
+  }
 
   const contents: Record<string, IContent | undefined> = {
     [iTutorialSteps.Start as number]: {
       content: (
-        <>
-          <Typography>
-            Welcome to Bitburner, a cyberpunk-themed incremental RPG! The game takes place in a dark, dystopian
-            future... The year is 2077...
-            <br />
-            <br />
-            This tutorial will show you the basics of the game. You may skip the tutorial at any time.
-            <br />
-            <br />
-            You can replay this tutorial by going to the Options tab and pressing "Reset tutorial".
-            <br />
-            <br />
-            You can also collapse this panel to temporarily hide this tutorial.
-          </Typography>
-        </>
+        <Typography>
+          {t("tutorial.start.welcome")}
+          <br />
+          {t("tutorial.start.setting")}
+          <br />
+          <br />
+          {t("tutorial.start.basics")}
+          <br />
+          <br />
+          {t("tutorial.start.replay")}
+          <br />
+          <br />
+          {t("tutorial.start.collapse")}
+        </Typography>
       ),
       canNext: true,
     },
     [iTutorialSteps.GoToCharacterStatsPage as number]: {
       content: (
         <>
-          <Typography>Let's start by heading to the Stats page. Click</Typography>
+          <Typography>{t("tutorial.stats.go")}</Typography>
           <ListItem>
             <EqualizerIcon color={"error"} />
             <Typography color={"error"}>Stats</Typography>
           </ListItem>
-          <Typography>on the main navigation menu (left-hand side of the screen)</Typography>
+          <Typography>{t("tutorial.stats.menu")}</Typography>
         </>
       ),
       canNext: false,
@@ -80,9 +89,7 @@ export function InteractiveTutorialRoot(): React.ReactElement {
             <EqualizerIcon color={"primary"} />
             <Typography color={"primary"}>Stats</Typography>
           </ListItem>
-          <Typography>
-            shows a lot of important information about your progress, such as your skills, money, and bonuses.
-          </Typography>
+          <Typography>{t("tutorial.stats.description")}</Typography>
         </>
       ),
       canNext: true,
@@ -90,12 +97,12 @@ export function InteractiveTutorialRoot(): React.ReactElement {
     [iTutorialSteps.CharacterGoToTerminalPage as number]: {
       content: (
         <>
-          <Typography>Let's head to your computer's terminal by clicking</Typography>
+          <Typography>{t("tutorial.terminal.go")}</Typography>
           <ListItem>
             <LastPageIcon color={"error"} />
             <Typography color={"error"}>Terminal</Typography>
           </ListItem>
-          <Typography>on the main navigation menu.</Typography>
+          <Typography>{t("tutorial.terminal.menu")}</Typography>
         </>
       ),
       canNext: false,
@@ -107,9 +114,7 @@ export function InteractiveTutorialRoot(): React.ReactElement {
             <LastPageIcon color={"primary"} />
             <Typography color={"primary"}>Terminal</Typography>
           </ListItem>
-          <Typography>
-            is used to interface with your home computer as well as all of the other machines around the world.
-          </Typography>
+          <Typography>{t("tutorial.terminal.description")}</Typography>
         </>
       ),
       canNext: true,
@@ -117,9 +122,9 @@ export function InteractiveTutorialRoot(): React.ReactElement {
     [iTutorialSteps.TerminalHelp as number]: {
       content: (
         <>
-          <Typography>Let's try it out. Start by entering</Typography>
+          <Typography>{t("tutorial.terminal.help.prompt")}</Typography>
           <TerminalText>{"[home /]> help"}</TerminalText>
-          <Typography>(Don't forget to press Enter after typing the command)</Typography>
+          <Typography>{t("tutorial.terminal.help.enter")}</Typography>
         </>
       ),
       canNext: false,
@@ -128,17 +133,10 @@ export function InteractiveTutorialRoot(): React.ReactElement {
       content: (
         <>
           <TerminalText>{"[home /]> help"}</TerminalText>
-          <Typography>
-            displays a list of all available Terminal commands, how to use them, and a description of what they do.{" "}
-            <br />
-            <br />
-            Let's try another command. Enter
-          </Typography>
+          <Typography>{t("tutorial.terminal.ls.description")}</Typography>
 
           <TerminalText>{"[home /]> ls"}</TerminalText>
-          <Typography>
-            <br />( "ls" is short for "list" )
-          </Typography>
+          <Typography>{t("tutorial.terminal.ls.shortFor")}</Typography>
         </>
       ),
       canNext: false,
@@ -147,14 +145,7 @@ export function InteractiveTutorialRoot(): React.ReactElement {
       content: (
         <>
           <TerminalText>{"[home /]> ls"}</TerminalText>
-          <Typography>
-            {" "}
-            is a basic command that lists the files on the computer. Right now, it shows that you have a program called{" "}
-            NUKE.exe on your computer. We'll get to what this does later. <br />
-            <br />
-            Using your home computer's terminal, you can connect to other machines throughout the world. Let's do that
-            now by first entering
-          </Typography>
+          <Typography>{t("tutorial.terminal.scan.description")}</Typography>
           <TerminalText>{"[home /]> scan"}</TerminalText>
         </>
       ),
@@ -165,14 +156,14 @@ export function InteractiveTutorialRoot(): React.ReactElement {
         <>
           <TerminalText>{"[home /]> scan"}</TerminalText>
           <Typography>
-            shows all available network connections. In other words, it displays a list of all servers that can be
-            connected to from your current machine. A server is identified by its hostname. <br />
+            {t("tutorial.terminal.scanAnalyze.description")}
             <br />
-            That's great and all, but there's so many servers. Which one should you go to?{" "}
+            <br />
+            {t("tutorial.terminal.scanAnalyze.choose")}
           </Typography>
 
           <TerminalText>{"[home /]> scan-analyze"}</TerminalText>
-          <Typography>gives some more detailed information about servers on the network. Try it now!</Typography>
+          <Typography>{t("tutorial.terminal.scanAnalyze.prompt")}</Typography>
         </>
       ),
       canNext: false,
@@ -181,12 +172,7 @@ export function InteractiveTutorialRoot(): React.ReactElement {
       content: (
         <>
           <TerminalText>{"[home /]> scan-analyze"}</TerminalText>
-          <Typography>
-            shows more detailed information about each server that you can connect to (servers that are a distance of
-            one node away). <br />
-            <br /> It is also possible to run scan-analyze with a higher depth. Let's try a depth of two with the
-            following command:{" "}
-          </Typography>
+          <Typography>{t("tutorial.terminal.scanAnalyze2.description")}</Typography>
 
           <TerminalText>{"[home /]> scan-analyze 2"}</TerminalText>
         </>
@@ -196,20 +182,13 @@ export function InteractiveTutorialRoot(): React.ReactElement {
     [iTutorialSteps.TerminalConnect as number]: {
       content: (
         <>
-          <Typography>
-            Now you can see information about all servers that are up to two nodes away, as well as figure out how to
-            navigate to those servers through the network. You can only connect to a server that is one node away. To
-            connect to a machine, use
-          </Typography>
+          <Typography>{t("tutorial.terminal.connect.description")}</Typography>
           <TerminalText>{"[home /]> connect hostname"}</TerminalText>
 
-          <Typography>From the results of </Typography>
+          <Typography>{t("tutorial.terminal.connect.results")}</Typography>
           <TerminalText>{"[home /]> scan-analyze 2"}</TerminalText>
 
-          <Typography>
-            {" "}
-            we can see that the n00dles server is only one node away. Let's connect to it now using:
-          </Typography>
+          <Typography>{t("tutorial.terminal.connect.n00dles")}</Typography>
 
           <TerminalText>{"[home /]> connect n00dles"}</TerminalText>
         </>
@@ -220,13 +199,13 @@ export function InteractiveTutorialRoot(): React.ReactElement {
       content: (
         <>
           <Typography>
-            You are now connected to another machine! What can you do now? You can hack it!
+            {t("tutorial.terminal.analyze.connected")}
             <br />
-            <br /> In the year 2077, currency has become digital and decentralized. People and corporations store their
-            money on servers and computers. Using your hacking abilities, you can hack servers to steal money and gain
-            experience. <br />
             <br />
-            Before you try to hack a server, you should run diagnostics using{" "}
+            {t("tutorial.terminal.analyze.money")}
+            <br />
+            <br />
+            {t("tutorial.terminal.analyze.diagnostics")}
           </Typography>
           <TerminalText>{"[n00dles /]> analyze"}</TerminalText>
         </>
@@ -236,23 +215,18 @@ export function InteractiveTutorialRoot(): React.ReactElement {
     [iTutorialSteps.TerminalNuke as number]: {
       content: (
         <>
-          <Typography>When </Typography>
+          <Typography>{t("tutorial.terminal.nuke.when")}</Typography>
           <TerminalText>{"[n00dles /]> analyze"}</TerminalText>
 
           <Typography>
-            finishes running it will show useful information about hacking the server. <br />
-            <br /> For this server, the required hacking skill is only 1, which means you can hack it right now.
-            However, in order to hack a server you must first gain root access. The NUKE.exe program that we saw earlier
-            on your home computer is a virus that will grant you root access to a machine if there are enough open
-            ports.
+            {t("tutorial.terminal.nuke.done")}
+            <br />
+            <br />
+            {t("tutorial.terminal.nuke.root")}
           </Typography>
           <TerminalText>{"[n00dles /]> analyze"}</TerminalText>
 
-          <Typography>
-            {" "}
-            shows that there do not need to be any open ports on this machine for the NUKE virus to work, so go ahead
-            and run the virus using{" "}
-          </Typography>
+          <Typography>{t("tutorial.terminal.nuke.ports")}</Typography>
           <TerminalText>{"[n00dles /]> run NUKE.exe"}</TerminalText>
 
           <Typography></Typography>
@@ -263,10 +237,10 @@ export function InteractiveTutorialRoot(): React.ReactElement {
     [iTutorialSteps.TerminalManualHack as number]: {
       content: (
         <>
-          <Typography>You now have root access! You can hack the server using </Typography>
+          <Typography>{t("tutorial.terminal.manualHack.root")}</Typography>
           <TerminalText>{"[n00dles /]> hack"}</TerminalText>
 
-          <Typography> Try doing that now.</Typography>
+          <Typography>{t("tutorial.terminal.manualHack.try")}</Typography>
         </>
       ),
       canNext: true,
@@ -274,21 +248,17 @@ export function InteractiveTutorialRoot(): React.ReactElement {
     [iTutorialSteps.TerminalHackWeakenGrowMechanics as number]: {
       content: (
         <Typography component="div">
-          You are now attempting to hack the server. Performing a hack takes time and only has a certain percentage
-          chance of success. This time and success chance is determined by a variety of factors, including your hacking
-          skill and the server's security level.
+          {t("tutorial.terminal.mechanics.attempt")}
           <br />
           <br />
-          If your attempt to hack the server is successful, you will steal a certain percentage of the server's total
-          money. This percentage is affected by your hacking skill and the server's security level.
+          {t("tutorial.terminal.mechanics.success")}
           <br />
           <br />
-          The amount of money on a server is not limitless. So, if you constantly hack a server and deplete its money,
-          then you will encounter diminishing returns in your hacking. You will need to use{" "}
+          {t("tutorial.terminal.mechanics.deplete")}
           <TerminalText>{"[n00dles /]> grow"}</TerminalText>
-          which tricks the company into adding money to their server and{" "}
+          {t("tutorial.terminal.mechanics.grow")}
           <TerminalText>{"[n00dles /]> weaken"}</TerminalText>
-          which increases the speed of hack and grow.
+          {t("tutorial.terminal.mechanics.weaken")}
         </Typography>
       ),
       canNext: true,
@@ -296,10 +266,10 @@ export function InteractiveTutorialRoot(): React.ReactElement {
     [iTutorialSteps.TerminalHome as number]: {
       content: (
         <>
-          <Typography>From any server you can get back home using</Typography>
+          <Typography>{t("tutorial.terminal.home.fromServer")}</Typography>
           <TerminalText>{"[n00dles /]> home"}</TerminalText>
 
-          <Typography>Let's head home before creating our first script!</Typography>
+          <Typography>{t("tutorial.terminal.home.back")}</Typography>
         </>
       ),
       canNext: false,
@@ -308,17 +278,14 @@ export function InteractiveTutorialRoot(): React.ReactElement {
       content: (
         <>
           <Typography>
-            Hacking is the core mechanic of the game and is necessary for progressing. However, you don't want to be
-            hacking manually the entire time. You can automate your hacking by writing scripts!
+            {t("tutorial.terminal.nano.intro")}
             <br />
             <br />
-            To create a new script or edit an existing one, you can use{" "}
+            {t("tutorial.terminal.nano.create")}
           </Typography>
           <TerminalText>{"[home /]> nano"}</TerminalText>
 
-          <Typography>
-            Scripts must end with a script extension (.js, .jsx, .ts, .tsx). Let's make a script now by entering
-          </Typography>
+          <Typography>{t("tutorial.terminal.nano.extensions")}</Typography>
           <TerminalText>{`[home /]> nano ${tutorialScriptName}`}</TerminalText>
         </>
       ),
@@ -327,10 +294,7 @@ export function InteractiveTutorialRoot(): React.ReactElement {
     [iTutorialSteps.ScriptEditorEditAndSave as number]: {
       content: (
         <>
-          <Typography>
-            This is the script editor. You can use it to program your scripts. Click this text to copy it and paste it
-            into the text editor:
-          </Typography>
+          <Typography>{t("tutorial.scriptEditor.intro")}</Typography>
           <br />
           <Typography component="div" sx={{ whiteSpace: "pre", backgroundColor: "background.paper" }}>
             {
@@ -346,18 +310,18 @@ export async function main(ns) {
           </Typography>
           <br />
           <Typography>
-            For anyone with basic programming experience, this code should be straightforward. This script will
-            continuously hack the n00dles server.
+            {t("tutorial.scriptEditor.explain")}
             <br />
             <br />
-            Use the search tool at the bottom to find and have a quick glance at documentation of any NS APIs.
+            {t("tutorial.scriptEditor.search")}
             <br />
             <br />
-            To access <DocumentationLink page={defaultNsApiPage}>NS API documentation</DocumentationLink>, press the
-            link at the bottom.
+            {t("tutorial.scriptEditor.api")}{" "}
+            <DocumentationLink page={defaultNsApiPage}>{t("tutorial.link.nsApi")}</DocumentationLink>,{" "}
+            {t("tutorial.scriptEditor.apiLink")}
             <br />
             <br />
-            To save and close the script editor, press the button at the bottom.
+            {t("tutorial.scriptEditor.save")}
           </Typography>
         </>
       ),
@@ -367,12 +331,10 @@ export async function main(ns) {
       content: (
         <>
           <Typography>
-            Now we'll run the script. Scripts require a certain amount of RAM to run, and can be run on any machine
-            which you have root access to. Different servers have different amounts of RAM. You can also purchase more
-            RAM for your home server.
+            {t("tutorial.terminal.free.intro")}
             <br />
             <br />
-            To check how much RAM is available on this machine, enter
+            {t("tutorial.terminal.free.prompt")}
           </Typography>
           <TerminalText>{"[home /]> free"}</TerminalText>
         </>
@@ -382,9 +344,7 @@ export async function main(ns) {
     [iTutorialSteps.TerminalRun as number]: {
       content: (
         <>
-          <Typography>
-            We have 8GB of free RAM on this machine, which is enough to run our script. Let's run our script using
-          </Typography>
+          <Typography>{t("tutorial.terminal.run.intro")}</Typography>
           <TerminalText>{`[home /]> run ${tutorialScriptName}`}</TerminalText>
         </>
       ),
@@ -394,13 +354,13 @@ export async function main(ns) {
       content: (
         <>
           <Typography>
-            Your script is now running! It will continuously run in the background and will automatically stop if the
-            code ever completes (the {tutorialScriptName} will never complete because it runs an infinite loop). <br />
+            {t("tutorial.terminal.active.running")}
             <br />
-            These scripts can passively earn you income and hacking experience. Your scripts will also earn money and
-            experience while you are offline, although at a slightly slower rate. <br />
             <br />
-            Let's check out some statistics for our running scripts by clicking{" "}
+            {t("tutorial.terminal.active.earn")}
+            <br />
+            <br />
+            {t("tutorial.terminal.active.stats")}
           </Typography>
           <ListItem>
             <StorageIcon color={"error"} />
@@ -414,17 +374,16 @@ export async function main(ns) {
       content: (
         <>
           <Typography>
-            This page displays information about all of your scripts that are running across every server. You can use
-            this to gauge how well your scripts are doing.
+            {t("tutorial.activeScripts.info")}
             <br />
             <br />
-            Click on Home to see the scripts running on it.
+            {t("tutorial.activeScripts.home")}
             <br />
             <br />
-            Then click on n00dles.js to see the scripts information.
+            {t("tutorial.activeScripts.script")}
             <br />
             <br />
-            Let's go back to
+            {t("tutorial.activeScripts.terminal")}
           </Typography>
           <ListItem>
             <LastPageIcon color={"error"} />
@@ -437,10 +396,7 @@ export async function main(ns) {
     [iTutorialSteps.TerminalTail as number]: {
       content: (
         <>
-          <Typography>
-            One last thing about scripts, each active script contains logs that detail what it's doing. We can check
-            these logs using the tail command. Do that now for the script we just ran by typing{" "}
-          </Typography>
+          <Typography>{t("tutorial.terminal.tail.intro")}</Typography>
           <TerminalText>{`[home /]> tail ${tutorialScriptName}`}</TerminalText>
         </>
       ),
@@ -450,20 +406,20 @@ export async function main(ns) {
       content: (
         <>
           <Typography>
-            The log for this script won't show much right now (it might show nothing at all) because it just started
-            running...but check back again in a few minutes! <br />
+            {t("tutorial.terminal.tail.outcome")}
             <br />
-            This covers the basics of hacking. To learn more about writing scripts, select
+            <br />
+            {t("tutorial.terminal.tail.docs")}
           </Typography>
           <ListItem>
             <HelpIcon color={"primary"} />
             <Typography color={"primary"}>Documentation</Typography>
           </ListItem>
           <Typography>
-            in the main navigation menu to look at the documentation.
+            {t("tutorial.terminal.tail.docsMenu")}
             <br />
             <br />
-            For now, let's move on to something else!
+            {t("tutorial.terminal.tail.continue")}
           </Typography>
         </>
       ),
@@ -472,36 +428,28 @@ export async function main(ns) {
     [iTutorialSteps.GoToHacknetNodesPage as number]: {
       content: (
         <>
-          <Typography>
-            Hacking is not the only way to earn money. One other way to passively earn money is by purchasing and
-            upgrading Hacknet Nodes. Let's go to
-          </Typography>
+          <Typography>{t("tutorial.hacknet.earn")}</Typography>
           <ListItem>
             <AccountTreeIcon color={"error"} />
             <Typography color={"error"}>Hacknet</Typography>
           </ListItem>
-          <Typography>through the main navigation menu now.</Typography>
+          <Typography>{t("tutorial.hacknet.menu")}</Typography>
         </>
       ),
       canNext: false,
     },
     [iTutorialSteps.HacknetNodesIntroduction as number]: {
-      content: (
-        <Typography>
-          Here you can purchase new Hacknet Nodes and upgrade your existing ones. Let's purchase a new one now.
-        </Typography>
-      ),
+      content: <Typography>{t("tutorial.hacknet.purchase")}</Typography>,
       canNext: true,
     },
     [iTutorialSteps.HacknetNodesGoToWorldPage as number]: {
       content: (
         <>
           <Typography>
-            You just purchased a Hacknet Node! This Hacknet Node will passively earn you money over time, both online
-            and offline. When you get enough money, you can upgrade your newly-purchased Hacknet Node below.
+            {t("tutorial.hacknet.purchased")}
             <br />
             <br />
-            Let's go to
+            {t("tutorial.hacknet.world")}
           </Typography>
           <ListItem>
             <LocationCityIcon color={"error"} />
@@ -515,11 +463,10 @@ export async function main(ns) {
       content: (
         <>
           <Typography>
-            This page lists all of the different locations you can currently travel to. Each location has something that
-            you can do. There's a lot of content out in the world, make sure you explore and discover!
+            {t("tutorial.world.description")}
             <br />
             <br />
-            Lastly, click on
+            {t("tutorial.world.last")}
           </Typography>
           <ListItem>
             <HelpIcon color={"error"} />
@@ -532,40 +479,31 @@ export async function main(ns) {
     [iTutorialSteps.DocumentationInfo as number]: {
       content: (
         <Typography component="div">
-          This page contains a lot of different documentation about the game's contents and mechanics. I know it's a
-          lot, but I highly suggest you read (or at least skim) through this before you start playing. Some pages are
-          inaccessible at the start and will be unlocked later.
+          {t("tutorial.documentation.intro")}
           <br />
           <br />
-          If you click a link in these pages while holding Ctrl key (Control key on Mac keyboard), it will be opened in
-          a new tab. If you play the Steam version, that link will be opened in your default browser.
+          {t("tutorial.documentation.links")}
           <br />
           <br />
-          You should at least check these pages:
+          {t("tutorial.documentation.suggest")}
           <ul>
             <li>
-              The <DocumentationLink page="help/getting_started.md">Beginner's guide</DocumentationLink> contains the
-              guide for new players, navigating you through most of the early game.
+              <DocumentationLink page="help/getting_started.md">{t("tutorial.link.beginner")}</DocumentationLink>:{" "}
+              {t("tutorial.documentation.beginner")}
             </li>
             <li>
-              The <DocumentationLink page={defaultNsApiPage}>NS API documentation</DocumentationLink> contains reference
-              materials for all NS APIs.
+              <DocumentationLink page={defaultNsApiPage}>{t("tutorial.link.nsApi")}</DocumentationLink>:{" "}
+              {t("tutorial.documentation.api")}
             </li>
             <li>
-              The <DocumentationLink page="help/faq.md">FAQ</DocumentationLink> contains questions often asked by
-              beginners of the game.
+              <DocumentationLink page="help/faq.md">FAQ</DocumentationLink>: {t("tutorial.documentation.faq")}
             </li>
           </ul>
-          <Typography fontWeight="fontWeightBold">
-            This documentation page is the best place to get up-to-date information, especially when you get stuck. If
-            you have a question and cannot find the answer here, please ask us on Discord.
-          </Typography>
+          <Typography fontWeight="fontWeightBold">{t("tutorial.documentation.best")}</Typography>
           <br />
-          <Typography sx={{ color: "warning.main" }}>
-            The documentation at readthedocs is outdated and unmaintained. Do not use them!
-          </Typography>
+          <Typography sx={{ color: "warning.main" }}>{t("tutorial.documentation.outdated")}</Typography>
           <br />
-          That's the end of the tutorial. Hope you enjoy the game!
+          {t("tutorial.documentation.end")}
         </Typography>
       ),
       canNext: true,
@@ -580,6 +518,25 @@ export async function main(ns) {
     return ITutorialEvents.subscribe(rerender);
   }, [rerender]);
 
+  if (selectingLanguage) {
+    return (
+      <Dialog open disableEscapeKeyDown aria-labelledby="tutorial-language-selection-title">
+        <DialogTitle id="tutorial-language-selection-title">Choose your language / Scegli la lingua</DialogTitle>
+        <DialogContent>
+          <Typography>
+            Choose English or Italian. You can change this later in Options → Interface.
+            <br />
+            Scegli inglese o italiano. Potrai cambiarla in seguito da Options → Interface.
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => chooseLanguage("en")}>English</Button>
+          <Button onClick={() => chooseLanguage("it")}>Italiano</Button>
+        </DialogActions>
+      </Dialog>
+    );
+  }
+
   const step = ITutorial.currStep;
   const content = contents[step];
   if (content === undefined) {
@@ -592,13 +549,13 @@ export async function main(ns) {
       {step !== iTutorialSteps.DocumentationInfo && (
         <>
           {step !== iTutorialSteps.Start && (
-            <Button onClick={iTutorialPrevStep} aria-label="previous" style={{ marginRight: "1em" }}>
-              Previous
+            <Button onClick={iTutorialPrevStep} aria-label={t("tutorial.previous")} style={{ marginRight: "1em" }}>
+              {t("tutorial.previous")}
             </Button>
           )}
           {(content.canNext || ITutorial.stepIsDone[step]) && (
-            <Button onClick={iTutorialNextStep} aria-label="next">
-              Next
+            <Button onClick={iTutorialNextStep} aria-label={t("tutorial.next")}>
+              {t("tutorial.next")}
             </Button>
           )}
         </>
@@ -606,7 +563,7 @@ export async function main(ns) {
       <br />
       <br />
       <Button onClick={iTutorialEnd}>
-        {step !== iTutorialSteps.DocumentationInfo ? "Exit Tutorial" : "Finish Tutorial"}
+        {step !== iTutorialSteps.DocumentationInfo ? t("tutorial.exit") : t("tutorial.finish")}
       </Button>
     </Paper>
   );

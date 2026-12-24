@@ -21,6 +21,7 @@ import { isFactionWork } from "../Work/FactionWork";
 import { getAugCost } from "../Augmentation/AugmentationHelpers";
 import { getRecordKeys } from "../Types/Record";
 import type { Result } from "@nsdefs";
+import { translateFactionText } from "../Localization/FactionTranslations";
 
 export function inviteToFaction(faction: Faction): void {
   if (faction.alreadyInvited || faction.isMember) return;
@@ -117,7 +118,7 @@ export function purchaseAugmentation(faction: Faction, augmentation: Augmentatio
   const result = checkIfPlayerCanPurchaseAugmentation(faction, augmentation);
   if (!result.success) {
     if (!singularity) {
-      dialogBoxCreate(result.message);
+      dialogBoxCreate(translateFactionText(result.message));
     }
     return { success: false, message: result.message };
   }
@@ -128,9 +129,11 @@ export function purchaseAugmentation(faction: Faction, augmentation: Augmentatio
 
   if (!singularity && !Settings.SuppressBuyAugmentationConfirmation) {
     dialogBoxCreate(
-      `You purchased ${augmentation.name}. Its enhancements will not take effect until they are installed. ` +
-        "To install your augmentations, go to the 'Augmentations' tab on the left-hand navigation menu. " +
-        "Purchasing additional augmentations will now be more expensive.",
+      translateFactionText(
+        `You purchased ${augmentation.name}. Its enhancements will not take effect until they are installed. ` +
+          "To install your augmentations, go to the 'Augmentations' tab on the left-hand navigation menu. " +
+          "Purchasing additional augmentations will now be more expensive.",
+      ),
     );
   }
   return { success: true };

@@ -17,6 +17,7 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import { FactionName } from "@enums";
 import { useRerender } from "../../../ui/React/hooks";
+import { translateFactionText } from "../../../Localization/FactionTranslations";
 
 interface IProps {
   open: boolean;
@@ -29,7 +30,7 @@ export function CovenantPurchasesRoot(props: IProps): React.ReactElement {
   function purchaseOnClick(): void {
     const result = purchaseSleeve();
     if (!result.success) {
-      dialogBoxCreate(result.message);
+      dialogBoxCreate(translateFactionText(result.message));
       return;
     }
     rerender();
@@ -48,18 +49,22 @@ export function CovenantPurchasesRoot(props: IProps): React.ReactElement {
         {Player.sleevesFromCovenant < MaxSleevesFromCovenant && (
           <>
             <Typography>
-              Purchase an additional Sleeve. These Duplicate Sleeves are permanent (they persist through BitNodes). You
-              can purchase a total of {MaxSleevesFromCovenant} from {FactionName.TheCovenant}.
+              {translateFactionText(
+                "Purchase an additional Sleeve. These Duplicate Sleeves are permanent (they persist through BitNodes). You can purchase a total of",
+              )}{" "}
+              {MaxSleevesFromCovenant} {translateFactionText("from")} {FactionName.TheCovenant}.
             </Typography>
             <Button disabled={!canPurchaseSleeve().success} onClick={purchaseOnClick}>
-              Purchase -&nbsp;
+              {translateFactionText("Purchase -")}&nbsp;
               <Money money={getSleeveCost(Player.sleevesFromCovenant)} forPurchase={true} />
             </Button>
             <br />
             <br />
           </>
         )}
-        <Typography>You can also purchase upgrades for your Sleeves. These upgrades are also permanent.</Typography>
+        <Typography>
+          {translateFactionText("You can also purchase upgrades for your Sleeves. These upgrades are also permanent.")}
+        </Typography>
         {upgradePanels}
       </>
     </Modal>

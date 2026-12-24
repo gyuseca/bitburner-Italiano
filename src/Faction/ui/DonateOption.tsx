@@ -16,6 +16,7 @@ import Button from "@mui/material/Button";
 import { NumberInput } from "../../ui/React/NumberInput";
 import MathNotation from "../../Documentation/data/MathNotation.json";
 import { MathNotationOutput } from "../../Documentation/ui/MathNotationOutput";
+import { translateFactionText } from "../../Localization/FactionTranslations";
 
 type DonateOptionProps = {
   faction: Faction;
@@ -33,8 +34,9 @@ export function DonateOption({ faction, favorToDonate, disabled, rerender }: Don
     if (repGain > 0) {
       dialogBoxCreate(
         <>
-          You just donated <Money money={donateAmt} /> to {faction.name} to gain <Reputation reputation={repGain} />{" "}
-          reputation.
+          {translateFactionText("You just donated")} <Money money={donateAmt} /> {translateFactionText("to")}{" "}
+          {faction.name} {translateFactionText("to gain")} <Reputation reputation={repGain} />{" "}
+          {translateFactionText("reputation.")}
         </>,
       );
       rerender();
@@ -44,12 +46,13 @@ export function DonateOption({ faction, favorToDonate, disabled, rerender }: Don
   function Status(): React.ReactElement {
     if (isNaN(donateAmt)) return <></>;
     if (!canDonate(donateAmt)) {
-      if (Player.money < donateAmt) return <Typography>Insufficient funds</Typography>;
-      return <Typography>Invalid donate amount entered!</Typography>;
+      if (Player.money < donateAmt) return <Typography>{translateFactionText("Insufficient funds")}</Typography>;
+      return <Typography>{translateFactionText("Invalid donate amount entered!")}</Typography>;
     }
     return (
       <Typography>
-        This donation will result in <Reputation reputation={repFromDonation(donateAmt, Player)} /> reputation gain
+        {translateFactionText("This donation will result in")}{" "}
+        <Reputation reputation={repFromDonation(donateAmt, Player)} /> {translateFactionText("reputation gain")}
       </Typography>
     );
   }
@@ -59,18 +62,19 @@ export function DonateOption({ faction, favorToDonate, disabled, rerender }: Don
       <Status />
       {disabled ? (
         <Typography>
-          Unlock donations at <Favor favor={favorToDonate} /> favor with {faction.name}
+          {translateFactionText("Unlock donations at")} <Favor favor={favorToDonate} />{" "}
+          {translateFactionText("favor with")} {faction.name}
         </Typography>
       ) : (
         <>
           <NumberInput
             onChange={setDonateAmt}
-            placeholder={"Donation amount"}
+            placeholder={translateFactionText("Donation amount")}
             disabled={disabled}
             InputProps={{
               endAdornment: (
                 <Button onClick={onDonate} disabled={disabled || !canDonate(donateAmt)}>
-                  donate
+                  {translateFactionText("donate")}
                 </Button>
               ),
             }}

@@ -9,6 +9,11 @@ import { Modal } from "../../ui/React/Modal";
 import { Player } from "@player";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
+import {
+  translateAugmentationInfo,
+  translateAugmentationStats,
+  useAugmentationUITranslation,
+} from "../../Localization/AugmentationTranslations";
 
 interface IProps {
   open: boolean;
@@ -18,6 +23,7 @@ interface IProps {
 }
 
 export function PurchaseAugmentationModal({ aug, faction, onClose, open }: IProps): React.ReactElement {
+  const t = useAugmentationUITranslation();
   if (!aug || !faction || (!isRepeatableAug(aug) && Player.hasAugmentation(aug.name))) {
     return <></>;
   }
@@ -26,13 +32,15 @@ export function PurchaseAugmentationModal({ aug, faction, onClose, open }: IProp
     <Modal open={open} onClose={onClose}>
       <Typography variant="h4">{aug.name}</Typography>
       <Typography whiteSpace={"pre-wrap"}>
-        {aug.info}
+        {translateAugmentationInfo(aug.name, aug.info)}
         <br />
         <br />
-        {aug.stats}
+        {translateAugmentationStats(aug.name, aug.stats)}
         <br />
         <br />
-        Would you like to purchase the {aug.name} Augmentation for&nbsp;
+        {t("Would you like to purchase the ")}
+        {aug.name}
+        {t(" Augmentation for")}&nbsp;
         <Money money={getAugCost(aug).moneyCost} />?
         <br />
         <br />
@@ -44,7 +52,7 @@ export function PurchaseAugmentationModal({ aug, faction, onClose, open }: IProp
           onClose();
         }}
       >
-        Purchase
+        {t("Purchase")}
       </Button>
     </Modal>
   );

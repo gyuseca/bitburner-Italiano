@@ -9,6 +9,7 @@ import { Settings } from "../Settings/Settings";
 import { dialogBoxCreate } from "../ui/React/DialogBox";
 import { Server } from "../Server/Server";
 import { knowAboutBitverse } from "../BitNode/BitNodeUtils";
+import { translateMessagePopup } from "../Localization/MessageTranslations";
 
 //Sends message to player, including a pop up
 function sendMessage(name: MessageFilename, forced = false): void {
@@ -26,13 +27,13 @@ function showMessage(name: MessageFilename): void {
   const msg = Messages[name];
   dialogBoxCreate(
     <>
-      Message received from unknown sender:
+      {translateMessagePopup("Message received from unknown sender:")}
       <br />
       <br />
       <i>{msg.msg}</i>
       <br />
       <br />
-      This message was saved as {msg.filename} onto your home computer.
+      {translateMessagePopup("This message was saved as")} {msg.filename} {translateMessagePopup("onto your home computer.")}
     </>,
   );
 }

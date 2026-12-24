@@ -16,6 +16,7 @@ import Paper from "@mui/material/Paper";
 import Collapse from "@mui/material/Collapse";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import ExpandLess from "@mui/icons-material/ExpandLess";
+import { translateAugmentationInfo, translateAugmentationStats } from "../../Localization/AugmentationTranslations";
 
 interface IProps {
   aug: Augmentation;
@@ -40,12 +41,14 @@ export function AugmentationAccordion(props: IProps): React.ReactElement {
         </ListItemButton>
         <Collapse in={open} unmountOnExit>
           <Box m={4}>
-            <Typography dangerouslySetInnerHTML={{ __html: props.aug.info }} />
+            <Typography dangerouslySetInnerHTML={{ __html: translateAugmentationInfo(props.aug.name, props.aug.info) }} />
             {props.aug.stats && (
               <>
                 <br />
                 <br />
-                <Typography whiteSpace={"pre-wrap"}>{props.aug.stats}</Typography>
+                <Typography whiteSpace={"pre-wrap"}>
+                  {translateAugmentationStats(props.aug.name, props.aug.stats)}
+                </Typography>
               </>
             )}
           </Box>
@@ -63,12 +66,12 @@ export function AugmentationAccordion(props: IProps): React.ReactElement {
       <Collapse in={open} unmountOnExit>
         <Box m={4}>
           <Typography whiteSpace={"pre-wrap"}>
-            {props.aug.info}
+            {translateAugmentationInfo(props.aug.name, props.aug.info)}
             {props.aug.stats && (
               <>
                 <br />
                 <br />
-                {props.aug.stats}
+                {translateAugmentationStats(props.aug.name, props.aug.stats)}
               </>
             )}
           </Typography>

@@ -8,6 +8,7 @@ import { Player } from "@player";
 import { Augmentations } from "../Augmentations";
 import { AugmentationName } from "@enums";
 import { romanNumeralEncoder } from "../../DarkNet/controllers/ServerGenerator";
+import { translateAugmentationInfo, translateAugmentationStats } from "../../Localization/AugmentationTranslations";
 
 export function PurchasedAugmentations(): React.ReactElement {
   const augs: React.ReactElement[] = [];
@@ -35,13 +36,14 @@ export function PurchasedAugmentations(): React.ReactElement {
         title={
           <Typography whiteSpace={"pre-wrap"}>
             {(() => {
-              const info = typeof aug.info === "string" ? <span>{aug.info}</span> : aug.info;
+              const info =
+                typeof aug.info === "string" ? <span>{translateAugmentationInfo(aug.name, aug.info)}</span> : aug.info;
               const tooltip = (
                 <>
                   {info}
                   <br />
                   <br />
-                  {aug.stats}
+                  {translateAugmentationStats(aug.name, aug.stats)}
                 </>
               );
               return tooltip;

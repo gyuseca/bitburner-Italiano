@@ -9,6 +9,7 @@ import { Favor } from "../../ui/React/Favor";
 import { Reputation } from "./Reputation";
 import MathNotation from "../../Documentation/data/MathNotation.json";
 import { MathNotationOutput } from "../../Documentation/ui/MathNotationOutput";
+import { translateFactionText } from "../../Localization/FactionTranslations";
 
 export function ReputationInfo({
   favor,
@@ -24,16 +25,18 @@ export function ReputationInfo({
       title={
         <>
           <Typography>
-            You will have <Favor favor={addRepToFavor(favor, playerReputation)} /> faction favor after installing an
-            Augmentation.
+            {translateFactionText("You will have")} <Favor favor={addRepToFavor(favor, playerReputation)} />{" "}
+            {translateFactionText("faction favor after installing an Augmentation.")}
           </Typography>
-          <Typography style={{ fontSize: "2rem" }}>r = Total faction reputation</Typography>
+          <Typography style={{ fontSize: "2rem" }}>{translateFactionText("r = Total faction reputation")}</Typography>
           <MathNotationOutput notation={MathNotation.RepToFavor} />
         </>
       }
     >
       <Typography component="div" sx={{ display: "flex", alignItems: "center", whiteSpace: "pre-wrap" }}>
-        <Typography sx={{ fontWeight: `${boldLabel ? "bold" : "normal"}` }}>Reputation: </Typography>
+        <Typography sx={{ fontWeight: `${boldLabel ? "bold" : "normal"}` }}>
+          {translateFactionText("Reputation:")}{" "}
+        </Typography>
         <Reputation reputation={playerReputation} />
         <InfoIcon sx={{ fontSize: "1.1em", marginLeft: "10px" }} />
       </Typography>

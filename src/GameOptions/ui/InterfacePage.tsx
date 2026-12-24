@@ -1,19 +1,41 @@
 import React, { useState } from "react";
-import { TextField, Tooltip, Typography } from "@mui/material";
+import { MenuItem, Select, TextField, Tooltip, Typography } from "@mui/material";
+import type { SelectChangeEvent } from "@mui/material";
 import { Settings } from "../../Settings/Settings";
+import type { Language } from "../../Settings/Settings";
 import { OptionSwitch } from "../../ui/React/OptionSwitch";
 import { GameOptionsPage } from "./GameOptionsPage";
 import { formatTime } from "../../utils/helpers/formatTime";
+import { isLanguage, setLanguage, useTranslation } from "../../Localization/Localization";
 
 export const InterfacePage = (): React.ReactElement => {
   const [timestampFormat, setTimestampFormat] = useState(Settings.TimestampsFormat);
+  const t = useTranslation();
 
   function handleTimestampFormatChange(event: React.ChangeEvent<HTMLInputElement>): void {
     setTimestampFormat(event.target.value);
     Settings.TimestampsFormat = event.target.value;
   }
+
+  function handleLanguageChange(event: SelectChangeEvent): void {
+    if (!isLanguage(event.target.value)) {
+      throw new Error(`Unsupported language: ${event.target.value}`);
+    }
+    setLanguage(event.target.value);
+    Settings.LanguageSelectionComplete = true;
+  }
+
   return (
     <GameOptionsPage title="Interface">
+      <Select<Language>
+        startAdornment={<Typography>{t("settings.language")}:&nbsp;</Typography>}
+        value={Settings.Language}
+        onChange={handleLanguageChange}
+      >
+        <MenuItem value="en">English</MenuItem>
+        <MenuItem value="it">Italiano</MenuItem>
+      </Select>
+      <Typography variant="body2">{t("settings.languageFallback")}</Typography>
       <OptionSwitch
         checked={Settings.DisableASCIIArt}
         onChange={(newValue) => (Settings.DisableASCIIArt = newValue)}

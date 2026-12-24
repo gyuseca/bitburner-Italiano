@@ -19,8 +19,14 @@ import { Augmentations } from "../Augmentations";
 import { AugmentationName } from "@enums";
 import { useRerender } from "../../ui/React/hooks";
 import type { PlayerOwnedAugmentation } from "../PlayerOwnedAugmentation";
+import {
+  translateAugmentationInfo,
+  translateAugmentationStats,
+  useAugmentationUITranslation,
+} from "../../Localization/AugmentationTranslations";
 
 export function InstalledAugmentations(): React.ReactElement {
+  const t = useAugmentationUITranslation();
   const rerender = useRerender();
   const sourceAugs = Player.augmentations.slice().filter((aug) => aug.name !== AugmentationName.NeuroFluxGovernor);
 
@@ -64,10 +70,10 @@ export function InstalledAugmentations(): React.ReactElement {
           {selectedAug.name}
         </Typography>
         <Typography sx={{ maxHeight: 350, overflowY: "scroll", whiteSpace: "pre-wrap" }}>
-          {typeof aug.info === "string" ? <span>{aug.info}</span> : aug.info}
+          {typeof aug.info === "string" ? <span>{translateAugmentationInfo(aug.name, aug.info)}</span> : aug.info}
           <br />
           <br />
-          {aug.stats}
+          {translateAugmentationStats(aug.name, aug.stats)}
         </Typography>
       </Box>
     );
@@ -76,16 +82,16 @@ export function InstalledAugmentations(): React.ReactElement {
   return (
     <Box sx={{ width: "100%" }}>
       <Paper sx={{ p: 1 }}>
-        <Typography variant="h5">Installed Augmentations</Typography>
+        <Typography variant="h5">{t("Installed Augmentations")}</Typography>
         <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
-          <Tooltip title={"Sorts the Augmentations alphabetically"}>
+          <Tooltip title={t("Sorts the Augmentations alphabetically")}>
             <Button sx={{ width: "100%" }} onClick={sortInOrder}>
-              Sort Alphabetically
+              {t("Sort Alphabetically")}
             </Button>
           </Tooltip>
-          <Tooltip title={"Sorts the Augmentations based on when you acquired them (same as default)"}>
+          <Tooltip title={t("Sorts the Augmentations based on when you acquired them (same as default)")}>
             <Button sx={{ width: "100%" }} onClick={sortByAcquisitionTime}>
-              Sort by Time of Acquisition
+              {t("Sort by Time of Acquisition")}
             </Button>
           </Tooltip>
         </Box>
@@ -113,7 +119,7 @@ export function InstalledAugmentations(): React.ReactElement {
         </Paper>
       ) : (
         <Paper sx={{ p: 1 }}>
-          <Typography>No Augmentations have been installed yet</Typography>
+          <Typography>{t("No Augmentations have been installed yet")}</Typography>
         </Paper>
       )}
     </Box>

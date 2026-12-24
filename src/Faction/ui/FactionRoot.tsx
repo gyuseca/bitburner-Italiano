@@ -20,6 +20,7 @@ import { FactionWork } from "../../Work/FactionWork";
 import { useCycleRerender } from "../../ui/React/hooks";
 import { favorNeededToDonate } from "../formulas/donation";
 import { knowAboutBitverse } from "../../BitNode/BitNodeUtils";
+import { translateFactionText } from "../../Localization/FactionTranslations";
 
 type FactionRootProps = {
   faction: Faction;
@@ -96,7 +97,7 @@ function MainPage({ faction, rerender, onAugmentations }: IMainProps): React.Rea
 
   return (
     <>
-      <Button onClick={() => Router.toPage(Page.Factions)}>Back</Button>
+      <Button onClick={() => Router.toPage(Page.Factions)}>{translateFactionText("Back")}</Button>
       <Typography variant="h4" color="primary">
         {faction.name}
       </Typography>
@@ -105,28 +106,38 @@ function MainPage({ faction, rerender, onAugmentations }: IMainProps): React.Rea
         <>
           {factionInfo.offersWork() && (
             <Typography>
-              Perform work/carry out assignments for your faction to help further its cause! By doing so, you will earn
-              reputation for your faction. You will also gain reputation passively over time, although at a very slow
-              rate.&nbsp;
-              {knowAboutBitverse() && <>Note that the passive reputation gain is disabled in some BitNodes. </>}
-              Earning reputation will allow you to purchase augmentations through this faction, which are powerful
-              upgrades that enhance your abilities.
+              {translateFactionText(
+                "Perform work/carry out assignments for your faction to help further its cause! By doing so, you will earn reputation for your faction. You will also gain reputation passively over time, although at a very slow rate.",
+              )}
+              &nbsp;
+              {knowAboutBitverse() && (
+                <>
+                  {translateFactionText("Note that the passive reputation gain is disabled in some BitNodes.")}{" "}
+                </>
+              )}
+              {translateFactionText(
+                "Earning reputation will allow you to purchase augmentations through this faction, which are powerful upgrades that enhance your abilities.",
+              )}
             </Typography>
           )}
           {factionInfo.offerHackingWork && (
             <Option
-              buttonText={"Hacking Contracts"}
-              infoText={hackingContractsInfo}
+              buttonText={translateFactionText("Hacking Contracts")}
+              infoText={translateFactionText(hackingContractsInfo)}
               onClick={() => startHackingContracts(faction)}
             />
           )}
           {factionInfo.offerFieldWork && (
-            <Option buttonText={"Field Work"} infoText={fieldWorkInfo} onClick={() => startFieldWork(faction)} />
+            <Option
+              buttonText={translateFactionText("Field Work")}
+              infoText={translateFactionText(fieldWorkInfo)}
+              onClick={() => startFieldWork(faction)}
+            />
           )}
           {factionInfo.offerSecurityWork && (
             <Option
-              buttonText={"Security Work"}
-              infoText={securityWorkInfo}
+              buttonText={translateFactionText("Security Work")}
+              infoText={translateFactionText(securityWorkInfo)}
               onClick={() => startSecurityWork(faction)}
             />
           )}
@@ -135,7 +146,11 @@ function MainPage({ faction, rerender, onAugmentations }: IMainProps): React.Rea
           )}
         </>
       )}
-      <Option buttonText={"Purchase Augmentations"} infoText={augmentationsInfo} onClick={onAugmentations} />
+      <Option
+        buttonText={translateFactionText("Purchase Augmentations")}
+        infoText={translateFactionText(augmentationsInfo)}
+        onClick={onAugmentations}
+      />
     </>
   );
 }
@@ -147,9 +162,9 @@ export function FactionRoot({ faction }: FactionRootProps): React.ReactElement {
     return (
       <>
         <Typography variant="h4" color="primary">
-          You have not joined {faction.name} yet!
+          {translateFactionText("You have not joined")} {faction.name} {translateFactionText("yet!")}
         </Typography>
-        <Button onClick={() => Router.toPage(Page.Factions)}>Back to Factions</Button>
+        <Button onClick={() => Router.toPage(Page.Factions)}>{translateFactionText("Back to Factions")}</Button>
       </>
     );
   }

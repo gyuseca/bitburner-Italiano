@@ -1,65 +1,18 @@
-export const mkdirHelpText =
-  `Bitburner has a "flat" filesystem where directories do not really exist. They are simply part of the file path.\n\n` +
-  "Unlike with real-world CLI commands, you do not need to create a directory before working with files at that path.\n" +
-  "For example: `mv bar.txt /foo/bar.txt` will move `bar.txt` to `/foo/bar.txt`.\n" +
-  "In other environments, you would need to create the `/foo` directory first, but you do not need to do that in Bitburner.\n\n" +
-  "Some commands, such as ls and cd, display and handle directories only for convenience.\n" +
-  "For example, ls groups files by their paths to avoid cluttering the output.\n\n" +
-  "The mkdir command exists only to display this help message; it does not do anything.";
+import { Settings } from "../Settings/Settings";
+import { translate, translateTerminalHelpLine } from "../Localization/Localization";
 
-export const TerminalHelpText: string[] = [
-  "Type 'help name' to learn more about the command ",
-  " ",
-  '    alias [-g] [name="value"]        Create or display Terminal aliases',
-  "    analyze                          Get information about the current machine ",
-  "    backdoor                         Install a backdoor on the current machine ",
-  "    buy [-l/-a/program]              Purchase a program through the Dark Web",
-  "    cat [file]                       Display the contents of a file",
-  "    cd [dir]                         Change to a new directory",
-  "    changelog                        Display changelog",
-  "    check [script] [args...]         Print a script's logs to Terminal",
-  "    clear                            Clear all text on the terminal ",
-  "    cls                              See 'clear' command ",
-  "    connect [hostname]               Connects to a remote server",
-  "    cp [src] [dest]                  Copy a file",
-  "    download [script/text file]      Downloads scripts or text files to your computer",
-  "    upload [dir]                     Upload scripts or text files from your computer",
-  "    expr [math expression]           Evaluate a mathematical expression",
-  "    free                             Check the machine's memory (RAM) usage",
-  "    grep [opts]... pattern [file]... Search for PATTERN (string/regular expression) in each FILE and print results to terminal",
-  "         [-O] [target file]",
-  "    grow                             Spoof money in a servers bank account, increasing the amount available.",
-  "    hack                             Hack the current machine",
-  "    help [command]                   Display this help text, or the help text for a command",
-  "    history [-c]                     Display the terminal history",
-  "    home                             Connect to home computer",
-  "    hostname                         Displays the hostname of the machine",
-  "    ipaddr                           Displays the IP address of the machine",
-  "    kill [script/pid] [args...]      Stops the specified script on the current server ",
-  "    killall                          Stops all running scripts on the current machine",
-  "    ls [dir] [-l] [-h] [-g pattern]  Displays all files on the machine",
-  "    lscpu                            Displays the number of CPU cores on the machine",
-  "    mem [script] [-t n]              Displays the amount of RAM required to run the script",
-  "    mkdir                            Does nothing. Read its help text for more information.",
-  "    mv [src] [dest]                  Move/rename a text or script file",
-  "    nano [files...]                  Text editor - Open up and edit one or more scripts or text files",
-  "    ps                               Display all scripts that are currently running",
-  "    rm [OPTIONS]... [FILE]...        Delete a file from the server",
-  "    run [script] [-t n] [--tail]     Run a program, a script, or a coding contract",
-  "        [--ram-override n]",
-  "        [--temporary] [args...]",
-  "    scan                             Prints all immediately-available network connections",
-  "    scan-analyze [d] [-a]            Prints info for all servers up to d nodes away",
-  "    scp [files...] [server]          Copies scripts, text files, or .lit files to a destination server",
-  "    sudov                            Shows whether you have root access on this computer",
-  "    tail [script/pid] [args...]      Displays dynamic logs for the specified script",
-  "    top                              Displays all running scripts and their RAM usage",
-  "    unalias [alias name]             Deletes the specified alias",
-  "    vim [files...]                   Text editor - Open up and edit one or more scripts or text files in vim mode",
-  "    weaken                           Reduce the security of the current machine",
-  "    wget [url] [target file]         Retrieves code/text from a web server",
-  " ",
-];
+export const mkdirHelpText =
+  (): string => translate("terminal.mkdir.help");
+
+export function getTerminalHelpText(): string[] {
+  return translate("terminal.help.overview").split("\n");
+}
+
+export function getCommandHelpText(command: string): string[] | undefined {
+  const lines = HelpTexts[command];
+  if (lines === undefined || Settings.Language !== "it") return lines;
+  return lines.map(translateTerminalHelpLine);
+}
 
 const TemplatedHelpTexts: Record<string, (command: string) => string[]> = {
   scriptEditor: (command) => {
@@ -410,7 +363,9 @@ export const HelpTexts: Record<string, string[]> = {
     "above will print the amount of RAM needed to run 'foo.js' with 50 threads.",
     " ",
   ],
-  mkdir: [mkdirHelpText],
+  get mkdir(): string[] {
+    return [mkdirHelpText()];
+  },
   mv: [
     "Usage: mv [src] [dest]",
     " ",

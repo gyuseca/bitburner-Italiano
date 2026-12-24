@@ -67,6 +67,7 @@ import { ImportSaveComparison } from "./React/ImportSaveComparison";
 import { BypassWrapper } from "./React/BypassWrapper";
 
 import { Apr1 } from "./Apr1";
+import { LocalizationDebug } from "../Localization/LocalizationDebug";
 import { V2Modal } from "../utils/V2Modal";
 import { useRerender } from "./React/hooks";
 import { HistoryProvider } from "./React/Documentation";
@@ -497,6 +498,8 @@ export function GameRoot(): React.ReactElement {
                   )
                 }
               </Overview>
+              {/* Remove this temporary localization testing panel after translation review. */}
+              <LocalizationDebug />
               {withSidebar ? (
                 <Box display="flex" flexDirection="row" width="100%">
                   <SidebarRoot page={pageWithContext.page} />

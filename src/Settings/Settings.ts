@@ -5,6 +5,8 @@ import { defaultTheme } from "../Themes/Themes";
 import type { PlayerDefinedKeyBindingsType } from "../utils/KeyBindingUtils";
 import { OwnedAugmentationsOrderSetting, PurchaseAugmentationsOrderSetting } from "./SettingEnums";
 
+export type Language = "en" | "it";
+
 /** The current options the player has customized to their play style. */
 export const Settings = {
   /** How many servers per page */
@@ -33,6 +35,10 @@ export const Settings = {
   TimestampsFormat: "",
   /** Locale used for display numbers. */
   Locale: "en",
+  /** Language used for translated game text. */
+  Language: "en" as Language,
+  /** Whether the player has already chosen a language before starting the tutorial. */
+  LanguageSelectionComplete: false,
   /** Limit the number of recently killed script entries being tracked. */
   MaxRecentScriptsCapacity: 50,
   /** Limit the number of log entries for each script being executed on each server. */

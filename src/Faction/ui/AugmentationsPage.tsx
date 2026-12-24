@@ -17,9 +17,11 @@ import { CONSTANTS } from "../../Constants";
 import { useRerender } from "../../ui/React/hooks";
 import { ReputationInfo } from "../../ui/React/ReputationInfo";
 import { FavorInfo } from "../../ui/React/FavorInfo";
+import { useAugmentationUITranslation } from "../../Localization/AugmentationTranslations";
 
 /** Root React Component for displaying a faction's "Purchase Augmentations" page */
 export function AugmentationsPage({ faction }: { faction: Faction }): React.ReactElement {
+  const t = useAugmentationUITranslation();
   const rerender = useRerender(400);
   const [filterText, setFilterText] = useState("");
 
@@ -149,24 +151,24 @@ export function AugmentationsPage({ faction }: { faction: Faction }): React.Reac
   if (faction.name !== FactionName.ShadowsOfAnarchy) {
     multiplierDescription = (
       <Typography>
-        The price of every Augmentation increases for every queued Augmentation and it is reset when you install them.
+        {t("The price of every Augmentation increases for every queued Augmentation and it is reset when you install them.")}
       </Typography>
     );
     multiplierComponent = (
       <Typography>
-        <b>Price multiplier:</b> x {formatBigNumber(getGenericAugmentationPriceMultiplier())}
+        <b>{t("Price multiplier:")}</b> x {formatBigNumber(getGenericAugmentationPriceMultiplier())}
       </Typography>
     );
   } else {
     multiplierDescription = (
       <Typography>
-        This price multiplier increases for each {FactionName.ShadowsOfAnarchy} augmentation already purchased. The
-        multiplier is NOT reset when installing augmentations.
+        {t("This price multiplier increases for each")} {FactionName.ShadowsOfAnarchy}{" "}
+        {t("augmentation already purchased. The multiplier is NOT reset when installing augmentations.")}
       </Typography>
     );
     multiplierComponent = (
       <Typography>
-        <b>Price multiplier:</b> x{" "}
+        <b>{t("Price multiplier:")}</b> x{" "}
         {formatBigNumber(
           Math.pow(
             CONSTANTS.SoACostMult,
@@ -174,7 +176,7 @@ export function AugmentationsPage({ faction }: { faction: Faction }): React.Reac
           ),
         )}
         <br />
-        <b>Reputation multiplier:</b> x{" "}
+        <b>{t("Reputation multiplier:")}</b> x{" "}
         {formatBigNumber(
           Math.pow(
             CONSTANTS.SoARepMult,
@@ -188,12 +190,12 @@ export function AugmentationsPage({ faction }: { faction: Faction }): React.Reac
   return (
     <>
       <Container disableGutters maxWidth="lg" sx={{ mx: 0 }}>
-        <Button onClick={() => Router.back()}>Back</Button>
-        <Typography variant="h4">Faction Augmentations - {faction.name}</Typography>
+        <Button onClick={() => Router.back()}>{t("Back")}</Button>
+        <Typography variant="h4">{t("Faction Augmentations")} - {faction.name}</Typography>
         <Paper sx={{ p: 1, mb: 1 }}>
           <Typography>
-            These are all of the Augmentations that are available to purchase from <b>{faction.name}</b>. Augmentations
-            are powerful upgrades that will enhance your abilities.
+            {t("These are all of the Augmentations that are available to purchase from")} <b>{faction.name}</b>.{" "}
+            {t("Augmentations are powerful upgrades that will enhance your abilities.")}
           </Typography>
           <br />
           {multiplierDescription}
@@ -212,22 +214,22 @@ export function AugmentationsPage({ faction }: { faction: Faction }): React.Reac
             </Box>
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)" }}>
-            <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Cost)}>Sort by Cost</Button>
+            <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Cost)}>{t("Sort by Cost")}</Button>
             <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Reputation)}>
-              Sort by Reputation
+              {t("Sort by Reputation")}
             </Button>
             <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Default)}>
-              Sort by Default Order
+              {t("Sort by Default Order")}
             </Button>
             <Button onClick={() => switchSortOrder(PurchaseAugmentationsOrderSetting.Purchasable)}>
-              Sort by Purchasable
+              {t("Sort by Purchasable")}
             </Button>
           </Box>
           <TextField
             value={filterText}
             onChange={handleFilterChange}
             autoFocus
-            placeholder="Filter augmentations"
+            placeholder={t("Filter augmentations")}
             InputProps={{
               startAdornment: <SearchIcon />,
               spellCheck: false,
