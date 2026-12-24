@@ -17,6 +17,7 @@ import { defaultMultipliers, mergeMultipliers } from "../PersonObjects/Multiplie
 import { currentNodeMults } from "../BitNode/BitNodeMultipliers";
 import { prestigeWorkerScripts } from "../NetscriptWorker";
 import { romanNumeralEncoder } from "../DarkNet/controllers/ServerGenerator";
+import { translateAugmentationInstallDialog, translateAugmentationUI } from "../Localization/AugmentationTranslations";
 
 export const soaAugmentationNames = [
   AugmentationName.BeautyOfAphrodite,
@@ -114,7 +115,7 @@ export function updateMultipliers(mults: Multipliers, aug: PlayerOwnedAugmentati
 
 export function installAugmentations(force?: boolean): boolean {
   if (Player.queuedAugmentations.length == 0 && !force) {
-    dialogBoxCreate("You have not purchased any Augmentations to install!");
+    dialogBoxCreate(translateAugmentationUI("You have not purchased any Augmentations to install!"));
     return false;
   }
 
@@ -144,12 +145,7 @@ export function installAugmentations(force?: boolean): boolean {
   }
   Player.queuedAugmentations = [];
   if (!force && augmentationList !== "") {
-    dialogBoxCreate(
-      "You slowly drift to sleep as scientists put you under in order " +
-        "to install the following Augmentations:\n" +
-        augmentationList +
-        "\nYou wake up in your home... you feel different...",
-    );
+    dialogBoxCreate(translateAugmentationInstallDialog(augmentationList));
   }
   prestigeAugmentation();
   Router.toPage(Page.Terminal);

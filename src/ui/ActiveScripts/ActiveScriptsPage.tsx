@@ -13,12 +13,14 @@ import { workerScripts } from "../../Netscript/WorkerScripts";
 import { Settings } from "../../Settings/Settings";
 import { isPositiveInteger } from "../../types";
 import { SpecialServers } from "../../Server/data/SpecialServers";
+import { useActiveScriptsTextTranslation } from "../../Localization/ActiveScriptsTranslations";
 
 interface IProps {
   serverName?: string;
 }
 
 export function ActiveScriptsPage(props: IProps): React.ReactElement {
+  const t = useActiveScriptsTextTranslation();
   const [scriptsPerPage, setScriptsPerPage] = useState(Settings.ActiveScriptsScriptPageSize);
   const [serversPerPage, setServersPerPage] = useState(Settings.ActiveScriptsServerPageSize);
   const [filter, setFilter] = useState(props.serverName ?? "");
@@ -103,7 +105,9 @@ export function ActiveScriptsPage(props: IProps): React.ReactElement {
   function PaginationControls() {
     return (
       <>
-        <Typography marginRight="1em">{`${firstServerNumber}-${lastServerNumber} of ${serverData.length}`}</Typography>
+        <Typography marginRight="1em">
+          {t(`${firstServerNumber}-${lastServerNumber} of ${serverData.length}`)}
+        </Typography>
         <IconButton onClick={() => changePage(0)} disabled={page === 0}>
           <FirstPage />
         </IconButton>
@@ -123,22 +127,22 @@ export function ActiveScriptsPage(props: IProps): React.ReactElement {
   return (
     <>
       <Typography>
-        This page displays a list of all of your scripts that are currently running across every machine. It also
-        provides information about each script's production. The scripts are categorized by the hostnames of the servers
-        on which they are running.
+        {t(
+          "This page displays a list of all of your scripts that are currently running across every machine. It also provides information about each script's production. The scripts are categorized by the hostnames of the servers on which they are running.",
+        )}
       </Typography>
 
       <ScriptProduction />
       <div style={{ width: "100%", display: "flex", alignItems: "center" }}>
         <PaginationControls />
-        <Typography marginLeft="2em">Servers/page:</Typography>
+        <Typography marginLeft="2em">{t("Servers/page:")}</Typography>
         <Select value={serversPerPage} onChange={changeServersPerPage}>
           <MenuItem value={10}>10</MenuItem>
           <MenuItem value={15}>15</MenuItem>
           <MenuItem value={20}>20</MenuItem>
           <MenuItem value={100}>100</MenuItem>
         </Select>
-        <Typography marginLeft="2em">Scripts/page:</Typography>
+        <Typography marginLeft="2em">{t("Scripts/page:")}</Typography>
         <Select value={scriptsPerPage} onChange={changeScriptsPerPage}>
           <MenuItem value={10}>10</MenuItem>
           <MenuItem value={15}>15</MenuItem>

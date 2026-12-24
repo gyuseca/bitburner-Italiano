@@ -28,6 +28,7 @@ import { City } from "./City";
 import { Player } from "@player";
 import { Page, Router } from "../ui/Router";
 import { ConsoleHelpText } from "./data/Help";
+import { translateBladeburnerText } from "../Localization/BladeburnerTranslations";
 import { exceptionAlert } from "../utils/helpers/exceptionAlert";
 import { getRandomIntInclusive } from "../utils/helpers/getRandomIntInclusive";
 import { BladeburnerConstants } from "./data/Constants";
@@ -1359,7 +1360,7 @@ export class Bladeburner implements OperationTeam {
           this.automateEnabled = false;
         }
         if (!Settings.SuppressBladeburnerPopup) {
-          dialogBoxCreate(msg);
+          dialogBoxCreate(translateBladeburnerText(msg));
         }
       }
       this.resetAction();

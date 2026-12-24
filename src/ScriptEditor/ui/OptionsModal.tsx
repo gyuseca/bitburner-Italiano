@@ -12,9 +12,17 @@ import { useBoolean } from "../../ui/React/hooks";
 import { Modal } from "../../ui/React/Modal";
 import { ThemeEditorModal } from "./ThemeEditorModal";
 import { CursorBlinking, CursorStyle, Options } from "./Options";
+import { useScriptEditorTextTranslation } from "../../Localization/ScriptEditorTranslations";
 
-const CURSOR_STYLES: CursorStyle[] = ["line", "block", "underline", "line-thin", "block-outline", "underline-thin"];
-const CURSOR_BLINKING_MODES: CursorBlinking[] = ["blink", "smooth", "phase", "expand", "solid"];
+const CURSOR_STYLES: NonNullable<CursorStyle>[] = [
+  "line",
+  "block",
+  "underline",
+  "line-thin",
+  "block-outline",
+  "underline-thin",
+];
+const CURSOR_BLINKING_MODES: NonNullable<CursorBlinking>[] = ["blink", "smooth", "phase", "expand", "solid"];
 
 export type OptionsModalProps = {
   open: boolean;
@@ -26,6 +34,7 @@ export type OptionsModalProps = {
 
 export function OptionsModal(props: OptionsModalProps): ReactElement {
   const [themeEditorOpen, { on: openThemeEditor, off: closeThemeEditor }] = useBoolean(false);
+  const t = useScriptEditorTextTranslation();
 
   const onFontSizeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const fontSize = parseInt(event.target.value);
@@ -43,7 +52,7 @@ export function OptionsModal(props: OptionsModalProps): ReactElement {
     <Modal open={props.open} onClose={props.onClose}>
       <ThemeEditorModal open={themeEditorOpen} onChange={props.onThemeChange} onClose={closeThemeEditor} />
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography>Theme: </Typography>
+        <Typography>{t("Theme: ")}</Typography>
         <Select onChange={(event) => props.onOptionChange("theme", event.target.value)} value={props.options.theme}>
           <MenuItem value="monokai">monokai</MenuItem>
           <MenuItem value="solarized-dark">solarized-dark</MenuItem>
@@ -52,15 +61,15 @@ export function OptionsModal(props: OptionsModalProps): ReactElement {
           <MenuItem value="light">light</MenuItem>
           <MenuItem value="dracula">dracula</MenuItem>
           <MenuItem value="one-dark">one-dark</MenuItem>
-          <MenuItem value="customTheme">Custom theme</MenuItem>
+          <MenuItem value="customTheme">{t("Custom theme")}</MenuItem>
         </Select>
         <Button onClick={openThemeEditor} sx={{ ml: 1 }} startIcon={<EditIcon />}>
-          Edit custom theme
+          {t("Edit custom theme")}
         </Button>
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Indent using spaces: </Typography>
+        <Typography marginRight={"auto"}>{t("Indent using spaces: ")}</Typography>
         <Switch
           onChange={(e) => props.onOptionChange("insertSpaces", e.target.checked)}
           checked={props.options.insertSpaces}
@@ -68,12 +77,12 @@ export function OptionsModal(props: OptionsModalProps): ReactElement {
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Tab size: </Typography>
+        <Typography marginRight={"auto"}>{t("Tab size: ")}</Typography>
         <TextField type="number" value={props.options.tabSize} onChange={onTabSizeChange} />
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Auto-detect indentation: </Typography>
+        <Typography marginRight={"auto"}>{t("Auto-detect indentation: ")}</Typography>
         <Switch
           onChange={(e) => props.onOptionChange("detectIndentation", e.target.checked)}
           checked={props.options.detectIndentation}
@@ -81,20 +90,20 @@ export function OptionsModal(props: OptionsModalProps): ReactElement {
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Word wrap: </Typography>
+        <Typography marginRight={"auto"}>{t("Word wrap: ")}</Typography>
         <Select
           onChange={(event) => props.onOptionChange("wordWrap", event.target.value)}
           value={props.options.wordWrap}
         >
-          <MenuItem value={"off"}>Off</MenuItem>
-          <MenuItem value={"on"}>On</MenuItem>
-          <MenuItem value={"bounded"}>Bounded</MenuItem>
-          <MenuItem value={"wordWrapColumn"}>Word Wrap Column</MenuItem>
+          <MenuItem value={"off"}>{t("Off")}</MenuItem>
+          <MenuItem value={"on"}>{t("On")}</MenuItem>
+          <MenuItem value={"bounded"}>{t("Bounded")}</MenuItem>
+          <MenuItem value={"wordWrapColumn"}>{t("Word Wrap Column")}</MenuItem>
         </Select>
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Font family: </Typography>
+        <Typography marginRight={"auto"}>{t("Font family: ")}</Typography>
         <TextField
           type="text"
           value={props.options.fontFamily}
@@ -103,12 +112,12 @@ export function OptionsModal(props: OptionsModalProps): ReactElement {
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Font size: </Typography>
+        <Typography marginRight={"auto"}>{t("Font size: ")}</Typography>
         <TextField type="number" value={props.options.fontSize} onChange={onFontSizeChange} />
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Enable font ligatures: </Typography>
+        <Typography marginRight={"auto"}>{t("Enable font ligatures: ")}</Typography>
         <Switch
           onChange={(e) => props.onOptionChange("fontLigatures", e.target.checked)}
           checked={props.options.fontLigatures}
@@ -116,35 +125,35 @@ export function OptionsModal(props: OptionsModalProps): ReactElement {
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Cursor style: </Typography>
+        <Typography marginRight={"auto"}>{t("Cursor style: ")}</Typography>
         <Select
           onChange={(event) => props.onOptionChange("cursorStyle", event.target.value)}
           value={props.options.cursorStyle}
         >
           {CURSOR_STYLES.map((cursorStyle) => (
             <MenuItem key={cursorStyle} value={cursorStyle}>
-              {cursorStyle}
+              {t(cursorStyle)}
             </MenuItem>
           ))}
         </Select>
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Cursor blinking: </Typography>
+        <Typography marginRight={"auto"}>{t("Cursor blinking: ")}</Typography>
         <Select
           onChange={(event) => props.onOptionChange("cursorBlinking", event.target.value)}
           value={props.options.cursorBlinking}
         >
           {CURSOR_BLINKING_MODES.map((cursorBlinking) => (
             <MenuItem key={cursorBlinking} value={cursorBlinking}>
-              {cursorBlinking}
+              {t(cursorBlinking)}
             </MenuItem>
           ))}
         </Select>
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Run Beautify on Save: </Typography>
+        <Typography marginRight={"auto"}>{t("Run Beautify on Save: ")}</Typography>
         <Switch
           onChange={(e) => props.onOptionChange("beautifyOnSave", e.target.checked)}
           checked={props.options.beautifyOnSave}
@@ -152,7 +161,7 @@ export function OptionsModal(props: OptionsModalProps): ReactElement {
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Enable Sticky Scroll: </Typography>
+        <Typography marginRight={"auto"}>{t("Enable Sticky Scroll: ")}</Typography>
         <Switch
           onChange={(e) => props.onOptionChange("stickyScroll", { enabled: e.target.checked })}
           checked={props.options.stickyScroll?.enabled}
@@ -160,7 +169,7 @@ export function OptionsModal(props: OptionsModalProps): ReactElement {
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Enable Minimap: </Typography>
+        <Typography marginRight={"auto"}>{t("Enable Minimap: ")}</Typography>
         <Switch
           onChange={(e) => props.onOptionChange("minimap", { enabled: e.target.checked })}
           checked={props.options.minimap?.enabled}
@@ -168,7 +177,7 @@ export function OptionsModal(props: OptionsModalProps): ReactElement {
       </div>
 
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Typography marginRight={"auto"}>Autosave on focus change: </Typography>
+        <Typography marginRight={"auto"}>{t("Autosave on focus change: ")}</Typography>
         <Switch
           onChange={(e) => props.onOptionChange("autoSaveOnFocusChange", e.target.checked)}
           checked={props.options.autoSaveOnFocusChange}

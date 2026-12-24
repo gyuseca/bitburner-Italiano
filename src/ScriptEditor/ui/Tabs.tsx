@@ -17,6 +17,7 @@ import { getTabId, isUnsavedFile, reorder } from "./utils";
 import { OpenScript } from "./OpenScript";
 import { Tab } from "./Tab";
 import { SpecialServers } from "../../Server/data/SpecialServers";
+import { useScriptEditorTextTranslation } from "../../Localization/ScriptEditorTranslations";
 
 const searchWidth = 180;
 
@@ -30,6 +31,7 @@ interface IProps {
 }
 
 export function Tabs({ scripts, currentScript, onTabClick, onTabClose, onTabUpdate }: IProps) {
+  const t = useScriptEditorTextTranslation();
   const [filter, setFilter] = useState("");
   const [isSearchTooltipOpen, { on: openSearchTooltip, off: closeSearchTooltip }] = useBoolean(false);
   const [searchExpanded, setSearchExpanded] = useState(false);
@@ -67,7 +69,7 @@ export function Tabs({ scripts, currentScript, onTabClick, onTabClose, onTabUpda
   return (
     <Box display="flex" flexGrow="0" flexDirection="row" alignItems="center">
       <Tooltip
-        title={"Search Open Scripts"}
+        title={t("Search Open Scripts")}
         open={isSearchTooltipOpen}
         onOpen={openSearchTooltip}
         onClose={closeSearchTooltip}

@@ -11,9 +11,11 @@ import { LogBoxEvents } from "../ui/React/LogBoxManager";
 import { recentScripts } from "../Netscript/RecentScripts";
 import { SnackbarEvents } from "../ui/React/Snackbar";
 import { Settings } from "../Settings/Settings";
+import { useActiveScriptsTextTranslation } from "../Localization/ActiveScriptsTranslations";
 
 export function ErrorModal(): React.ReactElement {
   const { classes } = useStyles();
+  const t = useActiveScriptsTextTranslation();
   const rerender = useRerender();
   const [error, setError] = useState<ErrorRecord | null>(ErrorState.ActiveError);
 
@@ -50,7 +52,7 @@ export function ErrorModal(): React.ReactElement {
     }
     const recentScript = recentScripts.find((script) => script.runningScript.pid === error.pid);
     if (!recentScript) {
-      SnackbarEvents.emit(`No recent script found with pid ${error.pid}`, ToastVariant.INFO, 2000);
+      SnackbarEvents.emit(t(`No recent script found with pid ${error.pid}`), ToastVariant.INFO, 2000);
       return;
     }
     onClose();
@@ -67,35 +69,34 @@ export function ErrorModal(): React.ReactElement {
       {error && (
         <>
           <Typography component="div">
-            <h2>{error.errorType} ERROR</h2>
+            <h2>
+              {t(error.errorType)} {t("ERROR")}
+            </h2>
             {/* Add a zero-width space after each slash to allow clean wrapping. */}
             <p style={{ whiteSpace: "pre-wrap" }}>{error.message.replaceAll("/", "/\u200B")}</p>
             <p>
-              Script: {error.scriptName}
+              {t("Script:")} {error.scriptName}
               <br />
-              PID: {String(error.pid)}
+              {t("PID:")} {String(error.pid)}
             </p>
             {!Settings.SuppressErrorModals && (
               <OptionSwitch
                 checked={errorModalsAreSuppressed()}
                 onChange={(newValue) => toggleSuppressErrorModals(newValue)}
-                text="Suppress error modals (5 min)"
-                tooltip={
-                  <>
-                    If this is set, no error modals will be shown for the next five minutes, and only log errors to the
-                    Recent Errors page.
-                  </>
-                }
+                text={t("Suppress error modals (5 min)")}
+                tooltip={t(
+                  "If this is set, no error modals will be shown for the next five minutes, and only log errors to the Recent Errors page.",
+                )}
               />
             )}
           </Typography>
           <Box className={classes.inlineFlexBox}>
-            <Button onClick={() => onClose()}>Close</Button>
+            <Button onClick={() => onClose()}>{t("Close")}</Button>
             <div>
               <Button disabled={error.pid === undefined} onClick={viewLogs}>
-                View Script Logs
+                {t("View Script Logs")}
               </Button>
-              <Button onClick={goToErrorPage}>Errors Page</Button>
+              <Button onClick={goToErrorPage}>{t("Errors Page")}</Button>
             </div>
           </Box>
         </>

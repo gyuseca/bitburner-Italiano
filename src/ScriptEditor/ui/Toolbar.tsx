@@ -25,6 +25,7 @@ import { DocumentationAutocomplete } from "../../Documentation/ui/DocumentationA
 import { openDocumentationPopUp } from "../../Documentation/root";
 import { defaultNsApiPage, openDocExternally } from "../../ui/React/Documentation";
 import { DocumentationLink } from "../../ui/React/DocumentationLink";
+import { useScriptEditorTextTranslation } from "../../Localization/ScriptEditorTranslations";
 
 type IStandaloneCodeEditor = monaco.editor.IStandaloneCodeEditor;
 
@@ -36,6 +37,7 @@ interface IProps {
 }
 
 export function Toolbar({ editor, onSave, onRun, onBeautify }: IProps) {
+  const t = useScriptEditorTextTranslation();
   const [ramInfoOpen, { on: openRAMInfo, off: closeRAMInfo }] = useBoolean(false);
   const [optionsOpen, { on: openOptions, off: closeOptions }] = useBoolean(false);
 
@@ -59,14 +61,14 @@ export function Toolbar({ editor, onSave, onRun, onBeautify }: IProps) {
     <>
       <Box display="flex" flexDirection="row" sx={{ m: 1 }} alignItems="center">
         <Button startIcon={<SettingsIcon />} onClick={openOptions} sx={{ mr: 1 }}>
-          Options
+          {t("Options")}
         </Button>
         <Button
           onClick={() => {
             onBeautify().catch((error) => console.error(error));
           }}
         >
-          Beautify
+          {t("Beautify")}
         </Button>
         <Button
           color={isUpdatingRAM ? "secondary" : "primary"}
@@ -81,12 +83,12 @@ export function Toolbar({ editor, onSave, onRun, onBeautify }: IProps) {
               onSave().catch((error) => console.error(error));
             }}
           >
-            Save
+            {t("Save")}
           </Button>
         </Tooltip>
         <Tooltip title={parseKeyCombinationsToString(CurrentKeyBindings[ScriptEditorAction.GoToTerminal])}>
           <Button sx={{ mx: 1 }} onClick={() => Router.toPage(Page.Terminal)}>
-            Terminal
+            {t("Terminal")}
           </Button>
         </Tooltip>
         <Tooltip title={parseKeyCombinationsToString(CurrentKeyBindings[ScriptEditorAction.Run])}>
@@ -96,7 +98,7 @@ export function Toolbar({ editor, onSave, onRun, onBeautify }: IProps) {
               onRun().catch((error) => console.error(error));
             }}
           >
-            Run
+            {t("Run")}
           </Button>
         </Tooltip>
         <DocumentationAutocomplete
@@ -119,7 +121,7 @@ export function Toolbar({ editor, onSave, onRun, onBeautify }: IProps) {
               textUnderlineOffset: "5px",
             }}
           >
-            NS API documentation
+            {t("NS API documentation")}
           </DocumentationLink>
         </Typography>
       </Box>
@@ -132,11 +134,9 @@ export function Toolbar({ editor, onSave, onRun, onBeautify }: IProps) {
       />
       <Modal open={ramInfoOpen} onClose={closeRAMInfo}>
         <Tooltip
-          title={
-            "Static RAM costs of individual functions used by this script. " +
-            "Calling `ns.ramOverride()` with a constant number as the first statement in " +
-            "your script will override the value here, as well."
-          }
+          title={t(
+            "Static RAM costs of individual functions used by this script. Calling `ns.ramOverride()` with a constant number as the first statement in your script will override the value here, as well.",
+          )}
         >
           <Table>
             <TableBody>

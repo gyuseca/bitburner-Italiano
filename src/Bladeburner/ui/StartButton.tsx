@@ -7,6 +7,7 @@ import { Player } from "@player";
 import { PromptEvent } from "../../ui/UIEventEmitter";
 import { WorkType } from "../../Work/Work";
 import { AugmentationName } from "../../Enums";
+import { useBladeburnerTextTranslation } from "../../Localization/BladeburnerTranslations";
 
 interface StartButtonProps {
   bladeburner: Bladeburner;
@@ -14,8 +15,9 @@ interface StartButtonProps {
   rerender: () => void;
 }
 export function StartButton({ bladeburner, action, rerender }: StartButtonProps): React.ReactElement {
+  const t = useBladeburnerTextTranslation();
   const availability = action.getAvailability(bladeburner);
-  const disabledReason = availability.available ? "" : availability.error;
+  const disabledReason = availability.available ? "" : t(availability.error);
 
   function onStart(): void {
     if (disabledReason) {
@@ -29,7 +31,7 @@ export function StartButton({ bladeburner, action, rerender }: StartButtonProps)
       !Player.hasAugmentation(AugmentationName.BladesSimulacrum, true)
     ) {
       PromptEvent.emit({
-        txt: "Starting this action will cancel grafting.\n\nAre you sure?",
+        txt: t("Starting this action will cancel grafting.\n\nAre you sure?"),
         resolve: (value: string | boolean) => {
           if (value === true) {
             bladeburner.startAction(action.id);
@@ -50,7 +52,7 @@ export function StartButton({ bladeburner, action, rerender }: StartButtonProps)
       disabledTooltip={disabledReason}
       onClick={onStart}
     >
-      Start
+      {t("Start")}
     </ButtonWithTooltip>
   );
 }

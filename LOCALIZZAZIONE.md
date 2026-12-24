@@ -28,6 +28,12 @@ Preparare una versione giocabile in italiano mantenendo selezionabili sia l'ingl
 - **Completato:** help generale e spiegazioni dettagliate di tutti i comandi del Terminale. Le etichette sono tradotte; sintassi, opzioni e righe di esempio restano invariate.
 - **Completato:** descrizioni e voci principali delle pagine fazioni, inclusi inviti, requisiti, lavoro, donazioni, condivisione RAM e campagne. Nomi di fazioni, server, file e API restano invariati.
 - **Completato:** otto messaggi narrativi leggibili e le relative etichette popup; i due messaggi cifrati restano invariati.
+- **Completato:** le voci della navigazione principale restano in inglese. La schermata Stats di Character è localizzata, incluse etichette, riepiloghi, tooltip dei moltiplicatori e descrizione del BitNode corrente.
+- **Completato:** schermata Augmentations, inclusi descrizioni ed effetti di tutte le Augmentation, avvisi d'installazione, pannelli NeuroFlux/Entropy, moltiplicatori del personaggio e sezione Source Files.
+- **Completato:** descrizioni e tagline di tutti i 15 BitNode, testi dei Source-File, portale di selezione, opzioni avanzate e finestra BitFlume. Nomi propri, Augmentation, Source-File, API, programmi e identificatori restano invariati.
+- **Completato:** narrazione finale del BitNode e dialogo mostrato dopo l'installazione delle Augmentation. Nomi, livelli, comandi e messaggi tecnici restano invariati.
+- **Completato:** schermata Bladeburner, incluse schede, statistiche e tooltip, descrizioni di azioni/abilità/Black Ops, modali, help e messaggi della console. Nomi delle azioni e abilità, identificatori dei comandi, nomi propri e testi cifrati restano invariati.
+- **Completato:** interfaccia dell'editor degli script e di Active Scripts, incluse opzioni e personalizzazione del tema, avvisi di salvataggio, paginazione, statistiche di produzione, script terminati ed etichette della pagina degli errori. Codice, nomi dei file, argomenti, API e log prodotti dagli script restano invariati.
 - **Da fare:** i 34 testi letterari `.lit`, gli altri contenuti leggibili distribuiti sui server, le stringhe rimanenti dell'interfaccia e la documentazione.
 - La localizzazione del tutorial non implica che l'intera interfaccia o la documentazione siano già tradotte.
 
@@ -139,3 +145,35 @@ La versione locale su `localhost` usa un archivio salvataggi del browser separat
 - Localizzati anche i popup dinamici di acquisto delle Augmentation, creazione gang e acquisto/potenziamento degli Sleeve della Church of the Machine God.
 - I requisiti dinamici continuano a usare i valori originali: nomi di server, aziende, città, file, BitNode, Source-File e statistiche non vengono alterati.
 - Restano da tradurre i testi letterari `.lit` e altri contenuti leggibili distribuiti sui server; codice, comandi, API e identificatori sono esclusi.
+
+### 2026-12-24 — BitNode e menu Character
+
+- Tradotte la narrazione mostrata dopo la distruzione di un BitNode, le istruzioni del Bitverse e la finestra con le guide consigliate. Log, righe di codice e nomi propri restano invariati.
+- Tradotto il messaggio di risveglio dopo l'installazione delle Augmentation e il relativo avviso quando non ce ne sono da installare; i nomi e i livelli installati non vengono modificati.
+- Lasciati in inglese i nomi delle voci della navigazione principale.
+- Localizzate le etichette della schermata Stats, le sorgenti di denaro, le statistiche, i moltiplicatori e i tooltip, inclusi i moltiplicatori dei BitNode.
+- Lasciati invariati nomi di città, aziende, fazioni, Augmentation, BitNode, server e API.
+- Aggiunti test per la traduzione dei menu, del finale BitNode e del messaggio post-installazione, verificando che gli identificatori tecnici restino intatti.
+
+### 2026-12-24 — Completamento Augmentations e BitNode
+
+- Completate le stringhe ancora in inglese nella schermata Augmentations, nei tooltip, nella conferma d'installazione e nei pannelli NeuroFlux Governor ed Entropy.
+- Localizzati i nomi dei moltiplicatori mostrati accanto alle Augmentation e i testi della sezione Source Files.
+- Tradotte le descrizioni e le tagline di tutti i 15 BitNode; la traduzione viene mostrata sia nel portale di selezione sia nella schermata Stats.
+- Localizzati BitFlume e le opzioni avanzate del portale, mantenendo invariati nomi dei BitNode, delle fazioni, delle Augmentation e dei Source-File, oltre a API e programmi.
+- Aggiunti controlli di copertura per tutte le descrizioni/effetti delle Augmentation e per i frammenti testuali dei BitNode; i nomi tecnici esclusi sono verificati esplicitamente.
+- Verificati test di localizzazione, typecheck, lint mirato, formattazione e build di sviluppo.
+
+### 2026-12-24 — Schermata Bladeburner
+
+- Localizzate le schede, statistiche, tooltip, istruzioni, controlli, modali e schermata cinematografica Bladeburner.
+- Tradotte tutte le descrizioni di Contratti, Operazioni, azioni generali, abilità e 21 Black Ops; nomi e identificatori restano invariati.
+- Localizzati i testi dell'help e gli output statici/dinamici più comuni della console, conservando timestamp, nomi di città e nomi delle azioni.
+- Aggiunti test di copertura per il catalogo delle azioni e per la conservazione dei messaggi cifrati di Centurion/Vindictus.
+
+### 2026-12-24 — Editor degli script e Active Scripts
+
+- Tradotte le etichette dell'editor, le opzioni, il personalizzatore del tema, i tooltip RAM, gli avvisi di salvataggio e gli errori di editor più comuni.
+- Localizzate le schede Active, Recently Killed e Recent Errors, le statistiche di produzione, la paginazione, i dettagli degli script e i controlli degli errori.
+- Conservati codice, nomi file e server, argomenti, API NS, output dei log e identificatori usati dal programma.
+- Aggiunti test per traduzioni statiche e valori dinamici, verificando che comandi e nomi file restino invariati.

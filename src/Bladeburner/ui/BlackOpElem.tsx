@@ -11,6 +11,10 @@ import { convertTimeMsToTimeElapsedString } from "../../utils/StringHelperFuncti
 import { SuccessChance } from "./SuccessChance";
 import { useRerender } from "../../ui/React/hooks";
 import { ActionHeader } from "./ActionHeader";
+import {
+  useBladeburnerDescriptionTranslation,
+  useBladeburnerTextTranslation,
+} from "../../Localization/BladeburnerTranslations";
 
 interface BlackOpElemProps {
   bladeburner: Bladeburner;
@@ -19,13 +23,15 @@ interface BlackOpElemProps {
 
 export function BlackOpElem({ bladeburner, action }: BlackOpElemProps): React.ReactElement {
   const rerender = useRerender();
+  const t = useBladeburnerTextTranslation();
+  const translateDescription = useBladeburnerDescriptionTranslation();
   const isCompleted = bladeburner.numBlackOpsComplete > action.n;
   if (isCompleted) {
     return (
       <Paper sx={{ my: 1, p: 1 }}>
-        <Tooltip title={action.desc}>
+        <Tooltip title={translateDescription(action.name, action.desc)}>
           <Typography>
-            {action.name} (COMPLETED) <Info sx={{ fontSize: "1.1em" }} />
+            {action.name} ({t("COMPLETED")}) <Info sx={{ fontSize: "1.1em" }} />
           </Typography>
         </Tooltip>
       </Paper>
@@ -39,16 +45,16 @@ export function BlackOpElem({ bladeburner, action }: BlackOpElemProps): React.Re
     <Paper sx={{ my: 1, p: 1 }}>
       <ActionHeader bladeburner={bladeburner} action={action} rerender={rerender}></ActionHeader>
       <br />
-      <Typography whiteSpace={"pre-wrap"}>{action.desc}</Typography>
+      <Typography whiteSpace={"pre-wrap"}>{translateDescription(action.name, action.desc)}</Typography>
       <br />
       <Typography color={hasRequiredRank ? "primary" : "error"}>
-        Required Rank: {formatNumberNoSuffix(action.reqdRank, 0)}
+        {t("Required Rank:")} {formatNumberNoSuffix(action.reqdRank, 0)}
       </Typography>
       <br />
       <Typography>
         <SuccessChance action={action} bladeburner={bladeburner} />
         <br />
-        Time Required: {convertTimeMsToTimeElapsedString(actionTime * 1000)}
+        {t("Time Required:")} {convertTimeMsToTimeElapsedString(actionTime * 1000)}
       </Typography>
     </Paper>
   );

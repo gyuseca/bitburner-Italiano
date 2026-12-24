@@ -16,6 +16,7 @@ import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
+import { useActiveScriptsTextTranslation } from "../../Localization/ActiveScriptsTranslations";
 
 const useStyles = makeStyles()((theme: Theme) => ({
   cell: {
@@ -29,6 +30,7 @@ const useStyles = makeStyles()((theme: Theme) => ({
   },
 }));
 export function ScriptProduction(): React.ReactElement {
+  const t = useActiveScriptsTextTranslation();
   const { classes } = useStyles();
   let prodRateSinceLastAug = Player.scriptProdSinceLastAug / (Player.playtimeSinceLastAug / 1000);
   if (!Number.isFinite(prodRateSinceLastAug)) {
@@ -40,7 +42,7 @@ export function ScriptProduction(): React.ReactElement {
       <TableBody>
         <TableRow>
           <TableCell component="th" scope="row" classes={{ root: classes.cell }}>
-            <Typography variant="body2">Total production since last Augment Installation:</Typography>
+            <Typography variant="body2">{t("Total production since last Augment Installation:")}</Typography>
           </TableCell>
           <TableCell align="left" classes={{ root: classes.cell }}>
             <Typography variant="body2">

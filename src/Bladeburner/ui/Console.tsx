@@ -7,6 +7,7 @@ import { Box, List, ListItem, Paper, TextField, Typography } from "@mui/material
 import { Theme } from "@mui/material/styles";
 import { makeStyles } from "tss-react/mui";
 import { useRerender } from "../../ui/React/hooks";
+import { useBladeburnerTextTranslation } from "../../Localization/BladeburnerTranslations";
 
 interface ILineProps {
   content: React.ReactNode;
@@ -34,9 +35,10 @@ const useStyles = makeStyles()((theme: Theme) => ({
 }));
 
 function Line(props: ILineProps): React.ReactElement {
+  const t = useBladeburnerTextTranslation();
   return (
     <ListItem sx={{ p: 0 }}>
-      <Typography>{props.content}</Typography>
+      <Typography>{typeof props.content === "string" ? t(props.content) : props.content}</Typography>
     </ListItem>
   );
 }

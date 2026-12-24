@@ -4,8 +4,10 @@ import { type ErrorRecord, ErrorState } from "./ErrorState";
 import { useRerender } from "../ui/React/hooks";
 import { Typography, Tooltip } from "@mui/material";
 import { Theme } from "@mui/material/styles";
+import { useActiveScriptsTextTranslation } from "../Localization/ActiveScriptsTranslations";
 
 export function RecentErrorsPage(): React.ReactElement {
+  const t = useActiveScriptsTextTranslation();
   const rerender = useRerender();
   React.useEffect(() => {
     const clearSubscription = ErrorState.ErrorUpdate.subscribe(rerender);
@@ -42,11 +44,11 @@ export function RecentErrorsPage(): React.ReactElement {
         <table className={classes.errorTable}>
           <thead>
             <tr>
-              <th className={classes.cellText}>Count</th>
-              <th className={classes.cellText}>Type</th>
-              <th className={classes.cellText}>Message</th>
-              <th className={classes.cellText}>Script</th>
-              <th className={classes.cellText}>Time</th>
+              <th className={classes.cellText}>{t("Count")}</th>
+              <th className={classes.cellText}>{t("Type")}</th>
+              <th className={classes.cellText}>{t("Message")}</th>
+              <th className={classes.cellText}>{t("Script")}</th>
+              <th className={classes.cellText}>{t("Time")}</th>
             </tr>
           </thead>
           <tbody>
@@ -56,7 +58,7 @@ export function RecentErrorsPage(): React.ReactElement {
                   <div className={classes.xsmall}>{e.occurrences}</div>
                 </td>
                 <td className={classes.cellText}>
-                  <div className={classes.xsmall}>{e.errorType}</div>
+                  <div className={classes.xsmall}>{t(e.errorType)}</div>
                 </td>
                 <td>
                   <div className={classes.errorText} key={i}>

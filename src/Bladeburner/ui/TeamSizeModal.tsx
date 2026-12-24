@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import { dialogBoxCreate } from "../../ui/React/DialogBox";
 import { Modal } from "../../ui/React/Modal";
 import { Button, TextField, Typography } from "@mui/material";
+import { useBladeburnerTextTranslation } from "../../Localization/BladeburnerTranslations";
 
 interface TeamSizeModalProps {
   bladeburner: Bladeburner;
@@ -16,12 +17,13 @@ interface TeamSizeModalProps {
 
 export function TeamSizeModal({ bladeburner, action, open, onClose }: TeamSizeModalProps): React.ReactElement {
   const [teamSize, setTeamSize] = useState(0);
+  const t = useBladeburnerTextTranslation();
 
   function confirmTeamSize(event: React.FormEvent): void {
     // Prevent reloading page when submitting form
     event.preventDefault();
     if (!Number.isInteger(teamSize) || teamSize < 0) {
-      dialogBoxCreate("Invalid value entered for number of Team Members (must be a non-negative integer)");
+      dialogBoxCreate(t("Invalid value entered for number of Team Members (must be a non-negative integer)"));
       return;
     }
     action.teamCount = teamSize;
@@ -41,18 +43,13 @@ export function TeamSizeModal({ bladeburner, action, open, onClose }: TeamSizeMo
     <Modal open={open} onClose={onClose}>
       <form onSubmit={confirmTeamSize}>
         <Typography>
-          Enter the number of team members you want to take on this Op. If you don't have that many team members, then
-          all your team members will be used.
-          <br />
-          <br />
-          Team members boost your success chance, but at a diminishing rate the more you bring along.
-          <br />
-          <br />
-          Note that some team members are likely to be lost on each operation, even if you're successful.
+          {t(
+            "Enter the number of team members you want to take on this Op. If you don't have that many team members, then all your team members will be used.\n\nTeam members boost your success chance, but at a diminishing rate the more you bring along.\n\nNote that some team members are likely to be lost on each operation, even if you're successful.",
+          )}
         </Typography>
-        <TextField autoFocus type="number" placeholder="Team size" value={teamSize} onChange={onTeamSize} />
+        <TextField autoFocus type="number" placeholder={t("Team size")} value={teamSize} onChange={onTeamSize} />
         <Button sx={{ mx: 2 }} type={"submit"}>
-          Confirm
+          {t("Confirm")}
         </Button>
       </form>
     </Modal>

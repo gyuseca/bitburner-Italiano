@@ -5,10 +5,12 @@ import { EventEmitter } from "../../utils/EventEmitter";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import { CompletedProgramName } from "../../Enums";
+import { useBitNodeTextTranslation } from "../../Localization/BitNodeTranslations";
 
 export const BitFlumeEvent = new EventEmitter<[]>();
 
 export function BitFlumeModal(): React.ReactElement {
+  const t = useBitNodeTextTranslation();
   const [open, setOpen] = useState(false);
   function flume(): void {
     Router.toPage(Page.BitVerse, { flume: true, quick: false });
@@ -20,17 +22,20 @@ export function BitFlumeModal(): React.ReactElement {
   return (
     <Modal open={open} onClose={() => setOpen(false)}>
       <Typography>
-        WARNING: USING THIS PROGRAM WILL CAUSE YOU TO LOSE ALL OF YOUR PROGRESS ON THE CURRENT BITNODE.
+        {t("WARNING: USING THIS PROGRAM WILL CAUSE YOU TO LOSE ALL OF YOUR PROGRESS ON THE CURRENT BITNODE.")}
         <br />
         <br />
-        Do you want to travel to the BitNode Nexus? This allows you to reset the current BitNode and select a new one.
+        {t(
+          "Do you want to travel to the BitNode Nexus? This allows you to reset the current BitNode and select a new one.",
+        )}
         <br />
         <br />
-        You can use the "-q" option when running {CompletedProgramName.bitFlume} to skip this confirmation dialog.
+        {t('You can use the "-q" option when running')} {CompletedProgramName.bitFlume}{" "}
+        {t("to skip this confirmation dialog.")}
       </Typography>
       <br />
       <br />
-      <Button onClick={flume}>Travel to the BitVerse</Button>
+      <Button onClick={flume}>{t("Travel to the BitVerse")}</Button>
     </Modal>
   );
 }

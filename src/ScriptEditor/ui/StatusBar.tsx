@@ -3,6 +3,7 @@ import { Modal } from "../../ui/React/Modal";
 import { styled } from "@mui/material/styles";
 import type { editor } from "monaco-editor";
 import React from "react";
+import { translateScriptEditorText } from "../../Localization/ScriptEditorTranslations";
 type IStandaloneCodeEditor = editor.IStandaloneCodeEditor;
 
 const StatusBarContainer = styled("div")({
@@ -154,8 +155,9 @@ export class StatusBar {
       this.showRegisters = true;
       return this.update();
     }
-    if (html.innerText.startsWith("----------Registers----------\n\n")) this.notification = "Registers are empty";
-    else this.notification = html.innerText;
+    if (html.innerText.startsWith("----------Registers----------\n\n"))
+      this.notification = translateScriptEditorText("Registers are empty");
+    else this.notification = translateScriptEditorText(html.innerText);
 
     const currentNotification = this.notification;
 

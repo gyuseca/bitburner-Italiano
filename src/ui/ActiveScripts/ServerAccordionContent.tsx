@@ -6,6 +6,7 @@ import { WorkerScriptAccordion } from "./WorkerScriptAccordion";
 import { IconButton, List, Typography } from "@mui/material";
 import { Settings } from "../../Settings/Settings";
 import { FirstPage, KeyboardArrowLeft, KeyboardArrowRight, LastPage } from "@mui/icons-material";
+import { useActiveScriptsTextTranslation } from "../../Localization/ActiveScriptsTranslations";
 
 interface ServerActiveScriptsProps {
   scripts: WorkerScript[];
@@ -13,6 +14,7 @@ interface ServerActiveScriptsProps {
 
 export function ServerAccordionContent({ scripts }: ServerActiveScriptsProps): React.ReactElement {
   const [page, setPage] = useState(0);
+  const t = useActiveScriptsTextTranslation();
   if (scripts.length === 0) {
     console.error(`Attempted to display a server in active scripts when there were no matching scripts to show`);
     return <></>;
@@ -31,10 +33,9 @@ export function ServerAccordionContent({ scripts }: ServerActiveScriptsProps): R
   return (
     <>
       <div style={{ width: "100%", display: "flex", alignItems: "center" }}>
-        <Typography
-          component="span"
-          marginRight="auto"
-        >{`Displaying scripts ${firstScriptNumber}-${lastScriptNumber} of ${scripts.length}`}</Typography>
+        <Typography component="span" marginRight="auto">
+          {t(`Displaying scripts ${firstScriptNumber}-${lastScriptNumber} of ${scripts.length}`)}
+        </Typography>
         <IconButton onClick={() => changePage(0)} disabled={page === 0}>
           <FirstPage />
         </IconButton>

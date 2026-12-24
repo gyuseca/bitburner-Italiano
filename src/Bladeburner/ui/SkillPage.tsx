@@ -7,6 +7,7 @@ import { Typography } from "@mui/material";
 import { useRerender } from "../../ui/React/hooks";
 import { SkillElem } from "./SkillElem";
 import { Skills } from "../data/Skills";
+import { useBladeburnerTextTranslation } from "../../Localization/BladeburnerTranslations";
 
 interface SkillPageProps {
   bladeburner: Bladeburner;
@@ -14,18 +15,22 @@ interface SkillPageProps {
 
 export function SkillPage({ bladeburner }: SkillPageProps): React.ReactElement {
   const rerender = useRerender();
+  const t = useBladeburnerTextTranslation();
   const multDisplays = bladeburner.getSkillMultsDisplay();
 
   return (
     <>
       <Typography>
-        <strong>Skill Points: {formatBigNumber(bladeburner.skillPoints)}</strong>
+        <strong>
+          {t("Skill Points:")} {formatBigNumber(bladeburner.skillPoints)}
+        </strong>
       </Typography>
       <Typography>
-        You will gain one skill point every {BladeburnerConstants.RanksPerSkillPoint} ranks.
+        {t("You will gain one skill point every")} {BladeburnerConstants.RanksPerSkillPoint} {t("ranks.")}
         <br />
-        Note that when upgrading a skill, the benefit for that skill is additive. However, the effects of different
-        skills with each other is multiplicative.
+        {t(
+          "Note that when upgrading a skill, the benefit for that skill is additive. However, the effects of different skills with each other is multiplicative.",
+        )}
       </Typography>
       {multDisplays.map((multDisplay, i) => (
         <Typography key={i}>{multDisplay}</Typography>

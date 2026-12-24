@@ -21,6 +21,7 @@ import { defaultMultipliers, getBitNodeMultipliers } from "../BitNode";
 import { BitNodeMultipliers } from "../BitNodeMultipliers";
 import { PartialRecord, getRecordEntries } from "../../Types/Record";
 import { canAccessBitNodeFeature, getBitNodeLevel } from "../BitNodeUtils";
+import { useCharacterTextTranslation } from "../../Localization/CharacterTranslations";
 
 interface IProps {
   n: number;
@@ -30,6 +31,7 @@ interface IProps {
 
 export function BitNodeMultiplierDescription({ n, level, hideMultsIfCannotAccessFeature }: IProps): React.ReactElement {
   const [open, setOpen] = React.useState(false);
+  const t = useCharacterTextTranslation();
   if (n === 1) {
     return <></>;
   }
@@ -37,7 +39,7 @@ export function BitNodeMultiplierDescription({ n, level, hideMultsIfCannotAccess
   return (
     <Box component={Paper} sx={{ mt: 1, p: 1 }}>
       <ListItemButton disableGutters onClick={() => setOpen((old) => !old)} sx={{ padding: "4px 8px" }}>
-        <ListItemText primary={<Typography variant="h6">Bitnode Multipliers</Typography>} />
+        <ListItemText primary={<Typography variant="h6">{t("Bitnode Multipliers")}</Typography>} />
         {open ? <ExpandLess color="primary" /> : <ExpandMore color="primary" />}
       </ListItemButton>
       <Collapse in={open}>
@@ -97,18 +99,19 @@ interface IBNMultTableProps {
 }
 
 const BNMultTable = (props: IBNMultTableProps): React.ReactElement => {
+  const t = useCharacterTextTranslation();
   const rowsArray = getRecordEntries(props.rowData)
     .filter(([key]) => props.mults[key] !== defaultMultipliers[key])
     .map(([key, value]) => {
       const name = value.tooltipText ? (
-        <Tooltip title={<span>{value.tooltipText}</span>}>
+        <Tooltip title={<span>{t(value.tooltipText)}</span>}>
           <span>
-            {value.name}
+            {t(value.name)}
             <sup>(*)</sup>
           </span>
         </Tooltip>
       ) : (
-        value.name
+        t(value.name)
       );
       return (
         <StatsRow
@@ -122,7 +125,7 @@ const BNMultTable = (props: IBNMultTableProps): React.ReactElement => {
 
   return rowsArray.length > 0 ? (
     <span style={{ display: "inline-block", width: "100%", marginBottom: "16px" }}>
-      <Typography variant="h6">{props.sectionName}</Typography>
+      <Typography variant="h6">{t(props.sectionName)}</Typography>
       <Table>
         <TableBody>{rowsArray}</TableBody>
       </Table>
@@ -142,8 +145,9 @@ interface IEndGameMultsProps extends IMultsProps {
 }
 
 function GeneralMults({ mults }: IMultsProps): React.ReactElement {
+  const t = useCharacterTextTranslation();
   const rows: IBNMultRows = {
-    WorldDaemonDifficulty: { name: `${SpecialServers.WorldDaemon} Difficulty` },
+    WorldDaemonDifficulty: { name: `${SpecialServers.WorldDaemon} ${t("Difficulty")}` },
     DaedalusAugsRequirement: {
       name: "Daedalus Augs Requirement",
       content: String(mults.DaedalusAugsRequirement),

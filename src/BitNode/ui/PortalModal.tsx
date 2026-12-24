@@ -11,6 +11,7 @@ import { BitNodeMultiplierDescription } from "./BitnodeMultipliersDescription";
 import { BitNodeAdvancedOptions } from "./BitNodeAdvancedOptions";
 import { JSONMap } from "../../Types/Jsonable";
 import { getBitNodeLevel } from "../BitNodeUtils";
+import { useBitNodeNodeTranslation, useBitNodeTextTranslation } from "../../Localization/BitNodeTranslations";
 
 interface IProps {
   open: boolean;
@@ -22,6 +23,8 @@ interface IProps {
 }
 
 export function PortalModal(props: IProps): React.ReactElement {
+  const t = useBitNodeTextTranslation();
+  const translateNode = useBitNodeNodeTranslation();
   const [sourceFileOverrides, setSourceFileOverrides] = React.useState<JSONMap<number, number>>(new JSONMap());
   const [intelligenceOverride, setIntelligenceOverride] = React.useState<number | undefined>();
   const [bitNodeBooleanOptions, setBitNodeBooleanOptions] = React.useState<BitNodeBooleanOptions>({
@@ -96,14 +99,14 @@ export function PortalModal(props: IProps): React.ReactElement {
       <Typography variant="h4">
         BitNode-{props.n}: {bitNode.name}
       </Typography>
-      <Typography variant="h5">{bitNode.tagline}</Typography>
+      <Typography variant="h5">{t(bitNode.tagline)}</Typography>
       <br />
       <Typography>
-        Source-File Level: {props.level} / {maxSourceFileLevel}
+        {t("Source-File Level:")} {props.level} / {maxSourceFileLevel}
       </Typography>
       <br />
       <br />
-      <Typography component="div">{bitNode.info}</Typography>
+      <Typography component="div">{translateNode(bitNode.info)}</Typography>
       <BitNodeMultiplierDescription n={props.n} level={newLevel} hideMultsIfCannotAccessFeature={false} />
       <BitNodeAdvancedOptions
         targetBitNode={props.n}
@@ -127,7 +130,8 @@ export function PortalModal(props: IProps): React.ReactElement {
           props.onClose();
         }}
       >
-        Enter BN{props.n}.{newLevel}
+        {t("Enter BN")}
+        {props.n}.{newLevel}
       </Button>
     </Modal>
   );

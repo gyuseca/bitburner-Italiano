@@ -33,6 +33,7 @@ import { convertTimeMsToTimeElapsedString } from "../../utils/StringHelperFuncti
 import { arrayToString } from "../../utils/helpers/ArrayHelpers";
 import { Money } from "../React/Money";
 import { MoneyRate } from "../React/MoneyRate";
+import { useActiveScriptsTextTranslation } from "../../Localization/ActiveScriptsTranslations";
 
 const useStyles = makeStyles()({
   noborder: {
@@ -46,6 +47,7 @@ interface IProps {
 
 export function WorkerScriptAccordion(props: IProps): React.ReactElement {
   const { classes } = useStyles();
+  const t = useActiveScriptsTextTranslation();
   const [open, setOpen] = React.useState(false);
   const workerScript = props.workerScript;
   const scriptRef = workerScript.scriptRef;
@@ -56,7 +58,7 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
   const killScript = killWorkerScriptByPid.bind(null, scriptRef.pid);
 
   function killScriptClickHandler(): void {
-    if (killScript()) dialogBoxCreate("Killing script");
+    if (killScript()) dialogBoxCreate(t("Killing script"));
   }
 
   // Calculations for script stats
@@ -82,7 +84,7 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
             <TableBody>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Threads:</Typography>
+                  <Typography>└ {t("Threads:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>
@@ -92,12 +94,14 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={2}>
-                  <Typography sx={{ overflowWrap: "anywhere" }}>└ Args: {arrayToString(scriptRef.args)}</Typography>
+                  <Typography sx={{ overflowWrap: "anywhere" }}>
+                    └ {t("Args:")} {arrayToString(scriptRef.args)}
+                  </Typography>
                 </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Online Time:</Typography>
+                  <Typography>└ {t("Online Time:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>{convertTimeMsToTimeElapsedString(scriptRef.onlineRunningTime * 1e3)}</Typography>
@@ -105,7 +109,7 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Offline Time:</Typography>
+                  <Typography>└ {t("Offline Time:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>{convertTimeMsToTimeElapsedString(scriptRef.offlineRunningTime * 1e3)}</Typography>
@@ -113,7 +117,7 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Total online production:</Typography>
+                  <Typography>└ {t("Total online production:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -124,13 +128,15 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
-                  <Typography>&nbsp;{formatExp(scriptRef.onlineExpGained) + " hacking exp"}</Typography>
+                  <Typography>
+                    &nbsp;{formatExp(scriptRef.onlineExpGained)} {t("hacking exp")}
+                  </Typography>
                 </TableCell>
               </TableRow>
 
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Online production rate:</Typography>
+                  <Typography>└ {t("Online production rate:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -141,13 +147,15 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
-                  <Typography>&nbsp;{formatExp(onlineEps) + " hacking exp / sec"}</Typography>
+                  <Typography>
+                    &nbsp;{formatExp(onlineEps)} {t("hacking exp / sec")}
+                  </Typography>
                 </TableCell>
               </TableRow>
 
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Total offline production:</Typography>
+                  <Typography>└ {t("Total offline production:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -158,13 +166,15 @@ export function WorkerScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
-                  <Typography>&nbsp;{formatExp(scriptRef.offlineExpGained) + " hacking exp"}</Typography>
+                  <Typography>
+                    &nbsp;{formatExp(scriptRef.offlineExpGained)} {t("hacking exp")}
+                  </Typography>
                 </TableCell>
               </TableRow>
             </TableBody>
           </Table>
 
-          <Button onClick={logClickHandler}>LOG</Button>
+          <Button onClick={logClickHandler}>{t("LOG")}</Button>
           <IconButton onClick={killScriptClickHandler}>
             <DeleteIcon color="error" />
           </IconButton>

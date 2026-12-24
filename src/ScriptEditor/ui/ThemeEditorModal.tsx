@@ -13,6 +13,7 @@ import { OptionSwitch } from "../../ui/React/OptionSwitch";
 import { defaultMonacoTheme } from "./themes";
 import { dialogBoxCreate } from "../../ui/React/DialogBox";
 import { assertAndSanitizeEditorTheme } from "../../JsonSchema/JSONSchemaAssertion";
+import { useScriptEditorTextTranslation } from "../../Localization/ScriptEditorTranslations";
 
 type ColorEditorProps = {
   label: string;
@@ -24,13 +25,14 @@ type ColorEditorProps = {
 
 // Slightly tweaked version of the same function found in game options
 function ColorEditor({ label, themePath, onColorChange, color, defaultColor }: ColorEditorProps): React.ReactElement {
+  const t = useScriptEditorTextTranslation();
   if (color === undefined) {
     console.error(`color ${themePath} was undefined, reverting to default`);
     color = defaultColor;
   }
 
   return (
-    <Tooltip title={label}>
+    <Tooltip title={t(label)}>
       <span>
         <TextField
           label={themePath}
@@ -67,6 +69,7 @@ type ThemeEditorProps = {
 
 export function ThemeEditorModal(props: ThemeEditorProps): React.ReactElement {
   const rerender = useRerender();
+  const t = useScriptEditorTextTranslation();
 
   function onThemePropChange(prop: string, value: string): void {
     _.set(Settings.EditorTheme, prop, value);
@@ -82,7 +85,7 @@ export function ThemeEditorModal(props: ThemeEditorProps): React.ReactElement {
     } catch (error) {
       console.error(error);
       console.error("Theme data is invalid. Data:", event.target.value);
-      dialogBoxCreate(`Invalid theme. Errors: ${error}.`);
+      dialogBoxCreate(t(`Invalid theme. Errors: ${error}.`));
       return;
     }
     Object.assign(Settings.EditorTheme, themeData);
@@ -97,25 +100,25 @@ export function ThemeEditorModal(props: ThemeEditorProps): React.ReactElement {
 
   return (
     <Modal open={props.open} onClose={props.onClose}>
-      <Typography variant="h4">Customize Editor theme</Typography>
-      <Typography>Hover over input boxes for more information</Typography>
+      <Typography variant="h4">{t("Customize Editor theme")}</Typography>
+      <Typography>{t("Hover over input boxes for more information")}</Typography>
       <Paper sx={{ p: 1, my: 1 }}>
         <OptionSwitch
           checked={Settings.EditorTheme.base === "vs"}
           onChange={(val) => {
             onThemePropChange("base", val ? "vs" : "vs-dark");
           }}
-          text="Use light theme as base"
+          text={t("Use light theme as base")}
           tooltip={
             <>
-              If enabled, the <code>vs</code> light theme will be used as the theme base, otherwise,{" "}
-              <code>vs-dark</code> will be used.
+              {t("If enabled, the")} <code>vs</code> {t("light theme will be used as the theme base, otherwise,")}{" "}
+              <code>vs-dark</code> {t("will be used.")}
             </>
           }
         />
         <Grid container gap={1} columns={2}>
           <Grid item>
-            <Typography variant="h6">UI</Typography>
+            <Typography variant="h6">{t("UI")}</Typography>
             <ColorEditor
               label="Background color"
               themePath="common.bg"
@@ -167,7 +170,7 @@ export function ThemeEditorModal(props: ThemeEditorProps): React.ReactElement {
             />
           </Grid>
           <Grid item>
-            <Typography variant="h6">Syntax</Typography>
+            <Typography variant="h6">{t("Syntax")}</Typography>
             <ColorEditor
               label="Numbers, function names, and other key vars"
               themePath="common.accent"
@@ -246,13 +249,13 @@ export function ThemeEditorModal(props: ThemeEditorProps): React.ReactElement {
           multiline
           fullWidth
           maxRows={10}
-          label={"import / export theme"}
+          label={t("import / export theme")}
           value={JSON.stringify(Settings.EditorTheme, undefined, 2)}
           onChange={onThemeChange}
         />
         <Box sx={{ mt: 1 }}>
           <Button onClick={onResetToDefault} startIcon={<History />}>
-            Reset to default
+            {t("Reset to default")}
           </Button>
         </Box>
       </Paper>

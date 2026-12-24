@@ -10,6 +10,7 @@ import { formatRam } from "../../ui/formatNumber";
 import type { AST } from "../../utils/ScriptTransformer";
 import type { Options } from "./Options";
 import { type ScriptFilePath } from "../../Paths/ScriptFilePath";
+import { useScriptEditorTextTranslation } from "../../Localization/ScriptEditorTranslations";
 
 export interface ScriptEditorContextShape {
   ram: string;
@@ -28,33 +29,37 @@ export interface ScriptEditorContextShape {
 const ScriptEditorContext = React.createContext({} as ScriptEditorContextShape);
 
 export function ScriptEditorContextProvider({ children }: { children: React.ReactNode }) {
+  const t = useScriptEditorTextTranslation();
   const [ram, setRAM] = useState("RAM: ???");
   const [ramEntries, setRamEntries] = useState<string[][]>([["???", ""]]);
 
-  const showRAMError: ScriptEditorContextShape["showRAMError"] = useCallback((error) => {
-    if (!error) {
-      setRAM("N/A");
-      setRamEntries([["N/A", ""]]);
-      return;
-    }
-    let errorType;
-    switch (error.errorCode) {
-      case RamCalculationErrorCode.SyntaxError:
-        errorType = "Syntax Error";
-        break;
-      case RamCalculationErrorCode.ImportError:
-        errorType = "Import Error";
-        break;
-      case RamCalculationErrorCode.InvalidServer:
-        errorType = "Invalid server";
-        break;
-      default:
-        errorType = "Unknown Error";
-        break;
-    }
-    setRAM(`RAM: ${errorType}`);
-    setRamEntries([[errorType, error.errorMessage ?? ""]]);
-  }, []);
+  const showRAMError: ScriptEditorContextShape["showRAMError"] = useCallback(
+    (error) => {
+      if (!error) {
+        setRAM(t("N/A"));
+        setRamEntries([[t("N/A"), ""]]);
+        return;
+      }
+      let errorType;
+      switch (error.errorCode) {
+        case RamCalculationErrorCode.SyntaxError:
+          errorType = t("Syntax Error");
+          break;
+        case RamCalculationErrorCode.ImportError:
+          errorType = t("Import Error");
+          break;
+        case RamCalculationErrorCode.InvalidServer:
+          errorType = t("Invalid server");
+          break;
+        default:
+          errorType = t("Unknown Error");
+          break;
+      }
+      setRAM(`RAM: ${errorType}`);
+      setRamEntries([[errorType, error.errorMessage ?? ""]]);
+    },
+    [t],
+  );
 
   const updateRAM: ScriptEditorContextShape["updateRAM"] = useCallback(
     (ast, path, server) => {
@@ -74,11 +79,11 @@ export function ScriptEditorContextProvider({ children }: { children: React.Reac
       if (ramUsage.errorCode !== undefined) {
         showRAMError(ramUsage);
       } else {
-        setRAM("RAM: Unknown Error");
-        setRamEntries([["Unknown Error", ""]]);
+        setRAM(t("RAM: Unknown Error"));
+        setRamEntries([[t("Unknown Error"), ""]]);
       }
     },
-    [showRAMError],
+    [showRAMError, t],
   );
 
   const [isUpdatingRAM, { on: startUpdatingRAM, off: finishUpdatingRAM }] = useBoolean(false);

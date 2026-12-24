@@ -12,6 +12,7 @@ import Button from "@mui/material/Button";
 import { CompletedProgramName } from "@enums";
 import { Modal } from "../../ui/React/Modal";
 import { DocumentationLink } from "../../ui/React/DocumentationLink";
+import { useBitNodeTextTranslation } from "../../Localization/BitNodeTranslations";
 
 const useStyles = makeStyles()(() => ({
   portal: {
@@ -56,6 +57,7 @@ interface IPortalProps {
 
 function BitNodePortal(props: IPortalProps): React.ReactElement {
   const [portalOpen, setPortalOpen] = useState(false);
+  const t = useBitNodeTextTranslation();
   const { classes } = useStyles();
   const bitNode = BitNodes[`BitNode${props.n}`];
   if (bitNode == null) {
@@ -85,12 +87,12 @@ function BitNodePortal(props: IPortalProps): React.ReactElement {
               BitNode-{bitNode.number.toString()}: {bitNode.name}
             </strong>
             <br />
-            {bitNode.tagline}
+            {t(bitNode.tagline)}
           </Typography>
         }
       >
         {Settings.DisableASCIIArt ? (
-          <Button onClick={() => setPortalOpen(true)} sx={{ m: 2 }} aria-description={bitNode.tagline}>
+          <Button onClick={() => setPortalOpen(true)} sx={{ m: 2 }} aria-description={t(bitNode.tagline)}>
             <Typography>
               BitNode-{bitNode.number.toString()}: {bitNode.name}
             </Typography>
@@ -100,7 +102,7 @@ function BitNodePortal(props: IPortalProps): React.ReactElement {
             onClick={() => setPortalOpen(true)}
             className={cssClass}
             aria-label={`BitNode-${bitNode.number.toString()}: ${bitNode.name}`}
-            aria-description={bitNode.tagline}
+            aria-description={t(bitNode.tagline)}
           >
             O
           </IconButton>
@@ -121,6 +123,7 @@ function BitNodePortal(props: IPortalProps): React.ReactElement {
 }
 
 function BitVerseLore({ flume }: { flume: boolean }): React.ReactElement {
+  const t = useBitNodeTextTranslation();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -143,53 +146,65 @@ function BitVerseLore({ flume }: { flume: boolean }): React.ReactElement {
     <>
       <Modal open={open} onClose={() => setOpen(false)} canBeDismissedEasily={false}>
         <Typography component="div">
-          It looks like you are wondering which BitNode you should choose. If you want to get advice on choosing your
-          next BitNode, you can check these BitNode recommendation guides:
+          {t(
+            "It looks like you are wondering which BitNode you should choose. If you want to get advice on choosing your next BitNode, you can check these BitNode recommendation guides:",
+          )}
           <br />
           <ul>
             <li>
-              <DocumentationLink page="advanced/bitnode_recommendation_short_guide.md">Short guide</DocumentationLink>
+              <DocumentationLink page="advanced/bitnode_recommendation_short_guide.md">
+                {t("Short guide")}
+              </DocumentationLink>
             </li>
             <li>
               <DocumentationLink page="advanced/bitnode_recommendation_comprehensive_guide.md">
-                Comprehensive guide
+                {t("Comprehensive guide")}
               </DocumentationLink>
             </li>
           </ul>
-          You can read these guides later in the Documentation tab. Make sure to check that tab. Many pages are unlocked
-          now.
+          {t(
+            "You can read these guides later in the Documentation tab. Make sure to check that tab. Many pages are unlocked now.",
+          )}
         </Typography>
         <Button onClick={() => setOpen(false)} sx={{ marginTop: "10px" }}>
-          OK
+          {t("OK")}
         </Button>
       </Modal>
       <CinematicText
         lines={[
-          "> Many decades ago, a humanoid extraterrestrial species which we call the Enders descended on the Earth... violently",
-          "> Our species fought back, but it was futile. The Enders had technology far beyond our own...",
-          "> Instead of killing every last one of us, the human race was enslaved...",
-          "> We were shackled in a digital world, chained into a prison for our minds...",
-          "> Using their advanced technology, the Enders created complex simulations of a virtual reality...",
-          "> Simulations designed to keep us content... ignorant of the truth.",
-          "> Simulations used to trap and suppress our consciousness, to keep us under control...",
-          "> Why did they do this? Why didn't they just end our entire race? We don't know, not yet.",
-          "> Humanity's only hope is to destroy these simulations, destroy the only realities we've ever known...",
-          "> Only then can we begin to fight back...",
-          "> By hacking the daemon that generated your reality, you've just destroyed one simulation, called a BitNode...",
-          "> But there is still a long way to go...",
-          "> The technology the Enders used to enslave the human race wasn't just a single complex simulation...",
-          "> There are tens if not hundreds of BitNodes out there...",
-          "> Each with their own simulations of a reality...",
-          "> Each creating their own universes... a universe of universes",
-          "> And all of which must be destroyed...",
+          `> ${t(
+            "Many decades ago, a humanoid extraterrestrial species which we call the Enders descended on the Earth... violently",
+          )}`,
+          `> ${t("Our species fought back, but it was futile. The Enders had technology far beyond our own...")}`,
+          `> ${t("Instead of killing every last one of us, the human race was enslaved...")}`,
+          `> ${t("We were shackled in a digital world, chained into a prison for our minds...")}`,
+          `> ${t("Using their advanced technology, the Enders created complex simulations of a virtual reality...")}`,
+          `> ${t("Simulations designed to keep us content... ignorant of the truth.")}`,
+          `> ${t("Simulations used to trap and suppress our consciousness, to keep us under control...")}`,
+          `> ${t("Why did they do this? Why didn't they just end our entire race? We don't know, not yet.")}`,
+          `> ${t(
+            "Humanity's only hope is to destroy these simulations, destroy the only realities we've ever known...",
+          )}`,
+          `> ${t("Only then can we begin to fight back...")}`,
+          `> ${t(
+            "By hacking the daemon that generated your reality, you've just destroyed one simulation, called a BitNode...",
+          )}`,
+          `> ${t("But there is still a long way to go...")}`,
+          `> ${t(
+            "The technology the Enders used to enslave the human race wasn't just a single complex simulation...",
+          )}`,
+          `> ${t("There are tens if not hundreds of BitNodes out there...")}`,
+          `> ${t("Each with their own simulations of a reality...")}`,
+          `> ${t("Each creating their own universes... a universe of universes")}`,
+          `> ${t("And all of which must be destroyed...")}`,
           "> .......................................",
-          "> Welcome to the Bitverse...",
+          `> ${t("Welcome to the Bitverse...")}`,
           ">  ",
         ]}
         additionalElement={
           <Typography>
-            {">"} (Enter a new <DocumentationLink page="advanced/bitnodes.md">BitNode</DocumentationLink> using the
-            image above)
+            {">"} ({t("Enter a new")} <DocumentationLink page="advanced/bitnodes.md">BitNode</DocumentationLink>{" "}
+            {t("using the image above")})
           </Typography>
         }
       />

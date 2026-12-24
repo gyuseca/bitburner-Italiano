@@ -1,10 +1,14 @@
+import React from "react";
 import { Settings } from "../../src/Settings/Settings";
 import { LanguageChanged, setLanguage, translate } from "../../src/Localization/Localization";
 import {
   translateAugmentationInfo,
+  translateAugmentationInstallDialog,
   translateAugmentationStats,
   translateAugmentationUI,
 } from "../../src/Localization/AugmentationTranslations";
+import { translateBitNodeNode, translateBitNodeText } from "../../src/Localization/BitNodeTranslations";
+import { translateCharacterText } from "../../src/Localization/CharacterTranslations";
 import { translateMessage, translateMessagePopup } from "../../src/Localization/MessageTranslations";
 import {
   translateFactionInfoText,
@@ -15,7 +19,20 @@ import {
 import { Message } from "../../src/Message/Message";
 import { getLocalizationDebugShortcut } from "../../src/Localization/LocalizationDebug";
 import { AugmentationName, FactionName, MessageFilename } from "@enums";
+import { Augmentations } from "../../src/Augmentation/Augmentations";
+import { BitNodes, initBitNodes } from "../../src/BitNode/BitNode";
 import { getCommandHelpText, getTerminalHelpText, HelpTexts } from "../../src/Terminal/HelpText";
+import {
+  translateBladeburnerDescription,
+  translateBladeburnerText,
+} from "../../src/Localization/BladeburnerTranslations";
+import { GeneralActions } from "../../src/Bladeburner/data/GeneralActions";
+import { createContracts } from "../../src/Bladeburner/data/Contracts";
+import { createOperations } from "../../src/Bladeburner/data/Operations";
+import { createBlackOperations } from "../../src/Bladeburner/data/BlackOperations";
+import { Skills } from "../../src/Bladeburner/data/Skills";
+import { translateActiveScriptsText } from "../../src/Localization/ActiveScriptsTranslations";
+import { translateScriptEditorText } from "../../src/Localization/ScriptEditorTranslations";
 
 describe("text localization", () => {
   afterEach(() => {
@@ -53,9 +70,7 @@ describe("text localization", () => {
     setLanguage("it");
 
     expect(HelpTexts.mkdir[0]).toContain("Bitburner usa un file system");
-    expect(HelpTexts.mkdir[0]).toContain(
-      "`mv bar.txt /foo/bar.txt` sposta `bar.txt` in `/foo/bar.txt`.",
-    );
+    expect(HelpTexts.mkdir[0]).toContain("`mv bar.txt /foo/bar.txt` sposta `bar.txt` in `/foo/bar.txt`.");
     expect(HelpTexts.mkdir[0]).toContain("Il comando mkdir esiste solo");
 
     setLanguage("en");
@@ -111,9 +126,7 @@ describe("text localization", () => {
 
     const runHelp = (getCommandHelpText("run") ?? []).map((line) => line.trim());
     expect(runHelp).toContain("Esegue un programma, uno script o un contratto di programmazione.");
-    expect(runHelp).toContain(
-      "- 'run a.js -t 5': esegue a.js con 5 thread. 'ns.args' è un array vuoto.",
-    );
+    expect(runHelp).toContain("- 'run a.js -t 5': esegue a.js con 5 thread. 'ns.args' è un array vuoto.");
 
     const downloadHelp = (getCommandHelpText("download") ?? []).map((line) => line.trim());
     expect(downloadHelp).toContain("Scarica tutti gli script e i file di testo: download *");
@@ -135,7 +148,8 @@ describe("text localization", () => {
       grow: "Simula transazioni sul server corrente, aumentando il denaro disponibile tramite hacking. Richiede l'accesso root.",
       hack: "Per ulteriori informazioni, consulta Documentation > Resources > NS API Documentation > Hack.",
       help: "Visualizza l'help del Terminale. Senza argomenti, 'help' mostra l'elenco di tutti i comandi validi del Terminale e una breve",
-      history: "Senza argomenti, visualizza la cronologia dei comandi del Terminale. Per cancellarla, passa l'argomento '-c'.",
+      history:
+        "Senza argomenti, visualizza la cronologia dei comandi del Terminale. Per cancellarla, passa l'argomento '-c'.",
       home: "Si connette al computer di casa, indipendentemente dal server a cui sei attualmente connesso.",
       hostname: "Visualizza il nome host del server corrente.",
       ipaddr: "Visualizza l'indirizzo IP del server corrente.",
@@ -150,7 +164,8 @@ describe("text localization", () => {
       rm: "Rimuove il/i FILE specificato/i.",
       run: "Esegue un programma, uno script o un contratto di programmazione.",
       scan: "Elenca tutte le connessioni di rete immediatamente disponibili e mostra i server a cui puoi connetterti",
-      "scan-analyze": "Mostra informazioni dettagliate su tutti i server raggiungibili nella rete entro [depth] nodi. Eseguendo",
+      "scan-analyze":
+        "Mostra informazioni dettagliate su tutti i server raggiungibili nella rete entro [depth] nodi. Eseguendo",
       scp: "Copia i file specificati dal server corrente al server di destinazione.",
       sudov: "Indica se disponi dell'accesso root alla macchina corrente.",
       tail: "Visualizza i log dinamici dello script indicato tramite nome e argomenti. Ogni argomento deve essere separato",
@@ -182,9 +197,9 @@ describe("text localization", () => {
         "An experimental nanobot injection. Its unstable nature leads to unpredictable results based on your circadian rhythm.",
       ),
     ).toContain("ritmo circadiano");
-    expect(translateAugmentationStats(AugmentationName.Targeting1, "Effects:\n+10.0% faster hack(), grow(), and weaken()")).toBe(
-      "Effetti:\n+10.0% hack(), grow() e weaken() più veloci",
-    );
+    expect(
+      translateAugmentationStats(AugmentationName.Targeting1, "Effects:\n+10.0% faster hack(), grow(), and weaken()"),
+    ).toBe("Effetti:\n+10.0% hack(), grow() e weaken() più veloci");
     expect(
       translateAugmentationStats(
         AugmentationName.TheThread,
@@ -192,8 +207,32 @@ describe("text localization", () => {
       ),
     ).toContain("rocchetto di filo");
     expect(translateAugmentationUI("Grafting Laboratory")).toBe("Laboratorio di grafting");
+    expect(translateAugmentationUI("Purchased Augmentations")).toBe("Augmentation acquistate");
+    expect(translateAugmentationUI("Install Augmentations")).toBe("Installa le Augmentation");
+    expect(translateCharacterText("Hacking Speed")).toBe("Velocità di hacking");
     setLanguage("en");
-    expect(translateAugmentationInfo(AugmentationName.ADRPheromone1, "English description")).toBe("English description");
+    expect(translateAugmentationInfo(AugmentationName.ADRPheromone1, "English description")).toBe(
+      "English description",
+    );
+  });
+
+  test("has Italian prose translations for every string augmentation description", () => {
+    setLanguage("it");
+    const untranslated = Object.values(Augmentations).flatMap((augmentation) =>
+      typeof augmentation.info === "string" &&
+      translateAugmentationInfo(augmentation.name, augmentation.info) === augmentation.info
+        ? [augmentation.name]
+        : [],
+    );
+    expect(untranslated).toEqual([]);
+
+    const untranslatedStats = Object.values(Augmentations).flatMap((augmentation) =>
+      augmentation.stats.length > 0 &&
+      translateAugmentationStats(augmentation.name, augmentation.stats) === augmentation.stats
+        ? [augmentation.name]
+        : [],
+    );
+    expect(untranslatedStats).toEqual([]);
   });
 
   test("localizes narrative messages while preserving faction names, filenames and encrypted text", () => {
@@ -272,14 +311,12 @@ describe("text localization", () => {
       ),
     ).toContain("Hai acquistato NeuroFlux Governor.");
     expect(
-      translateFactionText(
-        `You must be a member of ${FactionName.TheCovenant} to purchase sleeves' memory upgrade.`,
-      ),
+      translateFactionText(`You must be a member of ${FactionName.TheCovenant} to purchase sleeves' memory upgrade.`),
     ).toContain(FactionName.TheCovenant);
     expect(translateFactionText("Upgrade Memory of Sleeve 2")).toBe("Potenzia la memoria dello Sleeve 2");
-    expect(
-      translateFactionText("Faction 'ECorp' does not have the 'NeuroFlux Governor' augmentation."),
-    ).toContain("'NeuroFlux Governor'");
+    expect(translateFactionText("Faction 'ECorp' does not have the 'NeuroFlux Governor' augmentation.")).toContain(
+      "'NeuroFlux Governor'",
+    );
   });
 
   test("has Italian description and rumor text for every faction with readable prose", () => {
@@ -332,6 +369,94 @@ describe("text localization", () => {
     ).toContain("Molte culture prevedono");
   });
 
+  test("preserves main menu names and translates Character stats labels", () => {
+    expect(translateCharacterText("Character", "it")).toBe("Character");
+    expect(translateCharacterText("Factions", "it")).toBe("Factions");
+    expect(translateCharacterText("Stats", "it")).toBe("Statistiche");
+    expect(translateCharacterText("Augmentations", "it")).toBe("Potenziamenti");
+    expect(translateCharacterText("Hacknet Nodes", "it")).toBe("Nodi Hacknet");
+    expect(translateCharacterText("IPvGO Max Rep Converted to Favor", "it")).toBe(
+      "Reputazione massima convertita in favore IPvGO",
+    );
+    expect(translateCharacterText("Affects hack(), grow() and weaken()", "it")).toBe(
+      "Influisce su hack(), grow() e weaken().",
+    );
+    expect(translateCharacterText("Sector-12", "it")).toBe("Sector-12");
+    expect(translateCharacterText("Character", "en")).toBe("Character");
+  });
+
+  test("translates the BitNode ending while preserving technical text", () => {
+    expect(translateBitNodeText("Welcome to the Bitverse...", "it")).toBe("Benvenuto nel Bitverse...");
+    expect(
+      translateBitNodeText(
+        "By hacking the daemon that generated your reality, you've just destroyed one simulation, called a BitNode...",
+        "it",
+      ),
+    ).toContain("daemon");
+    expect(translateBitNodeText("counter dq 0x0", "it")).toBe("counter dq 0x0");
+    expect(translateBitNodeText("Welcome to the Bitverse...", "en")).toBe("Welcome to the Bitverse...");
+  });
+
+  test("translates every BitNode description and Source-File text while preserving technical names", () => {
+    initBitNodes();
+    const textNodes = (node: React.ReactNode): string[] => {
+      if (typeof node === "string") return [node];
+      if (Array.isArray(node)) return node.flatMap(textNodes);
+      if (React.isValidElement<{ children?: React.ReactNode }>(node)) return textNodes(node.props.children);
+      return [];
+    };
+    const untranslatedAllowlist = new Set([
+      "Slum Snakes",
+      "Tetrads",
+      "The Syndicate",
+      "The Dark Army",
+      "Speakers for the Dead",
+      "NiteSec",
+      "The Black Hand",
+      "getBitNodeMultipliers()",
+      "Formulas.exe",
+      "Stats",
+      "OmniTek Incorporated",
+      "The Blade's Simulacrum",
+      "Fulcrum Secret Technologies",
+      "Church of the Machine God",
+      "Chongqing",
+      "DarkscapeNavigator.exe",
+      ",",
+      ", ",
+      ", and",
+    ]);
+    const untranslated = Object.values(BitNodes).flatMap((bitNode) =>
+      [...textNodes(bitNode.info), bitNode.tagline].filter(
+        (text) => text.trim() !== "" && translateBitNodeText(text, "it") === text && !untranslatedAllowlist.has(text),
+      ),
+    );
+    expect(untranslated).toEqual([]);
+
+    const translatedFirstNode = textNodes(translateBitNodeNode(BitNodes.BitNode1.info, "it")).join("");
+    expect(translatedFirstNode).toContain("Questo è il primo BitNode");
+    expect(translatedFirstNode).toContain("Source-File 1");
+    expect(textNodes(translateBitNodeNode(BitNodes.BitNode2.info, "it")).join("")).toContain("The Red Pill");
+  });
+
+  test("translates the Augmentation installation dialog without altering augmentation names", () => {
+    const augmentationList = "BitWire\nNeuroFlux Governor - 2\n";
+    setLanguage("it");
+    const italianDialog = translateAugmentationInstallDialog(augmentationList);
+    expect(italianDialog).toContain("Ti addormenti lentamente");
+    expect(italianDialog).toContain(augmentationList);
+    expect(italianDialog).toContain("Ti risvegli a casa");
+    expect(translateAugmentationUI("You have not purchased any Augmentations to install!")).toBe(
+      "Non hai acquistato Augmentation da installare!",
+    );
+
+    setLanguage("en");
+    const englishDialog = translateAugmentationInstallDialog(augmentationList);
+    expect(englishDialog).toContain("You slowly drift to sleep");
+    expect(englishDialog).toContain(augmentationList);
+    expect(englishDialog).toContain("You wake up in your home");
+  });
+
   test("maps the temporary debug shortcuts to their languages", () => {
     expect(getLocalizationDebugShortcut({ code: "KeyE", ctrlKey: true, altKey: true, metaKey: false })).toBe("en");
     expect(getLocalizationDebugShortcut({ code: "KeyI", ctrlKey: true, altKey: true, metaKey: false })).toBe("it");
@@ -339,4 +464,75 @@ describe("text localization", () => {
     expect(getLocalizationDebugShortcut({ code: "KeyI", ctrlKey: true, altKey: true, metaKey: true })).toBeNull();
   });
 
+  test("localizes the complete Bladeburner action catalog and preserves identifiers", () => {
+    const actions = [
+      ...Object.values(GeneralActions),
+      ...Object.values(createContracts()),
+      ...Object.values(createOperations()),
+      ...Object.values(createBlackOperations()),
+      ...Object.values(Skills),
+    ];
+
+    for (const action of actions) {
+      expect(translateBladeburnerDescription(action.name, action.desc, "it")).not.toBe(action.desc);
+      expect(translateBladeburnerDescription(action.name, action.desc, "en")).toBe(action.desc);
+    }
+
+    const blackOps = Object.values(createBlackOperations());
+    const centurion = blackOps.find((op) => op.name === "Operation Centurion")?.desc ?? "";
+    const vindictus = blackOps.find((op) => op.name === "Operation Vindictus")?.desc ?? "";
+    expect(translateBladeburnerDescription("Operation Centurion", centurion, "it")).toContain("D)@#)($M)C0293c40");
+    expect(translateBladeburnerDescription("Operation Vindictus", vindictus, "it")).toContain(
+      "I bit sono ovunque intorno a noi.",
+    );
+    expect(translateBladeburnerDescription("Operation Vindictus", vindictus, "it")).toContain("D)@#)($M)C0293c40");
+  });
+
+  test("localizes Bladeburner tabs, stats, and console output only in Italian", () => {
+    expect(translateBladeburnerText("General", "it")).toBe("Generale");
+    expect(translateBladeburnerText("Skill Points:", "it")).toBe("Punti abilità:");
+    expect(translateBladeburnerText("Bladeburner Console", "it")).toBe("Console Bladeburner");
+    expect(translateBladeburnerText("Bladeburner Console", "en")).toBe("Bladeburner Console");
+    expect(translateBladeburnerText("[2026-01-01 12:00:00] Logging enabled for Contracts", "it")).toBe(
+      "[2026-01-01 12:00:00] Registrazione attivata per Contracts",
+    );
+    expect(
+      translateBladeburnerText("[2026-01-01 12:00:00] Sleeve 1: Incited violence in the Synthoid communities.", "it"),
+    ).toBe("[2026-01-01 12:00:00] Sleeve 1: Hai fomentato la violenza nelle comunità Synthoid.");
+    expect(
+      translateBladeburnerText(
+        "Your Bladeburner action was cancelled because you started doing something else.\n\nYour automation was disabled as well. You will have to re-enable it through the Bladeburner console",
+        "it",
+      ),
+    ).toContain("L'azione Bladeburner è stata annullata");
+  });
+
+  test("localizes the script editor while preserving script names, commands, and APIs", () => {
+    expect(translateScriptEditorText("Options", "it")).toBe("Opzioni");
+    expect(translateScriptEditorText("No open files", "it")).toBe("Nessun file aperto");
+    expect(translateScriptEditorText("Use nano FILENAME in the terminal to open files", "it")).toBe(
+      "Usa nano FILENAME nel Terminale per aprire i file",
+    );
+    expect(translateScriptEditorText("Cannot run n00dles.js. It is not a script.", "it")).toBe(
+      "Impossibile eseguire n00dles.js: non è uno script.",
+    );
+    expect(
+      translateScriptEditorText(
+        "Do you want to overwrite the current editor content with the contents of n00dles.js on the server? This cannot be undone.",
+        "it",
+      ),
+    ).toContain("n00dles.js");
+    expect(translateScriptEditorText("NS API documentation", "en")).toBe("NS API documentation");
+  });
+
+  test("localizes Active Scripts and recent error controls while preserving dynamic values", () => {
+    expect(translateActiveScriptsText("Active", "it")).toBe("Attivi");
+    expect(translateActiveScriptsText("12-20 of 45", "it")).toBe("12-20 di 45");
+    expect(translateActiveScriptsText("Displaying scripts 1-10 of 23", "it")).toBe("Script visualizzati 1-10 di 23");
+    expect(translateActiveScriptsText("Recent Errors (3)", "it")).toBe("Errori recenti (3)");
+    expect(translateActiveScriptsText("No recent script found with pid 123", "it")).toBe(
+      "Nessuno script recente trovato con PID 123",
+    );
+    expect(translateActiveScriptsText("Kill All Scripts", "en")).toBe("Kill All Scripts");
+  });
 });

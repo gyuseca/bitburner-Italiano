@@ -7,6 +7,10 @@ import { Box, IconButton, Paper, Tooltip, Typography } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
 import { Skill } from "../Skill";
+import {
+  useBladeburnerDescriptionTranslation,
+  useBladeburnerTextTranslation,
+} from "../../Localization/BladeburnerTranslations";
 
 interface SkillElemProps {
   skill: Skill;
@@ -16,6 +20,8 @@ interface SkillElemProps {
 
 export function SkillElem({ skill, bladeburner, onUpgrade }: SkillElemProps): React.ReactElement {
   const skillName = skill.name;
+  const t = useBladeburnerTextTranslation();
+  const translateDescription = useBladeburnerDescriptionTranslation();
   const skillLevel = bladeburner.getSkillLevel(skillName);
   const pointCost = useMemo(() => skill.calculateCost(skillLevel), [skill, skillLevel]);
   // Use skill.canUpgrade() instead of reimplementing all conditional checks.
@@ -36,7 +42,7 @@ export function SkillElem({ skill, bladeburner, onUpgrade }: SkillElemProps): Re
       <Box display="flex" flexDirection="row" alignItems="center">
         <CopyableText variant="h6" color="primary" value={skillName} />
         {!check.available ? (
-          <Tooltip title={check.error}>
+          <Tooltip title={t(check.error)}>
             <span>
               <IconButton disabled>
                 <CloseIcon />
@@ -49,13 +55,17 @@ export function SkillElem({ skill, bladeburner, onUpgrade }: SkillElemProps): Re
           </IconButton>
         )}
       </Box>
-      <Typography>Level: {formatBigNumber(skillLevel)}</Typography>
+      <Typography>
+        {t("Level:")} {formatBigNumber(skillLevel)}
+      </Typography>
       {maxLvl ? (
-        <Typography>MAX LEVEL</Typography>
+        <Typography>{t("MAX LEVEL")}</Typography>
       ) : (
-        <Typography>Skill Points required: {formatBigNumber(pointCost)}</Typography>
+        <Typography>
+          {t("Skill Points required:")} {formatBigNumber(pointCost)}
+        </Typography>
       )}
-      <Typography>{skill.desc}</Typography>
+      <Typography>{translateDescription(skillName, skill.desc)}</Typography>
     </Paper>
   );
 }

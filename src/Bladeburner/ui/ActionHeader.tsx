@@ -16,6 +16,7 @@ import { BladeburnerConstants } from "../data/Constants";
 import { convertTimeMsToTimeElapsedString } from "../../utils/StringHelperFunctions";
 import WarningIcon from "@mui/icons-material/Warning";
 import { Settings } from "../../Settings/Settings";
+import { useBladeburnerTextTranslation } from "../../Localization/BladeburnerTranslations";
 
 interface ActionHeaderProps {
   bladeburner: Bladeburner;
@@ -24,6 +25,7 @@ interface ActionHeaderProps {
 }
 
 export function ActionHeader({ bladeburner, action, rerender }: ActionHeaderProps): React.ReactElement {
+  const t = useBladeburnerTextTranslation();
   const isActive = action.name === bladeburner.action?.name;
   const computedActionTimeCurrent = Math.min(
     bladeburner.actionTimeCurrent + bladeburner.actionTimeOverflow,
@@ -70,7 +72,7 @@ export function ActionHeader({ bladeburner, action, rerender }: ActionHeaderProp
           <StopButton bladeburner={bladeburner} rerender={rerender} />
         </Box>
         <Typography>
-          (IN PROGRESS - {formatNumberNoSuffix(computedActionTimeCurrent, 0)} /{" "}
+          ({t("IN PROGRESS -")} {formatNumberNoSuffix(computedActionTimeCurrent, 0)} /{" "}
           {formatNumberNoSuffix(bladeburner.actionTimeToComplete, 0)})
         </Typography>
         <Box display="flex" flexDirection="row" alignItems="center">
@@ -80,7 +82,7 @@ export function ActionHeader({ bladeburner, action, rerender }: ActionHeaderProp
             })}
           </Typography>
           <Typography marginLeft="1rem">
-            Remaining time: {convertTimeMsToTimeElapsedString(eta * 1000, showMilliseconds)}
+            {t("Remaining time:")} {convertTimeMsToTimeElapsedString(eta * 1000, showMilliseconds)}
           </Typography>
         </Box>
       </>
@@ -91,7 +93,7 @@ export function ActionHeader({ bladeburner, action, rerender }: ActionHeaderProp
     <Box display="flex" flexDirection="row" alignItems="center">
       <CopyableText value={action.name} />
       {action.warning && (
-        <Tooltip title={action.warning} sx={{ marginLeft: "10px" }}>
+        <Tooltip title={t(action.warning)} sx={{ marginLeft: "10px" }}>
           <Typography color={Settings.theme.warning}>
             <WarningIcon />
           </Typography>

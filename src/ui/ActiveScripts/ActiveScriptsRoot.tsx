@@ -15,6 +15,7 @@ import { killAllScripts } from "../../Netscript/killWorkerScript";
 import { ComplexPage, SimplePage } from "@enums";
 import { Router } from "../Router";
 import { Settings } from "../../Settings/Settings";
+import { useActiveScriptsTextTranslation } from "../../Localization/ActiveScriptsTranslations";
 
 type ActiveScriptsTab = ComplexPage.ActiveScripts | SimplePage.RecentlyKilledScripts | SimplePage.RecentErrors;
 
@@ -25,6 +26,7 @@ export type ComponentProps = {
 
 export function ActiveScriptsRoot({ page, serverName }: ComponentProps): React.ReactElement {
   const [tab, setTab] = useState<ActiveScriptsTab>(page);
+  const t = useActiveScriptsTextTranslation();
   useRerender(400);
 
   useEffect(() => {
@@ -47,9 +49,9 @@ export function ActiveScriptsRoot({ page, serverName }: ComponentProps): React.R
 
   function errorTabText(): string {
     if (!ErrorState.UnreadErrors || tab === SimplePage.RecentErrors) {
-      return "Recent Errors";
+      return t("Recent Errors");
     }
-    return `Recent Errors (${ErrorState.UnreadErrors})`;
+    return t(`Recent Errors (${ErrorState.UnreadErrors})`);
   }
 
   return (
@@ -68,8 +70,8 @@ export function ActiveScriptsRoot({ page, serverName }: ComponentProps): React.R
             },
           }}
         >
-          <Tab label={"Active"} value={ComplexPage.ActiveScripts} />
-          <Tab label={"Recently Killed"} value={SimplePage.RecentlyKilledScripts} />
+          <Tab label={t("Active")} value={ComplexPage.ActiveScripts} />
+          <Tab label={t("Recently Killed")} value={SimplePage.RecentlyKilledScripts} />
           <Tab label={errorTabText()} value={SimplePage.RecentErrors} />
         </Tabs>
         {Settings.SuppressErrorModals ? (
@@ -78,18 +80,15 @@ export function ActiveScriptsRoot({ page, serverName }: ComponentProps): React.R
           <OptionSwitch
             checked={errorModalsAreSuppressed()}
             onChange={(newValue) => toggleSuppressErrorModals(newValue)}
-            text="Suppress error modals (5 min)"
-            tooltip={
-              <>
-                If this is set, no error modals will be shown for the next five minutes, and only log errors to the
-                Recent Errors page.
-              </>
-            }
+            text={t("Suppress error modals (5 min)")}
+            tooltip={t(
+              "If this is set, no error modals will be shown for the next five minutes, and only log errors to the Recent Errors page.",
+            )}
             wrapperStyles={{ marginLeft: "20px" }}
           />
         )}
         <Button color="error" onClick={killAllScripts} sx={{ margin: 0 }}>
-          Kill All Scripts
+          {t("Kill All Scripts")}
         </Button>
       </div>
 

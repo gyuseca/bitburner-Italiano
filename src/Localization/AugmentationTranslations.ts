@@ -40,8 +40,7 @@ const augmentationInfoTranslations: Partial<Record<AugmentationName, string>> = 
     "Un'augmentation cibernetica per il piede, creata appositamente per __FACTIONNAME_BLADEBURNERS__ durante la Rivolta dei Synthoid. La muscolatura organica del piede viene potenziata con matrici flessibili di nanotubi di carbonio controllate da servomotori intelligenti.",
   [AugmentationName.BladesSimulacrum]:
     "Un modulo avanzato di sfasamento della materia, impiantato nel tronco encefalico e nel cervelletto. Consente di proiettare e controllare un simulacro olografico a grande distanza. Le unità Bladeburner hanno trasformato questi ologrammi in armi da usare contro i Synthoid.",
-  [AugmentationName.BrachiBlades]:
-    "Lame retrattili di plasteel impiantate sotto la pelle del braccio.",
+  [AugmentationName.BrachiBlades]: "Lame retrattili di plasteel impiantate sotto la pelle del braccio.",
   [AugmentationName.CRTX42AA]:
     "Il gene CRTX42-AA viene iniettato nel genoma. Sintetizzato artificialmente, prende di mira la corteccia visiva e prefrontale, migliorando le capacità cognitive.",
   [AugmentationName.CashRoot]:
@@ -94,8 +93,7 @@ const augmentationInfoTranslations: Partial<Record<AugmentationName, string>> = 
     "Un impianto cranico che aiuta ad analizzare situazioni e interazioni sociali. Il sistema valuta fattori come espressioni facciali, linguaggio del corpo, tono e inflessione della voce per determinare la strategia migliore. Un software di deep learning apprende continuamente nuovi comportamenti e le risposte più efficaci.",
   [AugmentationName.EsperEyewear]:
     "Occhiali protettivi retrattili di grado balistico, progettati per le unità Bladeburner. Una montatura meccanica impiantata nell'orbita cranica si interfaccia con il cervello e permette di estrarre e ritrarre automaticamente gli occhiali. Proteggono da detriti, schegge, laser, lampi accecanti e gas. Integrano inoltre un chip programmabile per visualizzare un HUD in realtà aumentata e assistere nelle missioni sul campo.",
-  [AugmentationName.FloodOfPoseidon]:
-    "Un reticolatore VVD Transtinatium usato per il riconoscimento ottico-sterbing.",
+  [AugmentationName.FloodOfPoseidon]: "Un reticolatore VVD Transtinatium usato per il riconoscimento ottico-sterbing.",
   [AugmentationName.FocusWire]:
     "Un impianto cranico che contrasta la procrastinazione bloccando specifici percorsi neurali nel cervello.",
   [AugmentationName.Glib]:
@@ -126,8 +124,7 @@ const augmentationInfoTranslations: Partial<Record<AugmentationName, string>> = 
     "L'architettura e i dettagli della scheda di interfaccia di rete (NIC) di un Hacknet Node vengono caricati nel cervello. Ciò permette di progettare una NIC personalizzata più efficiente.",
   [AugmentationName.HemoRecirculator]:
     "Un impianto cardiaco che aumenta notevolmente la capacità del corpo di utilizzare e pompare il sangue in modo efficace.",
-  [AugmentationName.HiveMind]:
-    `Un impianto cerebrale sviluppato da ${FactionName.ECorp}. Non rivelano cosa faccia esattamente, ma promettono che migliorerà notevolmente le tue capacità.`,
+  [AugmentationName.HiveMind]: `Un impianto cerebrale sviluppato da ${FactionName.ECorp}. Non rivelano cosa faccia esattamente, ma promettono che migliorerà notevolmente le tue capacità.`,
   [AugmentationName.HuntOfArtemis]:
     "Un magneto-turboencabulator basato sulla tecnologia di Micha Eike Siemon, che aumenta la sensibilità elettromagnetica dell'utente.",
   [AugmentationName.KnowledgeOfApollo]:
@@ -166,8 +163,7 @@ const augmentationInfoTranslations: Partial<Record<AugmentationName, string>> = 
     "Un farmaco che modifica geneticamente i neuroni cerebrali, inducendoli a rigenerarsi e rafforzarsi continuamente.",
   [AugmentationName.NeuroFluxGovernor]:
     "Nanobot di adamantio non rilevabili vengono iniettati nel flusso sanguigno. Il NeuroFlux Governor monitora e regola ogni aspetto del corpo umano, governandolo e migliorando le prestazioni nella maggior parte delle azioni.",
-  [AugmentationName.Neurolink]:
-    `Un impianto cerebrale che crea un collegamento neurale diretto ad alta larghezza di banda tra la mente e i server dati di ${FactionName.BitRunners}, che, secondo quanto riferito, custodiscono il più grande archivio al mondo di strumenti e informazioni sull'hacking.`,
+  [AugmentationName.Neurolink]: `Un impianto cerebrale che crea un collegamento neurale diretto ad alta larghezza di banda tra la mente e i server dati di ${FactionName.BitRunners}, che, secondo quanto riferito, custodiscono il più grande archivio al mondo di strumenti e informazioni sull'hacking.`,
   [AugmentationName.NeuronalDensification]:
     "Il cervello viene riprogettato chirurgicamente per aumentarne la densità neuronale riducendo gli spazi tra i neuroni. Il corpo viene poi modificato geneticamente per incrementare la produzione e le capacità delle cellule staminali neurali.",
   [AugmentationName.NeuroreceptorManager]:
@@ -202,8 +198,7 @@ const augmentationInfoTranslations: Partial<Record<AugmentationName, string>> = 
     "I nervi del corpo vengono collegati a nanocircuiti di polipirrolo, capaci di recuperare l'energia dispersa sotto forma di calore e convertirla nuovamente in energia utilizzabile.",
   [AugmentationName.Primer]:
     "Una base di conoscenze all'avanguardia, costruita interamente con logica ad aste nanotecnologiche, che addestra l'utente all'ingegneria sociale. Ritenuta una tecnologia rubata, la sua esistenza è rimasta segreta fino a poco tempo fa.",
-  [AugmentationName.QLink]:
-    `Un impianto cerebrale che si collega senza fili al supercomputer quantistico degli ${FactionName.Illuminati}, permettendo di accedere alla sua straordinaria potenza di calcolo.`,
+  [AugmentationName.QLink]: `Un impianto cerebrale che si collega senza fili al supercomputer quantistico degli ${FactionName.Illuminati}, permettendo di accedere alla sua straordinaria potenza di calcolo.`,
   [AugmentationName.SNA]:
     "Un impianto cranico che influenza la personalità, migliorando le capacità di negoziazione nelle situazioni sociali.",
   [AugmentationName.SocialDynamo]:
@@ -267,8 +262,7 @@ const augmentationInfoTranslations: Partial<Record<AugmentationName, string>> = 
     "Un virus simbiotico sintetico iniettato nel tessuto cerebrale umano. Il virus Vangelis intensifica i sensi e la concentrazione dell'ospite, migliorandone anche l'intuizione.",
   [AugmentationName.VangelisVirus3]:
     "Una versione migliorata di Vangelis, un virus simbiotico sintetico iniettato nel tessuto cerebrale umano. Oltre ai benefici del virus originale, accelera la guarigione e potenzia i riflessi.",
-  [AugmentationName.WKSharmonizer]:
-    `Una copia dell'armonizzatore WKS del leader MIA di ${FactionName.ShadowsOfAnarchy} inietta cellule a base di *Γ che forniscono un potenziamento generale al corpo.`,
+  [AugmentationName.WKSharmonizer]: `Una copia dell'armonizzatore WKS del leader MIA di ${FactionName.ShadowsOfAnarchy} inietta cellule a base di *Γ che forniscono un potenziamento generale al corpo.`,
   [AugmentationName.WiredReflexes]:
     "Potenziamenti nervosi sintetici vengono iniettati nelle principali parti del sistema nervoso somatico, accelerando la propagazione dei segnali neurali e aumentando la velocità dei riflessi.",
   [AugmentationName.WisdomOfAthena]:
@@ -287,8 +281,7 @@ const manualStatsTranslations: Partial<Record<AugmentationName, string>> = {
   [AugmentationName.BigDsBigBrain]: "Fornisce accesso a un potere inimmaginabile.",
   [AugmentationName.BladesSimulacrum]:
     "Questa augmentation permette di eseguire contemporaneamente le azioni Bladeburner e altre attività, come lavorare o commettere crimini.",
-  [AugmentationName.ChaosOfDionysus]:
-    "Questa augmentation semplifica il minigioco Backwards capovolgendo le parole.",
+  [AugmentationName.ChaosOfDionysus]: "Questa augmentation semplifica il minigioco Backwards capovolgendo le parole.",
   [AugmentationName.CongruityImplant]:
     "Questa augmentation rimuove il virus Entropy e impedisce che possa colpirti di nuovo.",
   [AugmentationName.FloodOfPoseidon]:
@@ -329,6 +322,52 @@ const manualStatsTranslations: Partial<Record<AugmentationName, string>> = {
 };
 
 const augmentationUiTranslations: Record<string, string> = {
+  Augmentations: "Potenziamenti",
+  "Purchased Augmentations": "Augmentation acquistate",
+  "Below is a list of all Augmentations you have purchased but not yet installed. Click the button below to install them.":
+    "Qui trovi le Augmentation acquistate ma non ancora installate. Premi il pulsante qui sotto per installarle.",
+  "WARNING: Installing your Augmentations resets most of your progress, including:":
+    "ATTENZIONE: installare le Augmentation azzera gran parte dei progressi, tra cui:",
+  "- Stats/Skill levels and Experience": "- Statistiche, livelli ed esperienza delle abilità",
+  "- Money": "- Denaro",
+  "- Scripts on every computer but your home computer": "- Gli script su tutti i computer tranne quello di casa",
+  "- Cloud servers": "- Server cloud",
+  "- Hacknet": "- Hacknet",
+  "- Faction/Company reputation": "- Reputazione presso fazioni e aziende",
+  "- Stocks": "- Azioni",
+  "Installing Augmentations lets you start over with the perks and benefits granted by all of the Augmentations you have ever installed. Also, you will keep any scripts and RAM/Core upgrades on your home computer (but you will lose all programs besides NUKE.exe)":
+    "Installare le Augmentation ti permette di ricominciare con i vantaggi di tutte quelle che hai installato. Manterrai gli script e gli aggiornamenti di RAM e core del computer di casa, ma perderai tutti i programmi tranne NUKE.exe.",
+  "Installing will reset": "L'installazione azzererà:",
+  "- money": "- il denaro",
+  "- skill / experience": "- le abilità e l'esperienza",
+  "- every server except home": "- tutti i server tranne quello di casa",
+  "- factions and reputation": "- le fazioni e la reputazione",
+  "- current work activity": "- l'attività lavorativa in corso",
+  "You will keep:": "Manterrai:",
+  "- All scripts on home": "- tutti gli script sul computer di casa",
+  "- home ram and cores": "- la RAM e i core del computer di casa",
+  "It is recommended to install several Augmentations at once.":
+    "Ti consigliamo di installare più Augmentation contemporaneamente.",
+  "'I never asked for this'": "'Non l'ho mai chiesto'",
+  "Install Augmentations": "Installa le Augmentation",
+  "It's always a good idea to backup/export your save!": "È sempre una buona idea esportare una copia del salvataggio!",
+  "Backup Save": "Esporta salvataggio",
+  "(+1 favor to all factions)": "(+1 favore a tutte le fazioni)",
+  "Currently accumulated": "Donazioni raccolte finora:",
+  "donations.": "donazioni.",
+  "Bitburner blood donation community program": "Programma comunitario di donazione del sangue di Bitburner",
+  "The blood donation program is a continuous real life event started on 2022-04-01. To participate, simply go donate blood, plasma, or platelets to a local organization and take a picture as proof (hide your personal information). Then, send the proof to hydroflame on reddit or discord.":
+    "Il programma di donazione del sangue è un'iniziativa reale avviata il 2022-04-01. Per partecipare, dona sangue, plasma o piastrine a un'organizzazione locale e scatta una foto come prova (nascondi i tuoi dati personali). Poi inviala a hydroflame su Reddit o Discord.",
+  "NeuroFlux Governor - Level": "NeuroFlux Governor - Livello",
+  "The power of NeuroFlux Governor increases with blood donations from players in real life.":
+    "La potenza di NeuroFlux Governor aumenta grazie alle donazioni di sangue effettuate dai giocatori.",
+  "Learn more": "Scopri di più",
+  here: "qui",
+  "Entropy Virus - Level": "Virus Entropy - Livello",
+  "Source Files": "File sorgente",
+  Level: "Livello",
+  "Level:": "Livello:",
+  "Active level:": "Livello attivo:",
   "Installed Augmentations": "Augmentation installate",
   "Sorts the Augmentations alphabetically": "Ordina alfabeticamente le Augmentation",
   "Sort Alphabetically": "Ordina alfabeticamente",
@@ -381,7 +420,7 @@ const augmentationUiTranslations: Record<string, string> = {
     "Questa Augmentation è disponibile solo presso le seguenti fonti:",
   " faction": " (fazione)",
   "Certain ": "Alcune ",
-  "gangs": "bande",
+  gangs: "bande",
   Grafting: "Grafting",
   "Would you like to purchase the ": "Vuoi acquistare l'Augmentation ",
   " Augmentation for": " al prezzo di",
@@ -397,20 +436,37 @@ const augmentationUiTranslations: Record<string, string> = {
     "Quando vengono installate su una persona incosciente, al risveglio il corpo analizza le augmentation ed elimina eventuali malware nascosti. Le augmentation innestate, però, non offrono questa protezione.",
   'Individuals who tested augmentation grafting have reported symptoms of an unknown virus, which persists even after a body reset. They\'ve dubbed it "Entropy". This virus seems to grow more potent with each grafted augmentation...':
     'Chi ha sperimentato il grafting ha riferito sintomi di un virus sconosciuto, che persiste anche dopo l\'azzeramento del corpo. Lo hanno chiamato "Entropy". Sembra diventare più potente a ogni augmentation innestata...',
-  "You must be in New Tokyo to begin grafting an augmentation.": "Devi trovarti a New Tokyo per iniziare il grafting di un'augmentation.",
+  "You must be in New Tokyo to begin grafting an augmentation.":
+    "Devi trovarti a New Tokyo per iniziare il grafting di un'augmentation.",
   "You do not have enough money.": "Non hai abbastanza denaro.",
   "You do not have the pre-requisites augmentations.": "Non possiedi le augmentation richieste come prerequisiti.",
+  "You have not purchased any Augmentations to install!": "Non hai acquistato Augmentation da installare!",
 };
 
 export function translateAugmentationUI(english: string): string {
-  return Settings.Language === "it" ? (augmentationUiTranslations[english] ?? english) : english;
+  return Settings.Language === "it" ? augmentationUiTranslations[english] ?? english : english;
+}
+
+export function translateAugmentationInstallDialog(augmentationList: string): string {
+  if (Settings.Language !== "it") {
+    return (
+      "You slowly drift to sleep as scientists put you under in order to install the following Augmentations:\n" +
+      augmentationList +
+      "\nYou wake up in your home... you feel different..."
+    );
+  }
+  return (
+    "Ti addormenti lentamente mentre gli scienziati ti anestetizzano per installare le seguenti Augmentation:\n" +
+    augmentationList +
+    "\nTi risvegli a casa... ti senti diverso..."
+  );
 }
 
 export function useAugmentationUITranslation(): (english: string) => string {
   const [language, setLanguage] = useState<Language>(Settings.Language);
   useEffect(() => LanguageChanged.subscribe(setLanguage), []);
   return useCallback(
-    (english: string) => (language === "it" ? (augmentationUiTranslations[english] ?? english) : english),
+    (english: string) => (language === "it" ? augmentationUiTranslations[english] ?? english : english),
     [language],
   );
 }

@@ -10,6 +10,7 @@ import { Settings } from "../../Settings/Settings";
 import { formatPercent } from "../../ui/formatNumber";
 import { updateMultipliers } from "../AugmentationHelpers";
 import { canAccessBitNodeFeature } from "../../BitNode/BitNodeUtils";
+import { useCharacterTextTranslation } from "../../Localization/CharacterTranslations";
 
 function calculateAugmentedStats(): Multipliers {
   const augP: Multipliers = defaultMultipliers();
@@ -63,6 +64,7 @@ interface IMultiplierListProps {
 }
 
 function MultiplierList(props: IMultiplierListProps): React.ReactElement {
+  const t = useCharacterTextTranslation();
   const listItems = props.rows
     .map((data) => {
       const { mult, current, augmented, bnMult = 1, color = Settings.theme.primary } = data;
@@ -74,7 +76,7 @@ function MultiplierList(props: IMultiplierListProps): React.ReactElement {
               sx={{ my: 0.1 }}
               primary={
                 <Typography color={color}>
-                  <b>{mult}</b>
+                  <b>{t(mult)}</b>
                 </Typography>
               }
               secondary={

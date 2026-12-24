@@ -44,6 +44,7 @@ import {
 import { createRunningScriptInstance, startWorkerScript } from "../../NetscriptWorker";
 import type { PositiveInteger } from "../../types";
 import { openScripts } from "../EditorData";
+import { useScriptEditorTextTranslation } from "../../Localization/ScriptEditorTranslations";
 
 // Extend acorn-walk to support TypeScript nodes.
 extendAcornWalkForTypeScriptNodes(walk.base);
@@ -64,6 +65,7 @@ let currentScript: OpenScript | null = null;
 
 function Root(props: IProps): React.ReactElement {
   const rerender = useRerender();
+  const t = useScriptEditorTextTranslation();
   const editorRef = useRef<IStandaloneCodeEditor | null>(null);
 
   // This is the workaround for a bug in monaco-editor: https://github.com/microsoft/monaco-editor/issues/4455
@@ -208,13 +210,13 @@ function Root(props: IProps): React.ReactElement {
     if (ITutorial.isRunning && ITutorial.currStep === iTutorialSteps.ScriptEditorEditAndSave) {
       //Make sure filename + code properly follow tutorial
       if (currentScript.path !== "n00dles.js") {
-        dialogBoxCreate("Don't change the script name for now.");
+        dialogBoxCreate(t("Don't change the script name for now."));
         return;
       }
       const cleanCode = currentScript.code.replace(/\s/g, "");
       const expectedCleanCode = `/**@param{NS}ns*/exportasyncfunctionmain(ns){while(true){awaitns.hack("n00dles");}}`;
       if (!cleanCode.includes(expectedCleanCode)) {
-        dialogBoxCreate("Please copy and paste the code from the tutorial!");
+        dialogBoxCreate(t("Please copy and paste the code from the tutorial!"));
         return;
       }
 
@@ -230,7 +232,7 @@ function Root(props: IProps): React.ReactElement {
     await preSave();
     saveScript(currentScript);
     rerender();
-  }, [rerender, options.beautifyOnSave, beautify]);
+  }, [rerender, options.beautifyOnSave, beautify, t]);
 
   const run = useCallback(async () => {
     if (currentScript === null) {
@@ -238,7 +240,7 @@ function Root(props: IProps): React.ReactElement {
     }
     // Check if "currentScript" is a script. It may be a text file.
     if (!hasScriptExtension(currentScript.path)) {
-      dialogBoxCreate(`Cannot run ${currentScript.path}. It is not a script.`);
+      dialogBoxCreate(t(`Cannot run ${currentScript.path}. It is not a script.`));
       return;
     }
     // Check if the current script's server is valid.
@@ -257,11 +259,11 @@ function Root(props: IProps): React.ReactElement {
       [],
     );
     if (!result.success) {
-      dialogBoxCreate(result.message);
+      dialogBoxCreate(t(result.message));
       return;
     }
     startWorkerScript(result.runningScript, server);
-  }, [save]);
+  }, [save, t]);
 
   useEffect(() => {
     async function keydown(event: KeyboardEvent) {
@@ -312,8 +314,9 @@ function Root(props: IProps): React.ReactElement {
               isWholeLine: true,
               glyphMarginClassName: "myGlyphMarginClass",
               glyphMarginHoverMessage: {
-                value:
+                value: t(
                   "Possible infinite loop, await something. If this is a false positive, use `// @ignore-infinite` to suppress.",
+                ),
               },
             },
           })),
@@ -322,7 +325,7 @@ function Root(props: IProps): React.ReactElement {
         decorations.current.clear();
       }
     },
-    [editorRef],
+    [editorRef, t],
   );
 
   const debouncedCodeParsing = useMemo(
@@ -336,7 +339,7 @@ function Root(props: IProps): React.ReactElement {
         if (!(server = GetServer(currentScript.hostname))) {
           showRAMError({
             errorCode: RamCalculationErrorCode.InvalidServer,
-            errorMessage: `Server ${currentScript.hostname} does not exist`,
+            errorMessage: t(`Server ${currentScript.hostname} does not exist`),
           });
           return;
         }
@@ -355,7 +358,7 @@ function Root(props: IProps): React.ReactElement {
         updateRAM(ast, currentScript.path, server);
         finishUpdatingRAM();
       }, 300),
-    [finishUpdatingRAM, infLoop, makeModelsForImports, showRAMError, updateRAM],
+    [finishUpdatingRAM, infLoop, makeModelsForImports, showRAMError, t, updateRAM],
   );
 
   const parseCode = useCallback(
@@ -485,7 +488,7 @@ function Root(props: IProps): React.ReactElement {
 
     if (isUnsavedFile(openScripts, index)) {
       PromptEvent.emit({
-        txt: `Do you want to save changes to ${closingScript.path} on ${closingScript.hostname}?`,
+        txt: t(`Do you want to save changes to ${closingScript.path} on ${closingScript.hostname}?`),
         resolve: (result: boolean | string) => {
           if (result) {
             // Save changes
@@ -531,10 +534,11 @@ function Root(props: IProps): React.ReactElement {
 
     if (openScript.code !== serverScriptCode) {
       PromptEvent.emit({
-        txt:
+        txt: t(
           "Do you want to overwrite the current editor content with the contents of " +
-          openScript.path +
-          " on the server? This cannot be undone.",
+            openScript.path +
+            " on the server? This cannot be undone.",
+        ),
         resolve: (result: boolean | string) => {
           if (result) {
             // Save changes

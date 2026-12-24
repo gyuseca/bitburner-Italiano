@@ -27,6 +27,7 @@ import { Money } from "../React/Money";
 import { MoneyRate } from "../React/MoneyRate";
 import { RecentScript } from "../../Netscript/RecentScripts";
 import { LogBoxEvents } from "../React/LogBoxManager";
+import { useActiveScriptsTextTranslation } from "../../Localization/ActiveScriptsTranslations";
 
 const useStyles = makeStyles()({
   noborder: {
@@ -40,6 +41,7 @@ interface IProps {
 
 export function RecentScriptAccordion(props: IProps): React.ReactElement {
   const { classes } = useStyles();
+  const t = useActiveScriptsTextTranslation();
   const [open, setOpen] = React.useState(false);
   const recentScript = props.recentScript;
 
@@ -56,8 +58,8 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
         <ListItemText
           primary={
             <Typography>
-              └ {recentScript.runningScript.filename} (died{" "}
-              {convertTimeMsToTimeElapsedString(new Date().getTime() - recentScript.timeOfDeath.getTime())} ago)
+              └ {recentScript.runningScript.filename} ({t("died")}{" "}
+              {convertTimeMsToTimeElapsedString(new Date().getTime() - recentScript.timeOfDeath.getTime())} {t("ago")})
             </Typography>
           }
         />
@@ -69,7 +71,7 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
             <TableBody>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Threads:</Typography>
+                  <Typography>└ {t("Threads:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>{formatThreads(recentScript.runningScript.threads)}</Typography>
@@ -78,13 +80,13 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={2}>
                   <Typography sx={{ overflowWrap: "anywhere" }}>
-                    └ Args: {arrayToString(recentScript.runningScript.args)}
+                    └ {t("Args:")} {arrayToString(recentScript.runningScript.args)}
                   </Typography>
                 </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Online Time:</Typography>
+                  <Typography>└ {t("Online Time:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>
@@ -94,7 +96,7 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Offline Time:</Typography>
+                  <Typography>└ {t("Offline Time:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder}>
                   <Typography>
@@ -104,7 +106,7 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
               </TableRow>
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Total online production:</Typography>
+                  <Typography>└ {t("Total online production:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -116,14 +118,14 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
-                    &nbsp;{formatExp(recentScript.runningScript.onlineExpGained) + " hacking exp"}
+                    &nbsp;{formatExp(recentScript.runningScript.onlineExpGained)} {t("hacking exp")}
                   </Typography>
                 </TableCell>
               </TableRow>
 
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Online production rate:</Typography>
+                  <Typography>└ {t("Online production rate:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -134,13 +136,15 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
               <TableRow>
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
-                  <Typography>&nbsp;{formatExp(onlineEps) + " hacking exp / sec"}</Typography>
+                  <Typography>
+                    &nbsp;{formatExp(onlineEps)} {t("hacking exp / sec")}
+                  </Typography>
                 </TableCell>
               </TableRow>
 
               <TableRow>
                 <TableCell className={classes.noborder}>
-                  <Typography>└ Total offline production:</Typography>
+                  <Typography>└ {t("Total offline production:")}</Typography>
                 </TableCell>
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
@@ -152,13 +156,13 @@ export function RecentScriptAccordion(props: IProps): React.ReactElement {
                 <TableCell className={classes.noborder} colSpan={1} />
                 <TableCell className={classes.noborder} align="left">
                   <Typography>
-                    &nbsp;{formatExp(recentScript.runningScript.offlineExpGained) + " hacking exp"}
+                    &nbsp;{formatExp(recentScript.runningScript.offlineExpGained)} {t("hacking exp")}
                   </Typography>
                 </TableCell>
               </TableRow>
             </TableBody>
           </Table>
-          <Button onClick={logClickHandler}>LOG</Button>
+          <Button onClick={logClickHandler}>{t("LOG")}</Button>
         </Box>
       </Collapse>
     </>

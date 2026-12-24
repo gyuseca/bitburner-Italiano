@@ -9,6 +9,10 @@ import { useRerender } from "../../ui/React/hooks";
 import { ActionHeader } from "./ActionHeader";
 import { BladeburnerGeneralActionName } from "@enums";
 import { SuccessChance } from "./SuccessChance";
+import {
+  useBladeburnerDescriptionTranslation,
+  useBladeburnerTextTranslation,
+} from "../../Localization/BladeburnerTranslations";
 
 interface GeneralActionElemProps {
   bladeburner: Bladeburner;
@@ -18,15 +22,17 @@ interface GeneralActionElemProps {
 export function GeneralActionElem({ bladeburner, action }: GeneralActionElemProps): React.ReactElement {
   const rerender = useRerender();
   const actionTime = action.getActionTime(bladeburner, Player);
+  const t = useBladeburnerTextTranslation();
+  const translateDescription = useBladeburnerDescriptionTranslation();
 
   return (
     <Paper sx={{ my: 1, p: 1 }}>
       <ActionHeader bladeburner={bladeburner} action={action} rerender={rerender}></ActionHeader>
       <br />
-      <Typography whiteSpace={"pre-wrap"}>{action.desc}</Typography>
+      <Typography whiteSpace={"pre-wrap"}>{translateDescription(action.name, action.desc)}</Typography>
       <br />
       <Typography>
-        Time Required: {convertTimeMsToTimeElapsedString(actionTime * 1000)}
+        {t("Time Required:")} {convertTimeMsToTimeElapsedString(actionTime * 1000)}
         {action.name === BladeburnerGeneralActionName.Recruitment && (
           <>
             <br />

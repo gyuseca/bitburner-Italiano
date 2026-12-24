@@ -27,34 +27,41 @@ import { Info } from "@mui/icons-material";
 import { Link } from "@mui/material";
 import { AlertEvents } from "../../ui/React/AlertManager";
 import { useCycleRerender } from "../../ui/React/hooks";
+import { translateAugmentationStats, useAugmentationUITranslation } from "../../Localization/AugmentationTranslations";
 
 const NeuroFluxDisplay = (): React.ReactElement => {
+  const t = useAugmentationUITranslation();
   const level = Player.augmentations.find((e) => e.name === AugmentationName.NeuroFluxGovernor)?.level ?? 0;
 
   const openBloodDonation = () => {
     AlertEvents.emit(
       <>
-        <Typography variant="h5">Bitburner blood donation community program</Typography>
+        <Typography variant="h5">{t("Bitburner blood donation community program")}</Typography>
         <Typography>
-          The blood donation program is a continuous real life event started on 2022-04-01. To participate, simply go
-          donate blood, plasma, or platelets to a local organization and take a picture as proof (hide your personal
-          information). Then, send the proof to hydroflame on reddit or discord.
+          {t(
+            "The blood donation program is a continuous real life event started on 2022-04-01. To participate, simply go donate blood, plasma, or platelets to a local organization and take a picture as proof (hide your personal information). Then, send the proof to hydroflame on reddit or discord.",
+          )}
         </Typography>
-        <Typography>Currently accumulated {CONSTANTS.Donations} donations.</Typography>
+        <Typography>
+          {t("Currently accumulated")} {CONSTANTS.Donations} {t("donations.")}
+        </Typography>
       </>,
     );
   };
   return level > 0 ? (
     <Paper sx={{ p: 1 }}>
       <Typography variant="h5" color={Settings.theme.info}>
-        NeuroFlux Governor - Level {level}
+        {t("NeuroFlux Governor - Level")} {level}
       </Typography>
       <Typography color={Settings.theme.info} whiteSpace={"pre-wrap"}>
-        {Augmentations[AugmentationName.NeuroFluxGovernor].stats}
+        {translateAugmentationStats(
+          AugmentationName.NeuroFluxGovernor,
+          Augmentations[AugmentationName.NeuroFluxGovernor].stats,
+        )}
       </Typography>
       <Typography color={Settings.theme.info}>
-        The power of {AugmentationName.NeuroFluxGovernor} increases with blood donations from players in real life.
-        Learn more <Link onClick={openBloodDonation}>here</Link>
+        {t("The power of NeuroFlux Governor increases with blood donations from players in real life.")}{" "}
+        {t("Learn more")} <Link onClick={openBloodDonation}>{t("here")}</Link>
       </Typography>
     </Paper>
   ) : (
@@ -63,14 +70,15 @@ const NeuroFluxDisplay = (): React.ReactElement => {
 };
 
 const EntropyDisplay = (): React.ReactElement => {
+  const t = useAugmentationUITranslation();
   return Player.entropy > 0 ? (
     <Paper sx={{ p: 1 }}>
       <Typography variant="h5" color={Settings.theme.error}>
-        Entropy Virus - Level {Player.entropy}
+        {t("Entropy Virus - Level")} {Player.entropy}
       </Typography>
       <Typography color={Settings.theme.error}>
-        <b>All multipliers decreased by:</b>{" "}
-        {formatNumberNoSuffix((1 - CONSTANTS.EntropyEffect ** Player.entropy) * 100, 3)}% (multiplicative)
+        <b>{t("All multipliers decreased by:")}</b>{" "}
+        {formatNumberNoSuffix((1 - CONSTANTS.EntropyEffect ** Player.entropy) * 100, 3)}% {t("(multiplicative)")}
       </Typography>
     </Paper>
   ) : (
@@ -84,6 +92,7 @@ interface IProps {
 }
 
 export function AugmentationsRoot(props: IProps): React.ReactElement {
+  const t = useAugmentationUITranslation();
   const [installOpen, setInstallOpen] = useState(false);
   const rerender = useCycleRerender();
 
@@ -107,34 +116,35 @@ export function AugmentationsRoot(props: IProps): React.ReactElement {
 
   return (
     <Container disableGutters maxWidth="lg" sx={{ mx: 0 }}>
-      <Typography variant="h4">Augmentations</Typography>
+      <Typography variant="h4">{t("Augmentations")}</Typography>
       <Box sx={{ mb: 1 }}>
         <Paper sx={{ p: 1 }}>
           <Typography variant="h5" color="primary" sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
-            Purchased Augmentations
+            {t("Purchased Augmentations")}
             <Tooltip
               title={
                 <>
                   <Typography>
-                    Below is a list of all Augmentations you have purchased but not yet installed. Click the button
-                    below to install them.
+                    {t(
+                      "Below is a list of all Augmentations you have purchased but not yet installed. Click the button below to install them.",
+                    )}
                   </Typography>
                   <Typography>
-                    WARNING: Installing your Augmentations resets most of your progress, including:
+                    {t("WARNING: Installing your Augmentations resets most of your progress, including:")}
                   </Typography>
                   <br />
-                  <Typography>- Stats/Skill levels and Experience</Typography>
-                  <Typography>- Money</Typography>
-                  <Typography>- Scripts on every computer but your home computer</Typography>
-                  <Typography>- Cloud servers</Typography>
-                  <Typography>- Hacknet</Typography>
-                  <Typography>- Faction/Company reputation</Typography>
-                  <Typography>- Stocks</Typography>
+                  <Typography>{t("- Stats/Skill levels and Experience")}</Typography>
+                  <Typography>{t("- Money")}</Typography>
+                  <Typography>{t("- Scripts on every computer but your home computer")}</Typography>
+                  <Typography>{t("- Cloud servers")}</Typography>
+                  <Typography>{t("- Hacknet")}</Typography>
+                  <Typography>{t("- Faction/Company reputation")}</Typography>
+                  <Typography>{t("- Stocks")}</Typography>
                   <br />
                   <Typography>
-                    Installing Augmentations lets you start over with the perks and benefits granted by all of the
-                    Augmentations you have ever installed. Also, you will keep any scripts and RAM/Core upgrades on your
-                    home computer (but you will lose all programs besides NUKE.exe)
+                    {t(
+                      "Installing Augmentations lets you start over with the perks and benefits granted by all of the Augmentations you have ever installed. Also, you will keep any scripts and RAM/Core upgrades on your home computer (but you will lose all programs besides NUKE.exe)",
+                    )}
                   </Typography>
                 </>
               }
@@ -148,36 +158,43 @@ export function AugmentationsRoot(props: IProps): React.ReactElement {
             onConfirm={props.installAugmentationsFn}
             confirmationText={
               <>
-                Installing will reset
-                <br />
-                <br />- money
-                <br />- skill / experience
-                <br />- every server except home
-                <br />- factions and reputation
-                <br />- current work activity
+                {t("Installing will reset")}
                 <br />
                 <br />
-                You will keep:
+                {t("- money")}
                 <br />
-                <br />- All scripts on home
-                <br />- home ram and cores
+                {t("- skill / experience")}
+                <br />
+                {t("- every server except home")}
+                <br />
+                {t("- factions and reputation")}
+                <br />
+                {t("- current work activity")}
                 <br />
                 <br />
-                It is recommended to install several Augmentations at once.
+                {t("You will keep:")}
+                <br />
+                <br />
+                {t("- All scripts on home")}
+                <br />
+                {t("- home ram and cores")}
+                <br />
+                <br />
+                {t("It is recommended to install several Augmentations at once.")}
               </>
             }
           />
           <Box sx={{ display: "grid", width: "100%", gridTemplateColumns: "1fr 1fr" }}>
-            <Tooltip title={<Typography>'I never asked for this'</Typography>}>
+            <Tooltip title={<Typography>{t("'I never asked for this'")}</Typography>}>
               <span>
                 <Button sx={{ width: "100%" }} disabled={Player.queuedAugmentations.length === 0} onClick={doInstall}>
-                  Install Augmentations
+                  {t("Install Augmentations")}
                 </Button>
               </span>
             </Tooltip>
-            <Tooltip title={<Typography>It's always a good idea to backup/export your save!</Typography>}>
+            <Tooltip title={<Typography>{t("It's always a good idea to backup/export your save!")}</Typography>}>
               <Button sx={{ width: "100%", color: Settings.theme.successlight }} onClick={doExport}>
-                Backup Save {exportBonusStr()}
+                {t("Backup Save")} {t(exportBonusStr())}
               </Button>
             </Tooltip>
           </Box>
@@ -189,7 +206,7 @@ export function AugmentationsRoot(props: IProps): React.ReactElement {
           </Box>
         ) : (
           <Paper sx={{ p: 1 }}>
-            <Typography>No Augmentations have been purchased yet</Typography>
+            <Typography>{t("No Augmentations have been purchased yet")}</Typography>
           </Paper>
         )}
       </Box>

@@ -19,6 +19,7 @@ import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import { JSONMap } from "../../Types/Jsonable";
 import { Settings } from "../../Settings/Settings";
 import { Player } from "@player";
+import { useBitNodeNodeTranslation, useBitNodeTextTranslation } from "../../Localization/BitNodeTranslations";
 
 interface SourceFileButtonRowProps {
   sfNumber: number;
@@ -33,6 +34,7 @@ function SourceFileButtonRow({
   sfActiveLevel,
   callbacks,
 }: SourceFileButtonRowProps): React.ReactElement {
+  const t = useBitNodeTextTranslation();
   const title = `SF-${sfNumber}`;
   const sourceFileLevelTool =
     sfNumber !== 12 ? (
@@ -73,7 +75,9 @@ function SourceFileButtonRow({
   const extraInfo =
     sfNumber === 12 ? (
       <td>
-        <Typography marginLeft="1rem">Max level: {sfLevel}</Typography>
+        <Typography marginLeft="1rem">
+          {t("Max level:")} {sfLevel}
+        </Typography>
       </td>
     ) : null;
 
@@ -99,6 +103,7 @@ function SourceFileOverrides({
   callbacks: BitNodeAdvancedOptionsProps["callbacks"];
   getSfLevel: (sfNumber: number) => number;
 }): React.ReactElement {
+  const t = useBitNodeTextTranslation();
   const firstSourceFile = React.useMemo(
     () => (currentSourceFiles.size > 0 ? [...currentSourceFiles.keys()][0] : null),
     [currentSourceFiles],
@@ -115,29 +120,35 @@ function SourceFileOverrides({
     }
   }, [sourceFileOverrides, firstSourceFile]);
 
-  const basicNote = `Changing the active level of a SF is temporary; you still permanently own that SF level. For example, if
-  you enter BN 1.3 while having SF 1.2 but with the active level set to 0, you will not get the bonuses from SF
-  1.1 or SF 1.2, but you will still earn SF 1.3 when destroying the BN.`;
+  const basicNote = `${t(
+    "Changing the active level of a SF is temporary; you still permanently own that SF level.",
+  )} ${t(
+    "For example, if you enter BN 1.3 while having SF 1.2 but with the active level set to 0, you will not get the bonuses from SF 1.1 or SF 1.2, but you will still earn SF 1.3 when destroying the BN.",
+  )}`;
   const note = currentSourceFiles.has(10) ? (
     <>
-      <Typography>Note:</Typography>
+      <Typography>{t("Note:")}</Typography>
       <ul style={{ marginTop: 0 }}>
         <li>{basicNote}</li>
         <li>
-          Changing the active level of SF 10 does not affect your current sleeves or the maximum number of sleeves.
+          {t(
+            "Changing the active level of SF 10 does not affect your current sleeves or the maximum number of sleeves.",
+          )}
         </li>
       </ul>
     </>
   ) : (
     <>
-      <Typography>Note: {basicNote}</Typography>
+      <Typography>
+        {t("Note:")} {basicNote}
+      </Typography>
       <br />
     </>
   );
 
   return (
     <>
-      <Typography>Override active level of Source-File:</Typography>
+      <Typography>{t("Override active level of Source-File:")}</Typography>
       <br />
       <Typography component="div">{note}</Typography>
       <div>
@@ -173,17 +184,17 @@ function SourceFileOverrides({
           }}
           sx={{ marginLeft: "1rem" }}
         >
-          Add
+          {t("Add")}
         </Button>
         <ButtonWithTooltip
-          normalTooltip="Remove all overridden SF"
-          disabledTooltip={sourceFileOverrides.size === 0 ? "No overridden SF" : ""}
+          normalTooltip={t("Remove all overridden SF")}
+          disabledTooltip={sourceFileOverrides.size === 0 ? t("No overridden SF") : ""}
           onClick={() => {
             callbacks.setSfOverrides(new JSONMap());
           }}
           buttonProps={{ sx: { marginLeft: "1rem" } }}
         >
-          Remove all
+          {t("Remove all")}
         </ButtonWithTooltip>
       </div>
       <br />
@@ -193,8 +204,8 @@ function SourceFileOverrides({
             <tbody>
               <tr>
                 <td>
-                  <Tooltip title="Set active level for all chosen SF">
-                    <Typography minWidth="7rem">Set all SF</Typography>
+                  <Tooltip title={t("Set active level for all chosen SF")}>
+                    <Typography minWidth="7rem">{t("Set all SF")}</Typography>
                   </Tooltip>
                 </td>
                 <td>
@@ -240,6 +251,8 @@ function IntelligenceOverride({
   intelligenceOverride: BitNodeAdvancedOptionsProps["intelligenceOverride"];
   callbacks: BitNodeAdvancedOptionsProps["callbacks"];
 }): React.ReactElement {
+  const t = useBitNodeTextTranslation();
+  const translateNode = useBitNodeNodeTranslation();
   const [enabled, setEnabled] = React.useState<boolean>(false);
   const [lastValueOfIntelligenceOverride, setLastValueOfIntelligenceOverride] = React.useState<number | undefined>(
     Player.skills.intelligence,
@@ -264,7 +277,7 @@ function IntelligenceOverride({
         <>
           <Typography component="div" display="flex" gap="1rem">
             <Typography display="flex" alignItems="center">
-              Override Intelligence:
+              {t("Override Intelligence:")}
             </Typography>
             <TextField
               sx={{ maxWidth: "4rem" }}
@@ -286,7 +299,7 @@ function IntelligenceOverride({
           </Typography>
         </>
       }
-      tooltip={
+      tooltip={translateNode(
         <>
           <Typography component="div">
             Your intelligence and your Sleeves' intelligence will be temporarily set to this value if it is lower than
@@ -319,8 +332,8 @@ function IntelligenceOverride({
             The overridden intelligence will be shown in the character overview. You can hover your mouse over it to see
             the original value.
           </Typography>
-        </>
-      }
+        </>,
+      )}
     />
   );
 }
@@ -347,6 +360,7 @@ export function BitNodeAdvancedOptions({
   bitNodeBooleanOptions,
   callbacks,
 }: BitNodeAdvancedOptionsProps): React.ReactElement {
+  const t = useBitNodeTextTranslation();
   const [open, setOpen] = React.useState(false);
   const getSfLevel = React.useCallback(
     (sfNumber: number): number => {
@@ -358,14 +372,15 @@ export function BitNodeAdvancedOptions({
   return (
     <Box component={Paper} sx={{ mt: 1, p: 1 }}>
       <ListItemButton disableGutters onClick={() => setOpen((old) => !old)} sx={{ padding: "4px 8px" }}>
-        <ListItemText primary={<Typography variant="h6">Advanced options</Typography>} />
+        <ListItemText primary={<Typography variant="h6">{t("Advanced options")}</Typography>} />
         {open ? <ExpandLess color="primary" /> : <ExpandMore color="primary" />}
       </ListItemButton>
       <Collapse in={open}>
         <Box sx={{ padding: "0 1rem" }}>
           <Typography>
-            These options enable unique gameplay that is intended for experienced players. If you are a new player, you
-            can safely ignore these options and come back to try them later.
+            {t(
+              "These options enable unique gameplay that is intended for experienced players. If you are a new player, you can safely ignore these options and come back to try them later.",
+            )}
           </Typography>
           <br />
           <OptionSwitch
@@ -373,8 +388,10 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("restrictHomePCUpgrade", value);
             }}
-            text="Restrict max RAM and core of Home PC"
-            tooltip="The home computer's maximum RAM and number of cores are lower than normal. Max RAM: 128GB. Max core: 1."
+            text={t("Restrict max RAM and core of Home PC")}
+            tooltip={t(
+              "The home computer's maximum RAM and number of cores are lower than normal. Max RAM: 128GB. Max core: 1.",
+            )}
           />
           <OptionSwitch
             disabled={getSfLevel(2) === 0 && targetBitNode !== 2}
@@ -382,8 +399,8 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableGang", value);
             }}
-            text="Disable Gang"
-            tooltip="Disable Gang, regardless of BitNode and SF level"
+            text={t("Disable Gang")}
+            tooltip={t("Disable Gang, regardless of BitNode and SF level")}
           />
           <OptionSwitch
             disabled={getSfLevel(3) === 0 && targetBitNode !== 3}
@@ -391,8 +408,8 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableCorporation", value);
             }}
-            text="Disable Corporation"
-            tooltip="Disable Corporation, regardless of BitNode and SF level"
+            text={t("Disable Corporation")}
+            tooltip={t("Disable Corporation, regardless of BitNode and SF level")}
           />
           <OptionSwitch
             disabled={getSfLevel(6) === 0 && getSfLevel(7) === 0 && targetBitNode !== 6 && targetBitNode !== 7}
@@ -400,16 +417,16 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableBladeburner", value);
             }}
-            text="Disable Bladeburner"
-            tooltip="Disable Bladeburner, regardless of BitNode and SF level"
+            text={t("Disable Bladeburner")}
+            tooltip={t("Disable Bladeburner, regardless of BitNode and SF level")}
           />
           <OptionSwitch
             checked={bitNodeBooleanOptions.disable4SData}
             onChange={(value) => {
               callbacks.setBooleanOption("disable4SData", value);
             }}
-            text="Disable 4S Market Data"
-            tooltip="Disable 4S Market Data, regardless of BitNode and SF level"
+            text={t("Disable 4S Market Data")}
+            tooltip={t("Disable 4S Market Data, regardless of BitNode and SF level")}
           />
           <OptionSwitch
             disabled={getSfLevel(9) === 0 && targetBitNode !== 9}
@@ -417,8 +434,10 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableHacknetServer", value);
             }}
-            text="Disable Hacknet Server"
-            tooltip="Disable Hacknet Server, regardless of BitNode and SF level. Hacknet Node is re-enabled in place of Hacknet Server."
+            text={t("Disable Hacknet Server")}
+            tooltip={t(
+              "Disable Hacknet Server, regardless of BitNode and SF level. Hacknet Node is re-enabled in place of Hacknet Server.",
+            )}
           />
           <OptionSwitch
             disabled={getSfLevel(10) === 0 && targetBitNode !== 10}
@@ -426,8 +445,8 @@ export function BitNodeAdvancedOptions({
             onChange={(value) => {
               callbacks.setBooleanOption("disableSleeveExpAndAugmentation", value);
             }}
-            text="Disable Sleeves' experience and augmentation"
-            tooltip="Sleeves cannot gain experience or install augmentations"
+            text={t("Disable Sleeves' experience and augmentation")}
+            tooltip={t("Sleeves cannot gain experience or install augmentations")}
           />
           <IntelligenceOverride
             intelligenceOverride={intelligenceOverride}

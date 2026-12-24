@@ -6,6 +6,7 @@ import { CityName } from "@enums";
 import { WorldMap } from "../../ui/React/WorldMap";
 import { Modal } from "../../ui/React/Modal";
 import { Settings } from "../../Settings/Settings";
+import { useBladeburnerTextTranslation } from "../../Localization/BladeburnerTranslations";
 
 interface TravelModalProps {
   bladeburner: Bladeburner;
@@ -14,6 +15,7 @@ interface TravelModalProps {
 }
 
 export function TravelModal({ bladeburner, open, onClose }: TravelModalProps): React.ReactElement {
+  const t = useBladeburnerTextTranslation();
   function travel(city: CityName): void {
     bladeburner.city = city;
     onClose();
@@ -23,8 +25,9 @@ export function TravelModal({ bladeburner, open, onClose }: TravelModalProps): R
     <Modal open={open} onClose={onClose}>
       <>
         <Typography>
-          Travel to a different city for your Bladeburner activities. This does not cost any money. The city you are in
-          for your Bladeburner duties does not affect your location in the game otherwise.
+          {t(
+            "Travel to a different city for your Bladeburner activities. This does not cost any money. The city you are in for your Bladeburner duties does not affect your location in the game otherwise.",
+          )}
         </Typography>
         {Settings.DisableASCIIArt ? (
           Object.values(CityName).map((city) => (

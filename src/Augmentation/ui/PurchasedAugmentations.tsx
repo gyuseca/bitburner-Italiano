@@ -8,9 +8,14 @@ import { Player } from "@player";
 import { Augmentations } from "../Augmentations";
 import { AugmentationName } from "@enums";
 import { romanNumeralEncoder } from "../../DarkNet/controllers/ServerGenerator";
-import { translateAugmentationInfo, translateAugmentationStats } from "../../Localization/AugmentationTranslations";
+import {
+  translateAugmentationInfo,
+  translateAugmentationStats,
+  useAugmentationUITranslation,
+} from "../../Localization/AugmentationTranslations";
 
 export function PurchasedAugmentations(): React.ReactElement {
+  const t = useAugmentationUITranslation();
   const augs: React.ReactElement[] = [];
   // Only render the last NeuroFlux
   const nfgIndex = Player.queuedAugmentations.findLastIndex((a) => a.name == AugmentationName.NeuroFluxGovernor);
@@ -26,7 +31,7 @@ export function PurchasedAugmentations(): React.ReactElement {
     let level = null;
     if (ownedAug.name === AugmentationName.NeuroFluxGovernor) {
       level = ownedAug.level;
-      displayName += ` - Level ${level}`;
+      displayName += ` - ${t("Level")} ${level}`;
     } else if (ownedAug.name === AugmentationName.TheThread) {
       displayName += ` ${romanNumeralEncoder(ownedAug.level)}`;
     }

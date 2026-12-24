@@ -11,6 +11,7 @@ import { EditorEvents } from "../EditorData";
 import { Settings } from "../../Settings/Settings";
 import { saveGame } from "../../SaveObject";
 import { exceptionAlert } from "../../utils/helpers/exceptionAlert";
+import { translateScriptEditorText } from "../../Localization/ScriptEditorTranslations";
 
 export function getServerCode(scripts: OpenScript[], index: number): string | null {
   const openScript = scripts[index];
@@ -82,12 +83,16 @@ export function getTabId(hostname: string, filePath: string): string {
 export function saveScript(scriptToSave: OpenScript): void {
   const server = GetServer(scriptToSave.hostname);
   if (!server) {
-    dialogBoxCreate(`Server ${scriptToSave.hostname} does not exist.`);
+    dialogBoxCreate(translateScriptEditorText(`Server ${scriptToSave.hostname} does not exist.`));
     return;
   }
   // Show a warning message if the file is on a non-home server.
   if (scriptToSave.hostname !== SpecialServers.Home) {
-    SnackbarEvents.emit("You saved a file on a non-home server!", ToastVariant.WARNING, 3000);
+    SnackbarEvents.emit(
+      translateScriptEditorText("You saved a file on a non-home server!"),
+      ToastVariant.WARNING,
+      3000,
+    );
   }
   // This server helper already handles overwriting, etc.
   server.writeToContentFile(scriptToSave.path, scriptToSave.code);

@@ -99,7 +99,8 @@ const Exclusive = (props: IExclusiveProps): React.ReactElement => {
               </li>
               {Player.isAwareOfGang() && !props.aug.isSpecial && (
                 <li>
-                  {t("Certain ")}<b>{t("gangs")}</b>
+                  {t("Certain ")}
+                  <b>{t("gangs")}</b>
                 </li>
               )}
               {Player.canAccessGrafting() &&
@@ -221,7 +222,7 @@ export function PurchasableAugmentation(props: IPurchasableAugProps): React.Reac
                   <>
                     <Typography variant="h5">
                       {aug.name}
-                      {aug.name === AugmentationName.NeuroFluxGovernor && ` - Level ${augLevel + 1}`}
+                      {aug.name === AugmentationName.NeuroFluxGovernor && ` - ${t("Level")} ${augLevel + 1}`}
                     </Typography>
                     <Typography whiteSpace={"pre-wrap"}>{description}</Typography>
                   </>
@@ -238,7 +239,7 @@ export function PurchasableAugmentation(props: IPurchasableAugProps): React.Reac
                   }}
                 >
                   {aug.name}
-                  {aug.name === AugmentationName.NeuroFluxGovernor && ` - Level ${augLevel + 1}`}
+                  {aug.name === AugmentationName.NeuroFluxGovernor && ` - ${t("Level")} ${augLevel + 1}`}
                 </Typography>
               </Tooltip>
 

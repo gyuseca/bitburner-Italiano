@@ -7,11 +7,13 @@ import Typography from "@mui/material/Typography";
 
 import { recentScripts } from "../../Netscript/RecentScripts";
 import { RecentScriptAccordion } from "./RecentScriptAccordion";
+import { useActiveScriptsTextTranslation } from "../../Localization/ActiveScriptsTranslations";
 
 export function RecentScriptsPage(): React.ReactElement {
+  const t = useActiveScriptsTextTranslation();
   return (
     <>
-      <Typography>List of all recently killed scripts.</Typography>
+      <Typography>{t("List of all recently killed scripts.")}</Typography>
       {recentScripts.map((r) => (
         <RecentScriptAccordion key={r.id} recentScript={r} />
       ))}

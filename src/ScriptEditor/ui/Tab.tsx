@@ -13,6 +13,7 @@ import { EditorEvents } from "../EditorData";
 import { useRerender } from "../../ui/React/hooks";
 import { getTabId } from "./utils";
 import type { ContentFilePath } from "../../Paths/ContentFile";
+import { useScriptEditorTextTranslation } from "../../Localization/ScriptEditorTranslations";
 
 interface IProps {
   provided: DraggableProvided;
@@ -32,6 +33,7 @@ const tabIconHeight = 38.5;
 
 export function Tab({ provided, tabId, isActive, isExternal, isUnsaved, onClick, onClose, onUpdate }: IProps) {
   const rerender = useRerender();
+  const t = useScriptEditorTextTranslation();
   const colorProps = isActive
     ? {
         background: Settings.theme.button,
@@ -67,8 +69,9 @@ export function Tab({ provided, tabId, isActive, isExternal, isUnsaved, onClick,
       <Typography component="span" color={Settings.theme.warning}>
         {tabTitle}
         <br />
-        This file is on a non-home server. You will lose all files on non-home servers when they are deleted or
-        recreated (install augmentations, soft reset, deleted by NS APIs, etc.).
+        {t(
+          "This file is on a non-home server. You will lose all files on non-home servers when they are deleted or recreated (install augmentations, soft reset, deleted by NS APIs, etc.).",
+        )}
       </Typography>
     );
   } else {
@@ -134,7 +137,7 @@ export function Tab({ provided, tabId, isActive, isExternal, isUnsaved, onClick,
           <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{tabTitle}</span>
         </Button>
       </Tooltip>
-      <Tooltip title="Overwrite editor content with saved file content">
+      <Tooltip title={t("Overwrite editor content with saved file content")}>
         <Button onClick={onUpdate} style={iconButtonStyle}>
           <SyncIcon fontSize="small" />
         </Button>

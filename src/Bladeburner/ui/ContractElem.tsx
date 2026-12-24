@@ -11,6 +11,10 @@ import { formatBigNumber } from "../../ui/formatNumber";
 import { Paper, Typography } from "@mui/material";
 import { useRerender } from "../../ui/React/hooks";
 import { ActionHeader } from "./ActionHeader";
+import {
+  useBladeburnerDescriptionTranslation,
+  useBladeburnerTextTranslation,
+} from "../../Localization/BladeburnerTranslations";
 
 interface ContractElemProps {
   bladeburner: Bladeburner;
@@ -21,6 +25,8 @@ export function ContractElem({ bladeburner, action }: ContractElemProps): React.
   const rerender = useRerender();
   const isActive = action.name === bladeburner.action?.name;
   const actionTime = action.getActionTime(bladeburner, Player);
+  const t = useBladeburnerTextTranslation();
+  const translateDescription = useBladeburnerDescriptionTranslation();
 
   return (
     <Paper sx={{ my: 1, p: 1 }}>
@@ -29,18 +35,18 @@ export function ContractElem({ bladeburner, action }: ContractElemProps): React.
       <ActionLevel action={action} bladeburner={bladeburner} isActive={isActive} rerender={rerender} />
       <br />
       <Typography whiteSpace={"pre-wrap"}>
-        {action.desc}
+        {translateDescription(action.name, action.desc)}
         <br />
         <br />
         <SuccessChance action={action} bladeburner={bladeburner} />
         <br />
-        Time Required: {convertTimeMsToTimeElapsedString(actionTime * 1000)}
+        {t("Time Required:")} {convertTimeMsToTimeElapsedString(actionTime * 1000)}
         <br />
-        Contracts remaining: {formatBigNumber(Math.floor(action.count))}
+        {t("Contracts remaining:")} {formatBigNumber(Math.floor(action.count))}
         <br />
-        Successes: {formatBigNumber(action.successes)}
+        {t("Successes:")} {formatBigNumber(action.successes)}
         <br />
-        Failures: {formatBigNumber(action.failures)}
+        {t("Failures:")} {formatBigNumber(action.failures)}
       </Typography>
       <br />
       <Autolevel rerender={rerender} action={action} />
