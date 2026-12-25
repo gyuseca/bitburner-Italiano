@@ -10,8 +10,10 @@ import { getBonusText } from "../effects/effect";
 import { GoScoreSummaryTable } from "./GoScoreSummaryTable";
 import { getRecordKeys } from "../../Types/Record";
 import { GoOpponent } from "@enums";
+import { useGoTextTranslation } from "../../Localization/GoTranslations";
 
 export const GoStatusPage = (): React.ReactElement => {
+  const t = useGoTextTranslation();
   useRerender(400);
   const { classes } = boardStyles({});
   const score = getScore(Go.currentGame);
@@ -23,7 +25,7 @@ export const GoStatusPage = (): React.ReactElement => {
       <Grid container>
         <Grid item>
           <div className={classes.statusPageScore}>
-            <Typography variant="h5">Current Subnet:</Typography>
+            <Typography variant="h5">{t("Current Subnet:")}</Typography>
             <GoScoreSummaryTable score={score} opponent={opponent} />
           </div>
         </Grid>
@@ -39,16 +41,16 @@ export const GoStatusPage = (): React.ReactElement => {
         </Grid>
       </Grid>
       <br />
-      <Typography variant="h5">Summary of All Subnet Boosts:</Typography>
+      <Typography variant="h5">{t("Summary of All Subnet Boosts:")}</Typography>
       <br />
       <Table sx={{ display: "table", mb: 1, width: "550px" }}>
         <TableBody>
           <TableRow>
             <TableCell className={classes.cellNone}>
-              <strong>Faction:</strong>
+              <strong>{t("Faction")}:</strong>
             </TableCell>
             <TableCell className={classes.cellNone}>
-              <strong>Effect:</strong>
+              <strong>{t("Effect")}:</strong>
             </TableCell>
           </TableRow>
           {playedOpponentList.map((faction, index) => {
@@ -60,7 +62,7 @@ export const GoStatusPage = (): React.ReactElement => {
                 </TableCell>
                 <TableCell className={classes.cellNone}>
                   <br />
-                  <strong className={classes.keyText}>{getBonusText(faction)}</strong>
+                  <strong className={classes.keyText}>{t(getBonusText(faction))}</strong>
                 </TableCell>
               </TableRow>
             );

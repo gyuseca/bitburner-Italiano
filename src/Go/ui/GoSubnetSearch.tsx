@@ -12,6 +12,7 @@ import { Settings } from "../../Settings/Settings";
 import { getOpponentStats } from "../boardAnalysis/scoring";
 import { showWorldDemon } from "../boardAnalysis/goAI";
 import { useMenuTextTranslation } from "../../Localization/MenuTranslations";
+import { useGoTextTranslation } from "../../Localization/GoTranslations";
 
 interface IProps {
   open: boolean;
@@ -23,6 +24,7 @@ const boardSizeOptions = boardSizes.filter((size) => size !== 19);
 
 export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProps): React.ReactElement => {
   const t = useMenuTextTranslation();
+  const goT = useGoTextTranslation();
   const { classes } = boardStyles({});
   const [opponent, setOpponent] = useState<GoOpponent>(Go.currentGame?.ai ?? GoOpponent.SlumSnakes);
   const preselectedBoardSize =
@@ -79,7 +81,7 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
                 {faction === GoOpponent.w0r1d_d43m0n ? (
                   <CorruptibleText content="???????????????" spoiler={false} />
                 ) : (
-                  `${faction} (${t(opponentDetails[faction].description)})`
+                  `${goT(faction)} (${t(opponentDetails[faction].description)})`
                 )}
               </MenuItem>
             ))}
@@ -103,16 +105,21 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
           <Tooltip
             title={
               <>
-                This faction will also get a few points as a home-field advantage in the subnet, and to balance the
-                player's advantage of having the first move.
+                {goT(
+                  "This faction will also get a few points as a home-field advantage in the subnet, and to balance the player's advantage of having the first move.",
+                )}
               </>
             }
           >
-            <Typography className={classes.opponentLabel}>Komi: {opponentDetails[opponent].komi}</Typography>
+            <Typography className={classes.opponentLabel}>
+              {goT("Komi: ")} {opponentDetails[opponent].komi}
+            </Typography>
           </Tooltip>
           {handicap ? (
-            <Tooltip title={<>This faction has placed a few routers to defend their subnet already.</>}>
-              <Typography className={classes.opponentLabel}>Handicap: {handicap}</Typography>
+            <Tooltip title={goT("This faction has placed a few routers to defend their subnet already.")}>
+              <Typography className={classes.opponentLabel}>
+                {goT("Handicap:")} {handicap}
+              </Typography>
             </Tooltip>
           ) : (
             ""
@@ -128,7 +135,7 @@ export const GoSubnetSearch = ({ open, search, cancel, showInstructions }: IProp
                 <CorruptibleText content={opponentDetails[opponent].flavorText.slice(40)} spoiler={false} />
               </>
             ) : (
-              opponentDetails[opponent].flavorText
+              goT(opponentDetails[opponent].flavorText)
             )}
           </Typography>
         </Box>

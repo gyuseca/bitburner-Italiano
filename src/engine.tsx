@@ -58,6 +58,7 @@ import { hasDarknetAccess } from "./DarkNet/utils/darknetAuthUtils";
 import { initForeignServers } from "./Server/ServerHelpers";
 import { apr1 } from "./Terminal/commands/apr1";
 import { LastExportBonus } from "./ExportBonus";
+import { translateMenuText } from "./Localization/MenuTranslations";
 
 declare global {
   // This property is only available in the dev build
@@ -358,19 +359,24 @@ const Engine = {
           () =>
             AlertEvents.emit(
               <>
-                <Typography>Offline for {timeOfflineString}. While you were offline:</Typography>
+                <Typography>
+                  {translateMenuText("Offline for")} {timeOfflineString}. {translateMenuText("While you were offline:")}
+                </Typography>
                 <ul>
                   <li>
                     <Typography>
-                      Your scripts generated <Money money={offlineHackingIncome} />
+                      {translateMenuText("Your scripts generated")} <Money money={offlineHackingIncome} />
                     </Typography>
                   </li>
                   <li>
-                    <Typography>Your Hacknet Nodes generated {hacknetProdInfo}</Typography>
+                    <Typography>
+                      {translateMenuText("Your Hacknet Nodes generated")} {hacknetProdInfo}
+                    </Typography>
                   </li>
                   <li>
                     <Typography>
-                      You gained <Reputation reputation={offlineReputation} /> reputation divided amongst your factions
+                      {translateMenuText("You gained")} <Reputation reputation={offlineReputation} />{" "}
+                      {translateMenuText("reputation divided amongst your factions")}
                     </Typography>
                   </li>
                 </ul>

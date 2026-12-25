@@ -14,6 +14,10 @@ import { TravelModal } from "./TravelModal";
 import { type SleeveWork, SleeveWorkType } from "../Work/Work";
 import { getEnumHelper } from "../../../utils/EnumHelper";
 import { getRecordEntries } from "../../../Types/Record";
+import { useSleeveTextTranslation } from "../../../Localization/SleeveTranslations";
+import { useMenuTextTranslation } from "../../../Localization/MenuTranslations";
+import { useBladeburnerTextTranslation } from "../../../Localization/BladeburnerTranslations";
+import { translateFactionText } from "../../../Localization/FactionTranslations";
 
 const factionWorkTypeDescriptions = {
   [FactionWorkType.field]: "Field Work",
@@ -28,20 +32,30 @@ const gymTypeDescriptions: Record<GymType, string> = {
   [GymType.agility]: "Train Agility",
 };
 
-function getWorkDescription(sleeve: Sleeve, progress: number): string {
+function getWorkDescription(
+  sleeve: Sleeve,
+  progress: number,
+  sleeveText: (english: string) => string,
+  menuText: (english: string) => string,
+  bladeburnerText: (english: string) => string,
+): string {
   const work = sleeve.currentWork;
-  if (!work) return "This sleeve is currently idle.";
+  if (!work) return sleeveText("This sleeve is currently idle.");
   switch (work.type) {
     case SleeveWorkType.COMPANY:
-      return `This sleeve is currently working your job at ${work.companyName}`;
+      return sleeveText(`This sleeve is currently working your job at ${work.companyName}`);
     case SleeveWorkType.SUPPORT:
-      return "This sleeve is currently supporting you in your bladeburner activities.";
+      return sleeveText("This sleeve is currently supporting you in your bladeburner activities.");
     case SleeveWorkType.CLASS:
-      return `This sleeve is currently ${work.isGym() ? "working out" : "studying"} at ${work.location}`;
+      return sleeveText(`This sleeve is currently ${work.isGym() ? "working out" : "studying"} at ${work.location}`);
     case SleeveWorkType.RECOVERY:
-      return "This sleeve is currently set to focus on shock recovery. This causes the Sleeve's shock to decrease at a faster rate.";
+      return sleeveText(
+        "This sleeve is currently set to focus on shock recovery. This causes the Sleeve's shock to decrease at a faster rate.",
+      );
     case SleeveWorkType.SYNCHRO:
-      return "This sleeve is currently set to synchronize with the original consciousness. This causes the Sleeve's synchronization to increase.";
+      return sleeveText(
+        "This sleeve is currently set to synchronize with the original consciousness. This causes the Sleeve's synchronization to increase.",
+      );
     case SleeveWorkType.BLADEBURNER: {
       const bladeburner = Player.bladeburner;
       let estimatedSuccessChance;
@@ -53,32 +67,37 @@ function getWorkDescription(sleeve: Sleeve, progress: number): string {
             formatPercent(minChance, 1) + (minChance === maxChance ? "" : ` ~ ${formatPercent(maxChance, 1)}`);
         }
       }
+      const actionName = bladeburnerText(work.actionId.name);
       return (
-        `This sleeve is currently attempting to perform ${work.actionId.name}.\n\n` +
-        (estimatedSuccessChance ? `Estimated success chance: ${estimatedSuccessChance}\n\n` : "") +
-        `Tasks Completed: ${formatInt(work.tasksCompleted)}\n \n` +
-        `Progress: ${formatPercent(progress)}`
+        `${sleeveText("This sleeve is currently attempting to perform")} ${
+          actionName === work.actionId.name ? sleeveText(work.actionId.name) : actionName
+        }.\n\n` +
+        (estimatedSuccessChance ? `${sleeveText("Estimated success chance:")} ${estimatedSuccessChance}\n\n` : "") +
+        `${sleeveText("Tasks Completed:")} ${formatInt(work.tasksCompleted)}\n \n` +
+        `${sleeveText("Progress:")} ${formatPercent(progress)}`
       );
     }
     case SleeveWorkType.CRIME: {
       const crime = work.getCrime();
       return (
-        `This sleeve is currently attempting ${crime.workName} (Success Rate: ${formatPercent(
-          crime.successRate(sleeve),
-        )}).\n\nTasks Completed: ${formatInt(work.tasksCompleted)} 
-		\n` + `Progress: ${formatPercent(progress)}`
+        `${sleeveText("This sleeve is currently attempting")} ${menuText(crime.workName)} (${sleeveText(
+          "Success Rate:",
+        )} ${formatPercent(crime.successRate(sleeve))}).\n\n${sleeveText("Tasks Completed:")} ${formatInt(
+          work.tasksCompleted,
+        )}\n\n` + `${sleeveText("Progress:")} ${formatPercent(progress)}`
       );
     }
     case SleeveWorkType.FACTION: {
-      return `This sleeve is currently doing ${factionWorkTypeDescriptions[work.factionWorkType]} for ${
-        work.factionName
-      }.`;
+      return `${sleeveText("This sleeve is currently doing")} ${menuText(
+        factionWorkTypeDescriptions[work.factionWorkType],
+      )} ${sleeveText("for")} ${work.factionName}.`;
     }
     case SleeveWorkType.INFILTRATE:
-      return (
-        "This sleeve is currently attempting to infiltrate synthoid communities to generate additional contracts and operations.\nThis activity is less efficient the more sleeves are assigned to it.\n\n" +
-        `Progress: ${formatPercent(progress)}`
-      );
+      return `${sleeveText(
+        "This sleeve is currently attempting to infiltrate synthoid communities to generate additional contracts and operations.",
+      )}\n${sleeveText("This activity is less efficient the more sleeves are assigned to it.")}\n\n${sleeveText(
+        "Progress:",
+      )} ${formatPercent(progress)}`;
   }
 }
 
@@ -125,6 +144,9 @@ interface SleeveElemProps {
   rerender: () => void;
 }
 export function SleeveElem(props: SleeveElemProps): React.ReactElement {
+  const sleeveText = useSleeveTextTranslation();
+  const menuText = useMenuTextTranslation();
+  const bladeburnerText = useBladeburnerTextTranslation();
   const [statsOpen, setStatsOpen] = useState(false);
   const [travelOpen, setTravelOpen] = useState(false);
   const [augmentationsOpen, setAugmentationsOpen] = useState(false);
@@ -211,7 +233,7 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
         percentBar = <ProgressBar variant="determinate" value={progress * 100} color="primary" />;
     }
   }
-  const desc = getWorkDescription(props.sleeve, progress);
+  const desc = getWorkDescription(props.sleeve, progress, sleeveText, menuText, bladeburnerText);
   const checkingPreconditionsResult = props.sleeve.checkPreconditionsOfPurchasingAugmentations();
   return (
     <>
@@ -219,21 +241,27 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
         <span>
           <StatsElement sleeve={props.sleeve} />
           <Box display="grid" sx={{ gridTemplateColumns: "1fr 1fr", width: "100%" }}>
-            <Button onClick={() => setStatsOpen(true)}>More Stats</Button>
-            <Tooltip title={Player.money < CONSTANTS.TravelCost ? <Typography>Insufficient funds</Typography> : ""}>
+            <Button onClick={() => setStatsOpen(true)}>{sleeveText("More Stats")}</Button>
+            <Tooltip
+              title={
+                Player.money < CONSTANTS.TravelCost ? <Typography>{sleeveText("Insufficient funds")}</Typography> : ""
+              }
+            >
               <span>
                 <Button
                   onClick={() => setTravelOpen(true)}
                   disabled={Player.money < CONSTANTS.TravelCost}
                   sx={{ width: "100%", height: "100%" }}
                 >
-                  Travel
+                  {sleeveText("Travel")}
                 </Button>
               </span>
             </Tooltip>
             <Tooltip
               title={
-                !checkingPreconditionsResult.success && <Typography>{checkingPreconditionsResult.message}</Typography>
+                !checkingPreconditionsResult.success && (
+                  <Typography>{translateFactionText(checkingPreconditionsResult.message)}</Typography>
+                )
               }
             >
               <span>
@@ -242,7 +270,7 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
                   disabled={!checkingPreconditionsResult.success}
                   sx={{ width: "100%", height: "100%" }}
                 >
-                  Manage Augmentations
+                  {sleeveText("Manage Augmentations")}
                 </Button>
               </span>
             </Tooltip>
@@ -252,7 +280,7 @@ export function SleeveElem(props: SleeveElemProps): React.ReactElement {
           <EarningsElement sleeve={props.sleeve} />
           <TaskSelector sleeve={props.sleeve} abc={abc} setABC={setABC} />
           <Button onClick={setTask} sx={{ width: "100%" }}>
-            Set Task
+            {sleeveText("Set Task")}
           </Button>
           <Typography whiteSpace={"pre-wrap"}>{desc}</Typography>
           {percentBar}

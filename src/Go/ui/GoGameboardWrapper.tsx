@@ -26,6 +26,7 @@ import { CorruptibleText } from "../../ui/React/CorruptibleText";
 import { handleNextTurn, resetGoPromises } from "../boardAnalysis/goAI";
 import { GoScoreExplanation } from "./GoScoreExplanation";
 import { exceptionAlert } from "../../utils/helpers/exceptionAlert";
+import { useGoTextTranslation } from "../../Localization/GoTranslations";
 
 interface GoGameboardWrapperProps {
   showInstructions: () => void;
@@ -41,6 +42,7 @@ interface GoGameboardWrapperProps {
  */
 
 export function GoGameboardWrapper({ showInstructions }: GoGameboardWrapperProps): React.ReactElement {
+  const t = useGoTextTranslation();
   const rerender = useRerender();
   useEffect(() => {
     return GoEvents.subscribe(rerender);
@@ -72,7 +74,7 @@ export function GoGameboardWrapper({ showInstructions }: GoGameboardWrapperProps
   function clickHandler(x: number, y: number) {
     if (showPriorMove) {
       SnackbarEvents.emit(
-        `Currently showing a past board state. Please disable "Show previous move" to continue.`,
+        t(`Currently showing a past board state. Please disable "Show previous move" to continue.`),
         ToastVariant.WARNING,
         2000,
       );
@@ -83,17 +85,17 @@ export function GoGameboardWrapper({ showInstructions }: GoGameboardWrapperProps
     const gameOver = boardState.previousPlayer === null;
     const notYourTurn = boardState.previousPlayer === GoColor.black && Go.currentGame.ai !== GoOpponent.none;
     if (notYourTurn) {
-      SnackbarEvents.emit(`It is not your turn to play.`, ToastVariant.WARNING, 2000);
+      SnackbarEvents.emit(t("It is not your turn to play."), ToastVariant.WARNING, 2000);
       return;
     }
     if (gameOver) {
-      SnackbarEvents.emit(`The game is complete, please reset to continue.`, ToastVariant.WARNING, 2000);
+      SnackbarEvents.emit(t("The game is complete, please reset to continue."), ToastVariant.WARNING, 2000);
       return;
     }
 
     const validity = evaluateIfMoveIsValid(boardState, x, y, currentPlayer);
     if (validity != GoValidity.valid) {
-      SnackbarEvents.emit(`Invalid move: ${validity}`, ToastVariant.ERROR, 2000);
+      SnackbarEvents.emit(t(`Invalid move: ${validity}`), ToastVariant.ERROR, 2000);
       return;
     }
 
@@ -116,7 +118,11 @@ export function GoGameboardWrapper({ showInstructions }: GoGameboardWrapperProps
     const move = await handleNextTurn(boardState, false);
 
     if (move.type === GoPlayType.pass) {
-      SnackbarEvents.emit(`The opponent passes their turn; It is now your turn to move.`, ToastVariant.WARNING, 4000);
+      SnackbarEvents.emit(
+        t("The opponent passes their turn; It is now your turn to move."),
+        ToastVariant.WARNING,
+        4000,
+      );
       return;
     }
 
@@ -168,21 +174,21 @@ export function GoGameboardWrapper({ showInstructions }: GoGameboardWrapperProps
   const noLegalMoves = manualTurnAvailable && !getAllValidMoves(boardState, currentPlayer).length;
 
   const scoreBoxText = boardState.previousBoards.length
-    ? `Score: Black: ${score[GoColor.black].sum} White: ${score[GoColor.white].sum}`
-    : "Place a router to begin!";
+    ? t(`Score: Black: ${score[GoColor.black].sum} White: ${score[GoColor.white].sum}`)
+    : t("Place a router to begin!");
 
   const getPassButtonLabel = () => {
-    const playerString = boardState.ai === GoOpponent.none ? ` (${currentPlayer})` : "";
+    const playerString = boardState.ai === GoOpponent.none ? ` (${t(currentPlayer)})` : "";
     if (endGameAvailable) {
-      return `End Game${playerString}`;
+      return `${t("End Game")}${playerString}`;
     }
     if (boardState.previousPlayer === null) {
-      return "View Final Score";
+      return t("View Final Score");
     }
     if (waitingOnAI) {
-      return "Waiting for opponent";
+      return t("Waiting for opponent");
     }
-    return `Pass Turn${playerString}`;
+    return `${t("Pass Turn")}${playerString}`;
   };
 
   return (
@@ -213,7 +219,7 @@ export function GoGameboardWrapper({ showInstructions }: GoGameboardWrapperProps
         <Box className={`${classes.inlineFlexBox} ${classes.opponentTitle}`}>
           <br />
           <Typography variant={"h6"} className={classes.opponentLabel}>
-            {Go.currentGame.ai !== GoOpponent.none ? "Subnet owner: " : ""}{" "}
+            {Go.currentGame.ai !== GoOpponent.none ? t("Subnet owner: ") : ""}{" "}
             {Go.currentGame.ai === GoOpponent.w0r1d_d43m0n ? (
               <CorruptibleText content={Go.currentGame.ai} spoiler={false} />
             ) : (
@@ -232,7 +238,7 @@ export function GoGameboardWrapper({ showInstructions }: GoGameboardWrapperProps
         </div>
         <Box className={classes.inlineFlexBox}>
           <Button onClick={() => setSearchOpen(true)} className={classes.resetBoard}>
-            Find New Subnet
+            {t("Find New Subnet")}
           </Button>
           <Typography className={classes.scoreBox}>{scoreBoxText}</Typography>
           <Button
@@ -249,15 +255,15 @@ export function GoGameboardWrapper({ showInstructions }: GoGameboardWrapperProps
             <OptionSwitch
               checked={traditional}
               onChange={(newValue) => setTraditional(newValue)}
-              text="Traditional Go look"
-              tooltip={<>Show stones and grid as if it was a standard Go board</>}
+              text={t("Traditional Go look")}
+              tooltip={<>{t("Show stones and grid as if it was a standard Go board")}</>}
             />
             <OptionSwitch
               checked={showPriorMove}
               disabled={!boardState.previousBoards.length}
               onChange={(newValue) => showPreviousMove(newValue)}
-              text="Show previous move"
-              tooltip={<>Show the board as it was before the last move</>}
+              text={t("Show previous move")}
+              tooltip={<>{t("Show the board as it was before the last move")}</>}
             />
           </Box>
         </div>

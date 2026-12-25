@@ -20,6 +20,8 @@ import { getEnumHelper } from "../../../utils/EnumHelper";
 import { SleeveWorkType } from "../Work/Work";
 import { getRecordKeys } from "../../../Types/Record";
 import { useMenuTextTranslation } from "../../../Localization/MenuTranslations";
+import { useSleeveTextTranslation } from "../../../Localization/SleeveTranslations";
+import { useBladeburnerTextTranslation } from "../../../Localization/BladeburnerTranslations";
 
 const universitySelectorOptions = Object.values(UniversityClassType);
 
@@ -240,7 +242,15 @@ const canDo = {
 } as const;
 
 export function TaskSelector(props: IProps): React.ReactElement {
-  const t = useMenuTextTranslation();
+  const menuText = useMenuTextTranslation();
+  const sleeveText = useSleeveTextTranslation();
+  const bladeburnerText = useBladeburnerTextTranslation();
+  const t = (english: string): string => {
+    const menuTranslation = menuText(english);
+    if (menuTranslation !== english) return menuTranslation;
+    const bladeburnerTranslation = bladeburnerText(english);
+    return bladeburnerTranslation !== english ? bladeburnerTranslation : sleeveText(english);
+  };
   const s0 = props.abc[0];
   const s1 = props.abc[1];
   const s2 = props.abc[2];

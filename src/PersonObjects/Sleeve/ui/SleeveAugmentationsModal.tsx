@@ -5,6 +5,7 @@ import { Modal } from "../../../ui/React/Modal";
 import { Sleeve } from "../Sleeve";
 import { useRerender } from "../../../ui/React/hooks";
 import { dialogBoxCreate } from "../../../ui/React/DialogBox";
+import { useSleeveTextTranslation } from "../../../Localization/SleeveTranslations";
 
 interface IProps {
   open: boolean;
@@ -13,6 +14,7 @@ interface IProps {
 }
 
 export function SleeveAugmentationsModal(props: IProps): React.ReactElement {
+  const t = useSleeveTextTranslation();
   const rerender = useRerender(150);
 
   // Array of all owned Augmentations. Names only
@@ -27,16 +29,17 @@ export function SleeveAugmentationsModal(props: IProps): React.ReactElement {
     <Modal open={props.open} onClose={props.onClose}>
       <Container component={Paper} disableGutters maxWidth="lg" sx={{ mx: 0, mb: 1, p: 1 }}>
         <Typography>
-          You can purchase augmentations for your Sleeves. These augmentations have the same effect as they would for
-          you. You can only purchase augmentations that you unlocked through factions. If an augmentation is useless for
-          Sleeves, it will not be available. Sleeves can install an augmentation without its prerequisites.
+          {t(
+            "You can purchase augmentations for your Sleeves. These augmentations have the same effect as they would for you. You can only purchase augmentations that you unlocked through factions. If an augmentation is useless for Sleeves, it will not be available. Sleeves can install an augmentation without its prerequisites.",
+          )}
           <br />
           <br />
-          When purchasing an augmentation for a Sleeve, it is immediately installed. This means that the Sleeve will
-          immediately lose all of its stat experience.
+          {t(
+            "When purchasing an augmentation for a Sleeve, it is immediately installed. This means that the Sleeve will immediately lose all of its stat experience.",
+          )}
           <br />
           <br />
-          Augmentations will appear below as they become available.
+          {t("Augmentations will appear below as they become available.")}
         </Typography>
       </Container>
       <PurchasableAugmentations

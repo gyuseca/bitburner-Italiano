@@ -13,8 +13,10 @@ import { GoScoreSummaryTable } from "./GoScoreSummaryTable";
 import { getNewBoardState } from "../boardState/boardState";
 import { CorruptibleText } from "../../ui/React/CorruptibleText";
 import { getRecordKeys } from "../../Types/Record";
+import { useGoTextTranslation } from "../../Localization/GoTranslations";
 
 export const GoHistoryPage = (): React.ReactElement => {
+  const t = useGoTextTranslation();
   useRerender(400);
   const { classes } = boardStyles({});
   const priorBoard = Go.previousGame ?? getNewBoardState(7);
@@ -27,7 +29,7 @@ export const GoHistoryPage = (): React.ReactElement => {
       <Grid container>
         <Grid item>
           <div className={classes.statusPageScore}>
-            <Typography variant="h5">Previous Subnet:</Typography>
+            <Typography variant="h5">{t("Previous Subnet:")}</Typography>
             <GoScoreSummaryTable score={score} opponent={opponent} />
           </div>
         </Grid>
@@ -44,7 +46,7 @@ export const GoHistoryPage = (): React.ReactElement => {
       </Grid>
       <br />
       <br />
-      <Typography variant="h5">Faction Stats:</Typography>
+      <Typography variant="h5">{t("Faction Stats:")}</Typography>
       <Grid container style={{ maxWidth: "1020px" }}>
         {opponentsToShow.map((faction, index) => {
           const data = getOpponentStats(faction);
@@ -64,7 +66,8 @@ export const GoHistoryPage = (): React.ReactElement => {
                 <TableBody>
                   <TableRow>
                     <TableCell className={classes.cellNone}>
-                      Wins:{faction === GoOpponent.none ? " (Black / White)" : ""}
+                      {t("Wins:")}
+                      {faction === GoOpponent.none ? t(" (Black / White)") : ""}
                     </TableCell>
                     <TableCell className={classes.cellNone}>
                       {data.wins} / {data.losses + data.wins}
@@ -72,13 +75,15 @@ export const GoHistoryPage = (): React.ReactElement => {
                   </TableRow>
                   <TableRow>
                     <TableCell className={classes.cellNone}>
-                      Current winstreak{faction === GoOpponent.none ? " for black" : ""}:
+                      {t("Current winstreak")}
+                      {faction === GoOpponent.none ? t(" for black") : ""}:
                     </TableCell>
                     <TableCell className={classes.cellNone}>{data.winStreak}</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
-                      Highest winstreak{faction === GoOpponent.none ? " for black" : ""}:
+                      {t("Highest winstreak")}
+                      {faction === GoOpponent.none ? t(" for black") : ""}:
                     </TableCell>
                     <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
                       {data.highestWinStreak}
@@ -87,26 +92,30 @@ export const GoHistoryPage = (): React.ReactElement => {
                   <Tooltip
                     title={
                       <>
-                        The total number of empty points and routers <br /> you took control of, across all subnets
+                        {t(
+                          "The total number of empty points and routers <br /> you took control of, across all subnets",
+                        )}
                       </>
                     }
                   >
                     <TableRow>
-                      <TableCell className={classes.cellNone}>Captured nodes:</TableCell>
+                      <TableCell className={classes.cellNone}>{t("Captured nodes:")}</TableCell>
                       <TableCell className={classes.cellNone}>{data.nodes}</TableCell>
                     </TableRow>
                   </Tooltip>
                   <Tooltip
                     title={
                       <>
-                        Node power is what stat bonuses scale from, and is gained on each completed subnet. <br />
-                        It is calculated from the number of nodes you control, multiplied by modifiers for the <br />
-                        opponent difficulty, if you won or lost, and your current winstreak.
+                        {t(
+                          "Node power is what stat bonuses scale from, and is gained on each completed subnet. <br />It is calculated from the number of nodes you control, multiplied by modifiers for the <br />opponent difficulty, if you won or lost, and your current winstreak.",
+                        )}
                       </>
                     }
                   >
                     <TableRow>
-                      <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>Node power:</TableCell>
+                      <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
+                        {t("Node power:")}
+                      </TableCell>
                       <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
                         {formatNumber(data.nodePower, 2)}
                       </TableCell>
@@ -115,12 +124,13 @@ export const GoHistoryPage = (): React.ReactElement => {
                   <Tooltip
                     title={
                       <>
-                        Two wins in a row against an opponent will give you {getMaxRep() / 200} reputation converted to
-                        favor with that faction (up to a max of {getMaxRep()} reputation), if you are a member of that
-                        faction.
+                        {t("Two wins in a row against an opponent will give you")} {getMaxRep() / 200}{" "}
+                        {t("reputation converted to favor with that faction (up to a max of")} {getMaxRep()}{" "}
+                        {t("reputation), if you are a member of that faction.")}
                         <br />
-                        The reputation is immediately applied as favor, meaning it will increase reputation gain right
-                        away without needing an install.
+                        {t(
+                          "The rep is immediately applied as favor, meaning it will increase reputation gain right away without needing an install.",
+                        )}
                       </>
                     }
                   >
@@ -128,23 +138,24 @@ export const GoHistoryPage = (): React.ReactElement => {
                       <Tooltip
                         title={
                           <>
-                            Two wins in a row against an opponent will give you {getMaxRep() / 200} reputation converted
-                            to favor with that faction (up to a max of {getMaxRep()} reputation), if you are a member of
-                            that faction.
+                            {t("Two wins in a row against an opponent will give you")} {getMaxRep() / 200}{" "}
+                            {t("reputation converted to favor with that faction (up to a max of")} {getMaxRep()}{" "}
+                            {t("reputation), if you are a member of that faction.")}
                             <br />
-                            The reputation is immediately applied as favor, meaning it will increase reputation gain
-                            right away without needing an install.
+                            {t(
+                              "The rep is immediately applied as favor, meaning it will increase reputation gain right away without needing an install.",
+                            )}
                           </>
                         }
                       >
                         <>
                           <TableCell className={classes.cellNone}>
-                            Rep converted to favor
+                            {t("Rep converted to favor")}
                             <br />
-                            from winstreaks:
+                            {t("from winstreaks:")}
                           </TableCell>
                           <TableCell className={classes.cellNone}>
-                            {data.rep ?? 0} {data.rep === getMaxRep() ? "(max)" : ""}
+                            {data.rep ?? 0} {data.rep === getMaxRep() ? t("(max)") : ""}
                           </TableCell>
                         </>
                       </Tooltip>
@@ -153,11 +164,11 @@ export const GoHistoryPage = (): React.ReactElement => {
                 </TableBody>
               </Table>
               <br />
-              <Tooltip title={<>The total stat multiplier gained via your current node power.</>}>
+              <Tooltip title={t("The total stat multiplier gained via your current node power.")}>
                 <Typography>
-                  <strong className={classes.keyText}>Bonus:</strong>
+                  <strong className={classes.keyText}>{t("Bonus:")}</strong>
                   <br />
-                  <strong className={classes.keyText}>{getBonusText(faction)}</strong>
+                  <strong className={classes.keyText}>{t(getBonusText(faction))}</strong>
                 </Typography>
               </Tooltip>
             </Grid>

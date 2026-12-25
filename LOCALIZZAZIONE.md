@@ -36,6 +36,8 @@ Preparare una versione giocabile in italiano mantenendo selezionabili sia l'ingl
 - **Completato:** interfaccia dell'editor degli script e di Active Scripts, incluse opzioni e personalizzazione del tema, avvisi di salvataggio, paginazione, statistiche di produzione, script terminati ed etichette della pagina degli errori. Codice, nomi dei file, argomenti, API e log prodotti dagli script restano invariati.
 - **Completato:** menu del Darknet, inclusi ricerca e selezione della prospettiva del labirinto. La rete, i server, i nomi host, i PID, i file, gli script slave e i log restano invariati.
 - **Completato:** menu e opzioni di IPvGO, Infiltration, Sleeves, Gang, Stanek's Gift, Stock Market e impostazioni; localizzate anche le etichette dei selettori Corporation. Valori dinamici, nomi propri e identificatori restano invariati.
+- **Completato:** schermata IPvGO, incluse schede, guida, ricerca subnet, stato, cronologia, punteggi, messaggi di gioco e tooltip. Tradotto anche il riepilogo dei progressi offline mostrato al rientro; valori, nomi di fazioni e API restano invariati.
+- **Completato:** schermata Sleeves, incluse attività, statistiche e guadagni, descrizioni dinamiche, tooltip, FAQ e finestre per viaggio e Augmentation. Nomi di fazioni, aziende, città, azioni e valori restano invariati.
 - **Da fare:** i 34 testi letterari `.lit`, gli altri contenuti leggibili distribuiti sui server, le stringhe rimanenti dell'interfaccia e la documentazione.
 - La localizzazione del tutorial non implica che l'intera interfaccia o la documentazione siano già tradotte.
 
@@ -192,3 +194,17 @@ La versione locale su `localhost` usa un archivio salvataggi del browser separat
 - Localizzati i pulsanti dei selettori azienda/server e i controlli standard dei prompt; le scelte dinamiche provenienti da script restano invariate.
 - Tradotte le opzioni delle industrie Corporation senza cambiare i valori usati dal gioco; città, fazioni, server, aziende, nomi di script e identificatori restano invariati.
 - Aggiunti test sulle voci dei sottomenu e sulla conservazione dei nomi propri e delle API.
+
+### 2026-12-24 — Schermata IPvGO e riepilogo offline
+
+- Completate le traduzioni delle schede IPvGO, della guida e delle schermate di ricerca, stato, cronologia e punteggio; localizzati anche controlli, messaggi di gioco e tooltip.
+- Tradotto il riepilogo mostrato al rientro dopo un periodo offline, mantenendo invariati durata e valori di denaro, hash e reputazione.
+- Aggiunti test per le stringhe IPvGO, i valori dinamici e il riepilogo offline.
+- Verificati test di localizzazione, typecheck, lint e build di sviluppo.
+
+### 2026-12-25 — Schermata Sleeves
+
+- Localizzate la pagina Sleeves e le attività selezionabili, incluse le descrizioni del lavoro e i valori dinamici.
+- Tradotti statistiche, guadagni, tooltip, FAQ e finestre per viaggio e gestione delle Augmentation.
+- Mantenuti invariati nomi propri, identificatori delle attività e valori numerici.
+- Verificati 27 test di localizzazione, typecheck, lint mirato e build di sviluppo.

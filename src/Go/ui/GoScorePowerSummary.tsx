@@ -11,6 +11,7 @@ import { boardStyles } from "../boardState/goStyles";
 import { formatNumber } from "../../ui/formatNumber";
 import { getOpponentStats } from "../boardAnalysis/scoring";
 import { getEnumHelper } from "../../utils/EnumHelper";
+import { useGoTextTranslation } from "../../Localization/GoTranslations";
 
 interface Props {
   finalScore: GoScore;
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export const GoScorePowerSummary = ({ finalScore, opponent }: Props) => {
+  const t = useGoTextTranslation();
   const { classes } = boardStyles({});
   const status = getOpponentStats(opponent);
   const winStreak = status.winStreak;
@@ -35,38 +37,39 @@ export const GoScorePowerSummary = ({ finalScore, opponent }: Props) => {
   return (
     <>
       <Typography>
-        <strong>Subnet power gained:</strong>
+        <strong>{t("Subnet power gained:")}</strong>
       </Typography>
       <br />
       <Table sx={{ display: "table", mb: 1, width: "100%" }}>
         <TableBody>
-          <Tooltip title={<>The total number of empty points and routers you took control of on this subnet</>}>
+          <Tooltip title={t("The total number of empty points and routers you took control of on this subnet")}>
             <TableRow>
-              <TableCell className={classes.cellNone}>Nodes Captured:</TableCell>
+              <TableCell className={classes.cellNone}>{t("Nodes Captured:")}</TableCell>
               <TableCell className={classes.cellNone}>{blackScore.sum}</TableCell>
             </TableRow>
           </Tooltip>
-          <Tooltip title={<>The difficulty multiplier for this opponent faction</>}>
+          <Tooltip title={t("The difficulty multiplier for this opponent faction")}>
             <TableRow>
-              <TableCell className={classes.cellNone}>Difficulty Multiplier:</TableCell>
+              <TableCell className={classes.cellNone}>{t("Difficulty Multiplier:")}</TableCell>
               <TableCell className={classes.cellNone}>{formatNumber(difficultyMultiplier, 2)}x</TableCell>
             </TableRow>
           </Tooltip>
           <TableRow>
-            <TableCell className={classes.cellNone}>{winStreak >= 0 ? "Win" : "Loss"} Streak:</TableCell>
+            <TableCell className={classes.cellNone}>{t(winStreak >= 0 ? "Win Streak:" : "Loss Streak:")}</TableCell>
             <TableCell className={classes.cellNone}>{winStreak}</TableCell>
           </TableRow>
           <Tooltip
             title={
               <>
-                Consecutive wins award progressively higher multipliers for node power. Coming back from a loss streak
-                also gives an extra bonus.
+                {t(
+                  "Consecutive wins award progressively higher multipliers for node power. Coming back from a loss streak also gives an extra bonus.",
+                )}
               </>
             }
           >
             <TableRow>
               <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
-                {winStreak >= 0 ? "Win Streak" : "Loss"} Multiplier:
+                {t(winStreak >= 0 ? "Win Streak Multiplier:" : "Loss Streak Multiplier:")}
               </TableCell>
               <TableCell className={`${classes.cellNone} ${classes.cellBottomPadding}`}>
                 {formatNumber(winstreakMultiplier, 2)}x
@@ -76,20 +79,20 @@ export const GoScorePowerSummary = ({ finalScore, opponent }: Props) => {
           <Tooltip
             title={
               <>
-                Node power is what stat bonuses scale from, and is gained on each completed subnet. <br />
-                It is calculated from the number of nodes you control, multiplied by modifiers for the <br />
-                opponent difficulty, if you won or lost, and your current winstreak.
+                {t(
+                  "Node power is what stat bonuses scale from, and is gained on each completed subnet. <br />It is calculated from the number of nodes you control, multiplied by modifiers for the <br />opponent difficulty, if you won or lost, and your current winstreak.",
+                )}
               </>
             }
           >
             <TableRow>
-              <TableCell className={classes.cellNone}>Node power gained:</TableCell>
+              <TableCell className={classes.cellNone}>{t("Node power gained:")}</TableCell>
               <TableCell className={classes.cellNone}>{nodePowerIncrease}</TableCell>
             </TableRow>
           </Tooltip>
-          <Tooltip title={<>Your total node power from all subnets</>}>
+          <Tooltip title={t("Your total node power from all subnets")}>
             <TableRow>
-              <TableCell className={classes.cellNone}>Total node power:</TableCell>
+              <TableCell className={classes.cellNone}>{t("Total node power:")}</TableCell>
               <TableCell className={classes.cellNone}>{nodePower}</TableCell>
             </TableRow>
           </Tooltip>
@@ -99,25 +102,29 @@ export const GoScorePowerSummary = ({ finalScore, opponent }: Props) => {
         <Tooltip
           title={
             <>
-              Two wins in a row against an opponent will give you {getMaxRep() / 200} rep converted to favor with that
-              faction (up to a max of {getMaxRep()} reputation), if you are a member of that faction.
+              {t("Two wins in a row against an opponent will give you")} {getMaxRep() / 200}{" "}
+              {t("rep converted to favor with that faction (up to a max of")} {getMaxRep()}{" "}
+              {t("reputation), if you are a member of that faction.")}
               <br />
-              The rep is immediately applied as favor, meaning it will increase reputation gain right away without
-              needing an install.
+              {t(
+                "The rep is immediately applied as favor, meaning it will increase reputation gain right away without needing an install.",
+              )}
             </>
           }
         >
           <Typography className={`${classes.inlineFlexBox} ${classes.keyText}`}>
-            <span>Winstreak Bonus: </span>
-            <span>{getMaxRep() / 200} reputation converted to favor</span>
+            <span>{t("Winstreak Bonus: ")}</span>
+            <span>
+              {getMaxRep() / 200} {t("reputation converted to favor")}
+            </span>
           </Typography>
         </Tooltip>
       ) : (
         ""
       )}
-      <Tooltip title={<>The total stat multiplier gained via your current node power.</>}>
+      <Tooltip title={t("The total stat multiplier gained via your current node power.")}>
         <Typography className={`${classes.inlineFlexBox} ${classes.keyText}`}>
-          <span>New Total Bonus: </span>
+          <span>{t("New Total Bonus: ")}</span>
           <span>{getBonusText(opponent)}</span>
         </Typography>
       </Tooltip>

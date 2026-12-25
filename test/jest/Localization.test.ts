@@ -35,6 +35,8 @@ import { translateActiveScriptsText } from "../../src/Localization/ActiveScripts
 import { translateScriptEditorText } from "../../src/Localization/ScriptEditorTranslations";
 import { translateDarknetMenuText } from "../../src/Localization/DarknetTranslations";
 import { translateMenuText } from "../../src/Localization/MenuTranslations";
+import { translateGoText } from "../../src/Localization/GoTranslations";
+import { translateSleeveText } from "../../src/Localization/SleeveTranslations";
 
 describe("text localization", () => {
   afterEach(() => {
@@ -557,5 +559,35 @@ describe("text localization", () => {
     expect(translateMenuText("ECorp", "it")).toBe("ECorp");
     expect(translateMenuText("hack()", "it")).toBe("hack()");
     expect(translateMenuText("Market Order", "en")).toBe("Market Order");
+  });
+
+  test("localizes IPvGO screens and guide while preserving dynamic values", () => {
+    expect(translateGoText("IPvGO Subnet", "it")).toBe("Subnet IPvGO");
+    expect(translateGoText("No AI", "it")).toBe("Nessuna IA");
+    expect(translateGoText("How to Play", "it")).toBe("Come si gioca");
+    expect(translateGoText("empty nodes", "it")).toBe("nodi vuoti");
+    expect(translateGoText("Score: Black: 12 White: 8", "it")).toBe("Punteggio: Nero: 12 Bianco: 8");
+    expect(translateGoText("Winner: SlumSnakes", "it")).toBe("Vincitore: SlumSnakes");
+    expect(translateGoText("IPvGO Subnet", "en")).toBe("IPvGO Subnet");
+  });
+
+  test("localizes the offline progress summary while retaining its dynamic values", () => {
+    expect(translateMenuText("Offline for", "it")).toBe("Sei rimasto offline per");
+    expect(translateMenuText("You gained", "it")).toBe("Hai ottenuto");
+    expect(translateMenuText("reputation divided amongst your factions", "it")).toBe(
+      "di reputazione, suddivisa tra le tue fazioni",
+    );
+    expect(translateMenuText("Your scripts generated", "en")).toBe("Your scripts generated");
+  });
+
+  test("localizes the Sleeves page while preserving dynamic company and work values", () => {
+    expect(translateSleeveText("More Stats", "it")).toBe("Altre statistiche");
+    expect(translateSleeveText("What is Synchronization (Sync)?", "it")).toBe("Che cos'è la sincronizzazione (Sync)?");
+    expect(translateSleeveText("This sleeve is currently working your job at NWO", "it")).toBe(
+      "Questo Sleeve sta svolgendo il tuo lavoro presso NWO",
+    );
+    expect(translateSleeveText("This sleeve is currently working your job at NWO", "en")).toBe(
+      "This sleeve is currently working your job at NWO",
+    );
   });
 });

@@ -26,6 +26,7 @@ import { isSleeveFactionWork } from "../Work/SleeveFactionWork";
 import { isSleeveCompanyWork } from "../Work/SleeveCompanyWork";
 import { isSleeveCrimeWork } from "../Work/SleeveCrimeWork";
 import { getKeyFromReactElements } from "../../../utils/StringHelperFunctions";
+import { useSleeveTextTranslation } from "../../../Localization/SleeveTranslations";
 
 const CYCLES_PER_SEC = 1000 / CONSTANTS.MilliPerCycle;
 
@@ -35,11 +36,12 @@ interface IProps {
 
 export function StatsElement(props: IProps): React.ReactElement {
   const { classes } = useStyles();
+  const t = useSleeveTextTranslation();
 
   return (
     <Table sx={{ display: "table", mb: 1, width: "100%" }}>
       <TableBody>
-        <StatsRow name="City" color={Settings.theme.primary} data={{ content: props.sleeve.city }} />
+        <StatsRow name={t("City")} color={Settings.theme.primary} data={{ content: props.sleeve.city }} />
         <StatsRow
           name="HP"
           color={Settings.theme.hp}
@@ -48,38 +50,38 @@ export function StatsElement(props: IProps): React.ReactElement {
           }}
         />
         <StatsRow
-          name="Hacking"
+          name={t("Hacking")}
           color={Settings.theme.hack}
           data={{ level: props.sleeve.skills.hacking, exp: props.sleeve.exp.hacking }}
         />
         <StatsRow
-          name="Strength"
+          name={t("Strength")}
           color={Settings.theme.combat}
           data={{ level: props.sleeve.skills.strength, exp: props.sleeve.exp.strength }}
         />
         <StatsRow
-          name="Defense"
+          name={t("Defense")}
           color={Settings.theme.combat}
           data={{ level: props.sleeve.skills.defense, exp: props.sleeve.exp.defense }}
         />
         <StatsRow
-          name="Dexterity"
+          name={t("Dexterity")}
           color={Settings.theme.combat}
           data={{ level: props.sleeve.skills.dexterity, exp: props.sleeve.exp.dexterity }}
         />
         <StatsRow
-          name="Agility"
+          name={t("Agility")}
           color={Settings.theme.combat}
           data={{ level: props.sleeve.skills.agility, exp: props.sleeve.exp.agility }}
         />
         <StatsRow
-          name="Charisma"
+          name={t("Charisma")}
           color={Settings.theme.cha}
           data={{ level: props.sleeve.skills.charisma, exp: props.sleeve.exp.charisma }}
         />
         {props.sleeve.skills.intelligence > 0 && (
           <StatsRow
-            name="Intelligence"
+            name={t("Intelligence")}
             color={Settings.theme.int}
             data={{ level: props.sleeve.skills.intelligence, exp: props.sleeve.exp.intelligence }}
           />
@@ -90,17 +92,17 @@ export function StatsElement(props: IProps): React.ReactElement {
           </TableCell>
         </TableRow>
         <StatsRow
-          name="Shock"
+          name={t("Shock")}
           color={Settings.theme.primary}
           data={{ content: formatSleeveShock(props.sleeve.shock) }}
         />
         <StatsRow
-          name="Sync"
+          name={t("Sync")}
           color={Settings.theme.primary}
           data={{ content: formatSleeveSynchro(props.sleeve.sync) }}
         />
         <StatsRow
-          name="Memory"
+          name={t("Memory")}
           color={Settings.theme.primary}
           data={{ content: formatSleeveMemory(props.sleeve.memory) }}
         />
@@ -111,6 +113,7 @@ export function StatsElement(props: IProps): React.ReactElement {
 
 export function EarningsElement(props: IProps): React.ReactElement {
   const { classes } = useStyles();
+  const t = useSleeveTextTranslation();
 
   let data: [string, string | React.JSX.Element][] = [];
   if (isSleeveCrimeWork(props.sleeve.currentWork)) {
@@ -170,16 +173,18 @@ export function EarningsElement(props: IProps): React.ReactElement {
 
   return (
     <>
-      <Typography variant="h6">Earnings {props.sleeve.storedCycles > 50 ? "(boosted by bonus time)" : ""}</Typography>
+      <Typography variant="h6">
+        {t("Earnings")} {props.sleeve.storedCycles > 50 ? t("(boosted by bonus time)") : ""}
+      </Typography>
       <Table sx={{ display: "table", mb: 1, width: "100%", lineHeight: 0 }}>
         <TableBody>
           {data.map(([a, b]) => (
             <TableRow key={getKeyFromReactElements(a, b)}>
               <TableCell classes={{ root: classes.cellNone }}>
-                <Typography>{a}</Typography>
+                <Typography>{t(a)}</Typography>
               </TableCell>
               <TableCell align="right" classes={{ root: classes.cellNone }}>
-                <Typography>{b}</Typography>
+                <Typography>{typeof b === "string" ? t(b) : b}</Typography>
               </TableCell>
             </TableRow>
           ))}

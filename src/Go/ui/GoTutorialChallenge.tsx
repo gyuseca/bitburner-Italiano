@@ -8,6 +8,7 @@ import { evaluateIfMoveIsValid } from "../boardAnalysis/boardAnalysis";
 import { SnackbarEvents } from "../../ui/React/Snackbar";
 import { getStateCopy, makeMove } from "../boardState/boardState";
 import { boardStyles } from "../boardState/goStyles";
+import { useGoTextTranslation } from "../../Localization/GoTranslations";
 
 interface IProps {
   state: BoardState;
@@ -32,6 +33,7 @@ export function GoTutorialChallenge({
   incorrectMoves2,
   incorrectText2,
 }: IProps): React.ReactElement {
+  const t = useGoTextTranslation();
   const stateRef = useRef(getStateCopy(state));
   const { classes } = boardStyles({});
   const [displayText, setDisplayText] = useState(description);
@@ -39,7 +41,7 @@ export function GoTutorialChallenge({
 
   const handleClick = (x: number, y: number) => {
     if (stateRef.current.previousBoards.length) {
-      SnackbarEvents.emit(`Hit 'Reset' to try again`, ToastVariant.WARNING, 2000);
+      SnackbarEvents.emit(t("Hit 'Reset' to try again"), ToastVariant.WARNING, 2000);
       return;
     }
     setShowReset(true);
@@ -82,8 +84,8 @@ export function GoTutorialChallenge({
       <div className={classes.instructionBoard}>
         <GoGameboard boardState={stateRef.current} traditional={false} clickHandler={handleClick} hover={true} />
       </div>
-      <Typography>{displayText}</Typography>
-      {showReset ? <Button onClick={reset}>Reset</Button> : ""}
+      <Typography>{t(displayText)}</Typography>
+      {showReset ? <Button onClick={reset}>{t("Reset")}</Button> : ""}
     </div>
   );
 }
