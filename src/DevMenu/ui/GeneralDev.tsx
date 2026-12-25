@@ -25,6 +25,8 @@ import { formatRam } from "../../ui/formatNumber";
 import { resetGangs } from "../../Gang/AllGangs";
 import { finishBitNode } from "../../BitNode/BitNodeUtils";
 import { AutoExpandAccordion } from "../../ui/AutoExpand/AutoExpandAccordion";
+import { OptionSwitch } from "../../ui/React/OptionSwitch";
+import { isLocalizationDebugEnabled, setLocalizationDebugEnabled } from "../../Localization/LocalizationDebug";
 
 export function GeneralDev({ parentRerender }: { parentRerender: () => void }): React.ReactElement {
   const rerender = useRerender(400);
@@ -200,6 +202,12 @@ export function GeneralDev({ parentRerender }: { parentRerender: () => void }): 
         <br />
         <br />
         <Typography>Misc:</Typography>
+        <OptionSwitch
+          checked={isLocalizationDebugEnabled()}
+          onChange={setLocalizationDebugEnabled}
+          text="Show temporary localization controls"
+          tooltip="Show temporary language controls and enable their keyboard shortcuts."
+        />
         <Button onClick={quickB1tFlum3}>Quick b1t_flum3.exe</Button>
         <Button onClick={b1tflum3}>Run b1t_flum3.exe</Button>
         <br />

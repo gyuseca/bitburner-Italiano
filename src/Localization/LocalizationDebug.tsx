@@ -2,6 +2,20 @@ import React, { useEffect, useState } from "react";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import { LanguageChanged, setLanguage } from "./Localization";
 import { Settings, type Language } from "../Settings/Settings";
+import { EventEmitter } from "../utils/EventEmitter";
+
+let localizationDebugEnabled = false;
+
+export const LocalizationDebugEnabledEvents = new EventEmitter<[boolean]>();
+
+export function isLocalizationDebugEnabled(): boolean {
+  return localizationDebugEnabled;
+}
+
+export function setLocalizationDebugEnabled(enabled: boolean): void {
+  localizationDebugEnabled = enabled;
+  LocalizationDebugEnabledEvents.emit(enabled);
+}
 
 export function getLocalizationDebugShortcut(
   event: Pick<KeyboardEvent, "code" | "ctrlKey" | "altKey" | "metaKey">,
@@ -12,12 +26,16 @@ export function getLocalizationDebugShortcut(
   return null;
 }
 
-export function LocalizationDebug(): React.ReactElement {
+export function LocalizationDebug(): React.ReactElement | null {
+  const [enabled, setEnabled] = useState(isLocalizationDebugEnabled);
   const [language, updateLanguage] = useState<Language>(Settings.Language);
 
+  useEffect(() => LocalizationDebugEnabledEvents.subscribe(setEnabled), []);
   useEffect(() => LanguageChanged.subscribe(updateLanguage), []);
 
   useEffect(() => {
+    if (!enabled || process.env.NODE_ENV !== "development") return;
+
     function handleKeyDown(event: KeyboardEvent): void {
       if (event.repeat) return;
       const language = getLocalizationDebugShortcut(event);
@@ -37,7 +55,9 @@ export function LocalizationDebug(): React.ReactElement {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [enabled]);
+
+  if (!enabled || process.env.NODE_ENV !== "development") return null;
 
   return (
     <Paper

@@ -17,7 +17,12 @@ import {
   translateFactionText,
 } from "../../src/Localization/FactionTranslations";
 import { Message } from "../../src/Message/Message";
-import { getLocalizationDebugShortcut } from "../../src/Localization/LocalizationDebug";
+import {
+  getLocalizationDebugShortcut,
+  isLocalizationDebugEnabled,
+  LocalizationDebugEnabledEvents,
+  setLocalizationDebugEnabled,
+} from "../../src/Localization/LocalizationDebug";
 import { AugmentationName, FactionName, MessageFilename } from "@enums";
 import { Augmentations } from "../../src/Augmentation/Augmentations";
 import { BitNodes, initBitNodes } from "../../src/BitNode/BitNode";
@@ -41,6 +46,7 @@ import { translateSleeveText } from "../../src/Localization/SleeveTranslations";
 describe("text localization", () => {
   afterEach(() => {
     setLanguage("en");
+    setLocalizationDebugEnabled(false);
   });
 
   test("selects the English and Italian catalogs", () => {
@@ -466,6 +472,23 @@ describe("text localization", () => {
     expect(getLocalizationDebugShortcut({ code: "KeyI", ctrlKey: true, altKey: true, metaKey: false })).toBe("it");
     expect(getLocalizationDebugShortcut({ code: "KeyI", ctrlKey: true, altKey: false, metaKey: false })).toBeNull();
     expect(getLocalizationDebugShortcut({ code: "KeyI", ctrlKey: true, altKey: true, metaKey: true })).toBeNull();
+  });
+
+  test("keeps temporary localization controls disabled until explicitly enabled", () => {
+    const changes: boolean[] = [];
+    const unsubscribe = LocalizationDebugEnabledEvents.subscribe((enabled) => changes.push(enabled));
+
+    try {
+      expect(isLocalizationDebugEnabled()).toBe(false);
+      setLocalizationDebugEnabled(true);
+      expect(isLocalizationDebugEnabled()).toBe(true);
+      setLocalizationDebugEnabled(false);
+
+      expect(changes).toEqual([true, false]);
+    } finally {
+      setLocalizationDebugEnabled(false);
+      unsubscribe();
+    }
   });
 
   test("localizes the complete Bladeburner action catalog and preserves identifiers", () => {

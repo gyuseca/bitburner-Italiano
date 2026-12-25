@@ -498,8 +498,7 @@ export function GameRoot(): React.ReactElement {
                   )
                 }
               </Overview>
-              {/* Remove this temporary localization testing panel after translation review. */}
-              <LocalizationDebug />
+              {process.env.NODE_ENV === "development" && <LocalizationDebug />}
               {withSidebar ? (
                 <Box display="flex" flexDirection="row" width="100%">
                   <SidebarRoot page={pageWithContext.page} />
